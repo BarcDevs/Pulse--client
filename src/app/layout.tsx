@@ -11,6 +11,7 @@ import type { LayoutProps } from '@/types'
 import { LaunchOpenTracker } from '@/components/launch/LaunchOpenTracker'
 import { AppShell } from '@/components/layout/AppShell'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
+import { ReferralTracker } from '@/components/referral/ReferralTracker'
 import { DirectionProvider } from '@/components/ui/direction'
 import { Toaster } from '@/components/ui/sonner'
 
@@ -80,6 +81,7 @@ const RootLayout = async ({
         <Toaster/>
         <ServiceWorkerRegister/>
         <LaunchOpenTracker/>
+        <ReferralTracker/>
         </body>
         </html>
     )
