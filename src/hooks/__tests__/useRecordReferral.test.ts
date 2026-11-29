@@ -13,10 +13,12 @@ import { renderHook } from '@testing-library/react'
 
 import { useRecordReferral } from '@/hooks/useRecordReferral'
 
+import type { Referral } from '@/utils/referralSource'
+
 const recordReferral = vi.fn()
 
 vi.mock('@/api/referral', () => ({
-    recordReferral: (source: string) => recordReferral(source)
+    recordReferral: (referral: Referral) => recordReferral(referral)
 }))
 
 const visit = (search: string) =>
@@ -31,26 +33,46 @@ describe('useRecordReferral', () => {
 
     afterEach(() => visit(''))
 
-    it('does nothing without a ref param', () => {
-        visit('?utm_source=launch')
+    it('does nothing for a link with no referral params', () => {
+        visit('?foo=bar')
         renderHook(() => useRecordReferral())
 
         expect(recordReferral).not.toHaveBeenCalled()
     })
 
-    it('ignores a source the server would reject', () => {
-        visit('?ref=a%20b@c.com')
+    it('ignores values the server would reject', () => {
+        visit('?ref=a%20b@c.com&utm_source=')
         renderHook(() => useRecordReferral())
 
         expect(recordReferral).not.toHaveBeenCalled()
     })
 
-    it('sends the lowercased source once on landing', () => {
+    it('sends the lowercased ref once on landing', () => {
         visit('?ref=Reddit-Post1')
         renderHook(() => useRecordReferral())
 
         expect(recordReferral).toHaveBeenCalledTimes(1)
-        expect(recordReferral).toHaveBeenCalledWith('reddit-post1')
+        expect(recordReferral).toHaveBeenCalledWith({ source: 'reddit-post1' })
+    })
+
+    it('sends utm params without a ref', () => {
+        visit('?utm_source=launch&utm_campaign=pulse')
+        renderHook(() => useRecordReferral())
+
+        expect(recordReferral).toHaveBeenCalledWith({
+            utmSource: 'launch',
+            utmCampaign: 'pulse'
+        })
+    })
+
+    it('sends all three together and drops only the invalid one', () => {
+        visit('?ref=r1&utm_source=reddit&utm_campaign=bad%20value')
+        renderHook(() => useRecordReferral())
+
+        expect(recordReferral).toHaveBeenCalledWith({
+            source: 'r1',
+            utmSource: 'reddit'
+        })
     })
 
     it('sends once under Strict Mode', () => {

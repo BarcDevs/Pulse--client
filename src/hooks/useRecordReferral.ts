@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 import {
-    getReferralSource,
+    getReferral,
     markReferralSent
 } from '@/utils/referralSource'
 
@@ -9,10 +9,10 @@ import { recordReferral } from '@/api/referral'
 
 export const useRecordReferral = () => {
     useEffect(() => {
-        const source = getReferralSource(window.location.search)
+        const referral = getReferral(window.location.search)
 
-        if (!source || !markReferralSent(source)) return
+        if (!referral || !markReferralSent(referral)) return
 
-        recordReferral(source).catch(() => undefined)
+        recordReferral(referral).catch(() => undefined)
     }, [])
 }

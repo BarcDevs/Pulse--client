@@ -41,7 +41,7 @@ Launch emails link to `/?utm_source=launch&utm_campaign=<slug>&lm=<token>`. On l
 
 ### Referral links
 
-Any link can carry `?ref=<source>` (e.g. `https://pulserehab.app/?ref=reddit-post1`). On landing, on any page, `ReferralTracker` (`useRecordReferral`) sends `POST /referral` with `{ source }` once per visit (flag in `sessionStorage`); a source outside `[a-z0-9_-]{1,40}` (after trimming and lowercasing) is not sent, and failures are ignored. The server keeps it in the `referral_source` httpOnly cookie and stores it with the user id (`UserReferral`) when the first user is created: a guest, a signup or a Google sign-in. The client never sends `ref` at signup. Stats are queried from the database by `source`.
+Any link can carry `?ref=<source>`, `utm_source` and `utm_campaign`, each optional and in any mix (e.g. `https://pulserehab.app/?ref=reddit-post1&utm_source=reddit`). On landing, on any page, `ReferralTracker` (`useRecordReferral`) sends `POST /referral` with the valid ones once per visit (flag in `sessionStorage`); each value is trimmed, lowercased and must match `[a-z0-9_.-]{1,60}`, an invalid one is left out, a link with none sends nothing, and failures are ignored. The server keeps them in the `referral_source` httpOnly cookie and stores them with the user id (`UserReferral`) when the first user is created: a guest, a signup or a Google sign-in. The client never sends them at signup. Admins read the counts from `GET /referral/stats`.
 
 **User Profiles**
 Profiles capture bio, location, timezone, and emerging personalization through health interests and activity preferences. These support improved recommendations and community connection.
