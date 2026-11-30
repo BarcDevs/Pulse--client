@@ -39,6 +39,10 @@ A space for patients to share experiences, ask questions, and connect with other
 
 Launch emails link to `/?utm_source=launch&utm_campaign=<slug>&lm=<token>`. On landing, on any page, `LaunchOpenTracker` (`useRecordLaunchOpen`) sends `POST /launch-funnel/open` with `{ token }` once per visit (flag in `sessionStorage`); a token that does not match `[A-Za-z0-9_-]{16,128}` is not sent, and failures are ignored. The server sets the `launch_token` httpOnly cookie and records the registration itself on signup, so the client never sends `lm` at signup.
 
+### Referral links
+
+Any link can carry `?ref=<source>`, `utm_source` and `utm_campaign`, each optional and in any mix (e.g. `https://pulserehab.app/?ref=reddit-post1&utm_source=reddit`). On landing, on any page, `ReferralTracker` (`useRecordReferral`) sends `POST /referral` with the valid ones once per visit (flag in `sessionStorage`); each value is trimmed, lowercased and must match `[a-z0-9_.-]{1,60}`, an invalid one is left out, a link with none sends nothing, and failures are ignored. The server keeps them in the `referral_source` httpOnly cookie and stores them with the user id (`UserReferral`) when the first user is created: a guest, a signup or a Google sign-in. The client never sends them at signup. Admins read the counts from `GET /referral/stats`.
+
 **User Profiles**
 Profiles capture bio, location, timezone, and emerging personalization through health interests and activity preferences. These support improved recommendations and community connection.
 
