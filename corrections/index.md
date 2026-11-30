@@ -95,3 +95,11 @@ Auto-recorded corrections.
 | Date | Entry |
 |---|---|
 | 02/11/2026 | Use an optimistic update, not a saving status label |
+
+## Dev Workflow — [[corrections/dev-workflow]]
+Releases, deploys and tooling that only runs on the owner's machine.
+
+| Date | Entry |
+|---|---|
+| 30/11/2026 | A held release needs a manual Deploy re-run; `ship-ok` alone does not deploy |
+| 30/11/2026 | graphify is local-only; do not run `graphify update` in cloud sessions |
