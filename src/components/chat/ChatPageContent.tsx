@@ -26,6 +26,7 @@ export const ChatPageContent = () => {
     const {
         messages,
         isSending,
+        isWaitingForReply,
         hasError,
         send
     } = useChat()
@@ -40,9 +41,6 @@ export const ChatPageContent = () => {
         setInputValue('')
         send(content).catch(() => undefined)
     }
-
-    const isTyping = !hasError
-        && messages.at(-1)?.role === 'user'
 
     const displayMessages = messages.map((message) => ({
         id: message.id,
@@ -62,7 +60,7 @@ export const ChatPageContent = () => {
             <div className={'flex-1 flex flex-col'}>
                 <ChatMessages
                     messages={displayMessages}
-                    isTyping={isTyping}
+                    isTyping={isWaitingForReply}
                 />
 
                 {hasError
