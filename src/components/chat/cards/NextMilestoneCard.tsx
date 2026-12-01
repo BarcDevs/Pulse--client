@@ -5,6 +5,11 @@ import { Card } from '@/components/shared/cards/Card'
 import { CardContent } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 
+import {
+    CHAT_PANEL_MILESTONE_DAYS,
+    CHAT_PANEL_MILESTONE_PERCENT
+} from '@/constants/chat'
+
 import { chatLocales } from '@/locales/chatLocales'
 
 export const NextMilestoneCard = () => {
@@ -17,16 +22,22 @@ export const NextMilestoneCard = () => {
                     {t(chatLocales.sidebar.nextMilestoneLabel)}
                 </p>
                 <h3 className={'mt-1 text-lg font-semibold'}>
-                    {t(chatLocales.sidebar.nextMilestoneTitle)}
+                    {t(
+                        chatLocales.sidebar.nextMilestoneTitle,
+                        { days: CHAT_PANEL_MILESTONE_DAYS }
+                    )}
                 </h3>
                 <Badge
                     variant={'onGradient'}
                     className={'mt-2'}
                 >
-                    {t(chatLocales.sidebar.nextMilestoneBadge)}
+                    {t(
+                        chatLocales.sidebar.nextMilestoneBadge,
+                        { percent: CHAT_PANEL_MILESTONE_PERCENT }
+                    )}
                 </Badge>
                 <Progress
-                    value={87}
+                    value={CHAT_PANEL_MILESTONE_PERCENT}
                     className={'mt-4 h-2 bg-white/20'}
                 />
             </CardContent>

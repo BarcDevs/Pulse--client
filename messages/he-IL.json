@@ -101,10 +101,19 @@
       "aiResponse2": "בוא נתחיל עם תרגיל קצר שיעזור לך להתמקד ברגע הנוכחי ולהרגיש קצת יותר יציב."
     },
     "sidebar": {
-      "nextMilestoneBadge": "{percent}% השלמת",
+      "nextMilestoneLabel": "אבן הדרך הבאה",
+      "nextMilestoneTitle": "{days} ימים",
+      "nextMilestoneBadge": "{percent}% הושלמו",
       "insightsTitle": "תובנות מהזמן האחרון",
+      "insightsTimeframe": "7 הימים האחרונים",
+      "emotionalTrendLabel": "מגמה רגשית",
+      "emotionalTrendTitle": "יציבות גוברת",
       "emotionalTrendDescription": "מצב הרוח שלך מרגיש יציב יותר לאחרונה",
-      "quote": "צעדים קטנים ועקביים יכולים ליצור שינוי משמעותי לאורך זמן."
+      "sleepQualityLabel": "איכות שינה",
+      "sleepQualityTitle": "השינה זקוקה לתשומת לב",
+      "sleepQualityDescription": "משך השינה הממוצע שלך ירד ב-45 דקות. עקביות היא המפתח.",
+      "quote": "צעדים קטנים ועקביים יכולים ליצור שינוי משמעותי לאורך זמן.",
+      "quoteAuthor": "קהילת {brandName}"
     }
   },
   "checkIn": {

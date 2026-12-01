@@ -109,6 +109,9 @@
       "emotionalTrendLabel": "Emotional trend",
       "emotionalTrendTitle": "More stable",
       "emotionalTrendDescription": "Your mood has been more balanced recently",
+      "sleepQualityLabel": "Sleep quality",
+      "sleepQualityTitle": "Rest needs attention",
+      "sleepQualityDescription": "Your average sleep has dropped by 45 minutes. Consistency is key.",
       "quote": "Consistent small steps can create meaningful change over time",
       "quoteAuthor": "{brandName} Community"
     }
