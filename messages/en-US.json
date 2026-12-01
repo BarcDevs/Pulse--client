@@ -84,6 +84,9 @@
     "pageSubtitle": "A space to reflect, ask questions, and feel supported",
     "badge": "Private and supportive",
     "suggestedForYou": "You might find this helpful",
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    },
     "messages": {
       "assistantLabel": "Support Chat",
       "youLabel": "You",
@@ -1531,6 +1534,11 @@
                   "Technical data",
                   "IP address, browser, device type, app version",
                   "Security, reliability, and troubleshooting"
+                ],
+                [
+                  "Chat",
+                  "Your chat messages, a summary of your recent check-ins, and the location in your profile",
+                  "Personalized support conversations"
                 ]
               ]
             },
@@ -1597,6 +1605,10 @@
                 {
                   "label": "Improve Pulse",
                   "text": "Understand how features are used so we can continue improving the product."
+                },
+                {
+                  "label": "Support chat",
+                  "text": "To write replies in the chat, your messages are sent to an AI provider. So the assistant knows how you have been doing, a short summary of your last 7 days of check-ins is sent with them: how many check-ins you made, your average mood and pain, your latest check-in, and your most common activities. Your three most recent notes are added only if you chose to share notes with AI, which you can change at any time in Settings, under <appPreferences>App Preferences</appPreferences>. To show the right crisis hotline numbers, your profile location is also sent to the AI provider, which reads only the country from it. We use your profile location for this and nothing else."
                 }
               ]
             }
@@ -1684,6 +1696,7 @@
           "title": "Data retention",
           "body": [
             "We keep your information only for as long as it is needed to provide Pulse, comply with legal obligations, and maintain the integrity of our services. When your account is deleted, your personal information is removed according to our data retention policies. Replies you left on other people's posts are the exception: they are kept as written, without your name or picture.",
+            "Your chat history is stored in our database until you delete it. When you delete a conversation, it and its messages are permanently deleted, from both the app and the database.",
             "If you try Pulse as a guest, your check-ins are kept in a temporary guest account for up to a week. If you do not save it with an email and a password, the account and its check-ins are then deleted."
           ]
         },

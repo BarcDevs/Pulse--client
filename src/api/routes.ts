@@ -61,6 +61,13 @@ export const ENDPOINTS = {
         tagsUnknown: '/forum/tags/unknown',
         postCategories: '/forum/posts/categories'
     },
+    chat: {
+        messages: '/chat/messages',
+        conversations: '/chat/conversations',
+        conversationMessages: (conversationId: string) =>
+            `/chat/conversations/${encodeSegment(conversationId)}/messages`,
+        socket: '/chat/ws'
+    },
     launchFunnel: {
         open: '/launch-funnel/open'
     },

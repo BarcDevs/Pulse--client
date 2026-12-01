@@ -13,9 +13,7 @@ export const NavSection = () => (
                     (item.href !== '/insights' || FEATURES.insights)
                     && (item.href !== ROUTES.PROGRESS || FEATURES.progressInsights)
                     && (item.href !== ROUTES.RECOVERY_GOALS || FEATURES.recoveryGoals)
-                    && (item.href !== '/community' || FEATURES.forumLinking)
-                    && (item.href !== '/chat' || FEATURES.chat)
-                )
+                    && (item.href !== '/community' || FEATURES.forumLinking)                )
             )
             .map((item) => (
                 <NavButton

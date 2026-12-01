@@ -4,6 +4,9 @@ export const chatLocales = {
     pageSubtitle: 'chat.pageSubtitle',
     badge: 'chat.badge',
     suggestedForYou: 'chat.suggestedForYou',
+    errors: {
+        generic: 'chat.errors.generic'
+    },
     messages: {
         assistantLabel: 'chat.messages.assistantLabel',
         youLabel: 'chat.messages.youLabel',

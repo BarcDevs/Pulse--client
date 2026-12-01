@@ -12,7 +12,7 @@ export const filterNavItemsByFeatures =
             if (item.href === ROUTES.PROGRESS && !FEATURES.progressInsights) return false
             if (item.href === ROUTES.RECOVERY_GOALS && !FEATURES.recoveryGoals) return false
             if (item.href === ROUTES.COMMUNITY && !FEATURES.forumLinking) return false
-            return !(item.href === ROUTES.CHAT && !FEATURES.chat)
+            return true
         }) as T[]
     }
 
