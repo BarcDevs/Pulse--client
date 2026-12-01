@@ -26,17 +26,17 @@ export const RecentInsightsCard = () => {
                     {t(chatLocales.sidebar.insightsTimeframe)}
                 </p>
             </CardHeader>
-            <CardContent className={'space-y-4'}>
+            <CardContent className={'space-y-3'}>
                 <InsightItem
                     icon={TrendingUp}
-                    iconBg={'bg-amber-100'}
+                    tone={'accent'}
                     label={t(chatLocales.sidebar.emotionalTrendLabel)}
                     title={t(chatLocales.sidebar.emotionalTrendTitle)}
                     description={t(chatLocales.sidebar.emotionalTrendDescription)}
                 />
                 <InsightItem
                     icon={Moon}
-                    iconBg={'bg-blue-100'}
+                    tone={'primary'}
                     label={t(chatLocales.sidebar.sleepQualityLabel)}
                     title={t(chatLocales.sidebar.sleepQualityTitle)}
                     description={t(chatLocales.sidebar.sleepQualityDescription)}

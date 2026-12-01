@@ -13,6 +13,14 @@ vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key
 }))
 
+vi.mock('next/image', () => ({
+    default: () => null
+}))
+
+vi.mock('@/context/AuthContext', () => ({
+    useAuth: () => ({ user: null })
+}))
+
 import { ChatMessages } from '../Messages'
 
 const messages = [

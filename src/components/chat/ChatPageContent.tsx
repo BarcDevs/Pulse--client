@@ -9,7 +9,10 @@ import {
 
 import { useChat } from '@/hooks/useChat'
 
-import { CHAT_MESSAGE_MAX_LENGTH } from '@/constants/chat'
+import {
+    CHAT_MESSAGE_MAX_LENGTH,
+    CHAT_SUGGESTIONS_MAX_MESSAGES
+} from '@/constants/chat'
 
 import { chatLocales } from '@/locales/chatLocales'
 
@@ -28,8 +31,8 @@ export const ChatPageContent = () => {
     } = useChat()
     const [inputValue, setInputValue] = useState('')
 
-    const handleSend = () => {
-        const content = inputValue.trim()
+    const sendContent = (text: string) => {
+        const content = text.trim()
 
         if (!content || isSending || content.length > CHAT_MESSAGE_MAX_LENGTH)
             return
@@ -73,8 +76,10 @@ export const ChatPageContent = () => {
 
                 <ChatInput
                     value={inputValue}
+                    showSuggestions={messages.length < CHAT_SUGGESTIONS_MAX_MESSAGES}
+                    onSuggestionAction={sendContent}
                     onChangeAction={setInputValue}
-                    onSendAction={handleSend}
+                    onSendAction={() => sendContent(inputValue)}
                 />
             </div>
 

@@ -2,14 +2,20 @@
 
 import { useTranslations } from 'next-intl'
 
-import type { SetState } from '@/types/react'
+import {
+    Dumbbell,
+    Leaf,
+    Moon
+} from 'lucide-react'
 
 import { ChipButton } from '@/components/shared/buttons/ChipButton'
 
 import { chatLocales } from '@/locales/chatLocales'
 
+const SUGGESTION_ICONS = [Moon, Dumbbell, Leaf]
+
 type ChatSuggestionsPanelProps = {
-    onSuggestionClick: SetState<string>
+    onSuggestionClick: (suggestion: string) => void
 }
 
 export const ChatSuggestionsPanel = ({
@@ -17,7 +23,9 @@ export const ChatSuggestionsPanel = ({
 }: ChatSuggestionsPanelProps) => {
     const t = useTranslations()
 
-    const suggestions = t.raw(chatLocales.messages.suggestions) as string[]
+    const suggestions = t.raw(
+        chatLocales.messages.suggestions
+    ) as string[]
 
     return (
         <div className={'mb-3'}>
@@ -26,17 +34,23 @@ export const ChatSuggestionsPanel = ({
             </p>
             <div className={'flex--wrap gap-2'}>
                 {suggestions.map(
-                    (suggestion) => (
-                        <ChipButton
-                            key={suggestion}
-                            size={'md'}
-                            onClick={() =>
-                                onSuggestionClick(suggestion)
-                            }
-                        >
-                            {suggestion}
-                        </ChipButton>
-                    )
+                    (suggestion, index) => {
+                        const Icon = SUGGESTION_ICONS[index]
+
+                        return (
+                            <ChipButton
+                                key={suggestion}
+                                size={'md'}
+                                className={'inline-flex items-center gap-2'}
+                                onClick={() =>
+                                    onSuggestionClick(suggestion)
+                                }
+                            >
+                                {Icon && <Icon className={'size-3.5'}/>}
+                                {suggestion}
+                            </ChipButton>
+                        )
+                    }
                 )}
             </div>
         </div>

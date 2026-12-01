@@ -83,7 +83,7 @@
     "pageTitle": "Support Chat",
     "pageSubtitle": "A space to reflect, ask questions, and feel supported",
     "badge": "Private and supportive",
-    "suggestedForYou": "You might find this helpful",
+    "suggestedForYou": "Suggested for you",
     "errors": {
       "generic": "Something went wrong. Please try again."
     },
@@ -95,8 +95,9 @@
       "exampleUserRestlessness": "I've been feeling a bit restless today...",
       "aiResponse1": "That can happen during recovery, especially when your mind or body feels unsettled. Sometimes it helps to slow things down and focus on what feels manageable right now.",
       "suggestions": [
-        "Try a grounding exercise",
-        "Improve your sleep environment"
+        "How can I improve my sleep?",
+        "Suggest a 5-minute stretching routine",
+        "Recovery-friendly meal ideas"
       ],
       "aiResponse2": "Let's begin with a grounding exercise. It can help bring your attention back to the present moment and create a sense of stability."
     },

@@ -2,20 +2,22 @@
 
 import { KeyboardEvent } from 'react'
 
-import type { SetState } from '@/types/react'
-
 import { ChatSuggestionsPanel } from '../suggestions/ChatSuggestionsPanel'
 
 import { ChatInputField } from './ChatInputField'
 
 type ChatInputProps = {
     value: string
-    onChangeAction: SetState<string>
+    showSuggestions?: boolean
+    onSuggestionAction: (suggestion: string) => void
+    onChangeAction: (value: string) => void
     onSendAction: () => void
 }
 
 export const ChatInput = ({
     value,
+    showSuggestions = true,
+    onSuggestionAction,
     onChangeAction,
     onSendAction
 }: ChatInputProps) => {
@@ -31,7 +33,11 @@ export const ChatInput = ({
     return (
         <div className={'border-t border-border bg-surface-card p-4'}>
             <div className={'mx-auto max-w-3xl'}>
-                <ChatSuggestionsPanel onSuggestionClick={onChangeAction}/>
+                {showSuggestions
+                    && <ChatSuggestionsPanel
+                        onSuggestionClick={onSuggestionAction}
+                    />
+                }
                 <ChatInputField
                     value={value}
                     onChange={onChangeAction}
