@@ -23,6 +23,14 @@ Replace hardcoded mock data with real API integration for pages with enabled fea
 
 ---
 
+## CRITICAL — Privacy Policy Re-acceptance
+
+| # | Scope | Note |
+|---|-------|------|
+| 1 | Server + client (separate session) | **[Critical, Bar 12/01/2026]** The privacy policy changed with the chat release (chat data flow, location and check-in summary sent to the AI provider; `PRIVACY_UPDATED_DATE` is 2026-11-24). Every user who already has an account must be told the policy changed and must accept it again. Needs a field for the accepted policy date or version on the user, a migration, an endpoint to record the acceptance, and a blocking dialog in the client until the user accepts. Not started; decided to run as its own session |
+
+---
+
 ## AI / Reflective Insights
 
 The `DailyObservation` card currently shows a static hardcoded description. This is temporary.
