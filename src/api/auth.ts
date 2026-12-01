@@ -6,6 +6,7 @@ import {
     getCsrfToken,
     setCsrfToken
 } from '@/lib/csrf'
+import { captureReferral } from '@/lib/referralCapture'
 
 import { api } from '@/api/index'
 import { ENDPOINTS } from '@/api/routes'
@@ -46,6 +47,8 @@ export const signup = async (userData: Omit<
 // Idempotent: a valid guest cookie gets the same guest back
 export const createGuest = async ():
     Promise<AuthResponse> => {
+    // The guest is created on landing; the referral cookie must exist before it
+    await captureReferral()
     const res = await api.post<Response<AuthResponse>>(
         ENDPOINTS.auth.guest
     )
