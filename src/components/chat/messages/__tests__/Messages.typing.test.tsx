@@ -48,4 +48,30 @@ describe('ChatMessages typing indicator', () => {
 
         expect(screen.queryByRole('status')).toBeNull()
     })
+
+    it('shows quick-reply chips only under the last message', () => {
+        render(
+            <ChatMessages
+                messages={[
+                    {
+                        id: 'a',
+                        role: 'assistant' as const,
+                        content: 'first',
+                        timestamp: '10:00',
+                        suggestions: ['Old chip']
+                    },
+                    {
+                        id: 'b',
+                        role: 'assistant' as const,
+                        content: 'second',
+                        timestamp: '10:01',
+                        suggestions: ['New chip']
+                    }
+                ]}
+            />
+        )
+
+        expect(screen.queryByText('Old chip')).toBeNull()
+        expect(screen.getByText('New chip')).toBeTruthy()
+    })
 })

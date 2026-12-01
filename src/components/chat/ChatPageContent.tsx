@@ -64,7 +64,7 @@ export const ChatPageContent = () => {
         id: message.id,
         role: message.role,
         content: message.content,
-        suggestions: message.suggestions,
+        suggestions: message.suggestions ?? undefined,
         timestamp: new Date(message.createdAt).toLocaleTimeString(
             locale,
             {

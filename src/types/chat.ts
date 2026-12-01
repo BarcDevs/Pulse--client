@@ -9,8 +9,8 @@ export type ChatMessage = {
     content: string
     status: ChatMessageStatus
     createdAt: string
-    // Quick replies the assistant offers; the server does not send them yet
-    suggestions?: string[]
+    // Up to 3 quick replies; stored messages carry null when there are none
+    suggestions?: string[] | null
 }
 
 export type ChatConversation = {
