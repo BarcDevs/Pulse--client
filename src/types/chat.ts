@@ -9,6 +9,8 @@ export type ChatMessage = {
     content: string
     status: ChatMessageStatus
     createdAt: string
+    // Quick replies the assistant offers; the server does not send them yet
+    suggestions?: string[]
 }
 
 export type ChatConversation = {
@@ -40,5 +42,10 @@ export type ChatSocketEvent = {
     message_id: string
     request_id: string
     seq: number
-    data: { text?: string, code?: string, reason?: string }
+    data: {
+        text?: string
+        code?: string
+        reason?: string
+        suggestions?: string[]
+    }
 }

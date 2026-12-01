@@ -46,6 +46,7 @@ export const ChatPageContent = () => {
         id: message.id,
         role: message.role,
         content: message.content,
+        suggestions: message.suggestions,
         timestamp: new Date(message.createdAt).toLocaleTimeString(
             locale,
             {
@@ -61,6 +62,7 @@ export const ChatPageContent = () => {
                 <ChatMessages
                     messages={displayMessages}
                     isTyping={isWaitingForReply}
+                    onSuggestionSelect={sendContent}
                 />
 
                 {hasError

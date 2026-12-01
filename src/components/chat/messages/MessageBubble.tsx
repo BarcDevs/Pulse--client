@@ -13,13 +13,15 @@ type MessageBubbleProps = {
     content: string
     timestamp: string
     suggestions?: string[]
+    onSuggestionSelect?: (suggestion: string) => void
 }
 
 export const MessageBubble = ({
     role,
     content,
     timestamp,
-    suggestions
+    suggestions,
+    onSuggestionSelect
 }: MessageBubbleProps) => {
     const t = useTranslations()
 
@@ -37,7 +39,10 @@ export const MessageBubble = ({
             </p>
 
             {suggestions
-                && <MessageSuggestions suggestions={suggestions}/>
+                && <MessageSuggestions
+                    suggestions={suggestions}
+                    onSelect={onSuggestionSelect}
+                />
             }
 
             <p

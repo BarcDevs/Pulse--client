@@ -17,11 +17,13 @@ type Message = {
 type ChatMessagesProps = {
     messages: Message[]
     isTyping?: boolean
+    onSuggestionSelect?: (suggestion: string) => void
 }
 
 export const ChatMessages = ({
     messages,
-    isTyping = false
+    isTyping = false,
+    onSuggestionSelect
 }: ChatMessagesProps) => (
     <div className={'flex-1 overflow-y-auto p-4 md:p-6'}>
         <div className={'mx-auto max-w-3xl space-y-6'}>
@@ -42,6 +44,7 @@ export const ChatMessages = ({
                         content={message.content}
                         timestamp={message.timestamp}
                         suggestions={message.suggestions}
+                        onSuggestionSelect={onSuggestionSelect}
                     />
                 </div>
             ))}
