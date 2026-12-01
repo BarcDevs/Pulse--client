@@ -61,7 +61,7 @@ New feature added → update client README, server PRD, AND server README same t
 AI insight texts are short by design (about two sentences; the daily observation title is 5 words or fewer in Hebrew, 7 in English). Layouts must not assume long text. Limits live in the server's `TEXT_LIMITS` table (`src/constants/aiInsight/textLimits.ts`); the client README states this.
 
 ## Design Files
-`docs/design/` — design system, JSX screen specs and OTP emails from Claude Design (reference when building UI). Older sessions/skills may still say `.claude/design/`; same content.
+`docs/design/` — design system, JSX screen specs and OTP emails from Claude Design (reference when building UI). Older sessions/skills may still say `.claude/design/`; same content. **The current design source of truth is the Claude Design canvas https://claude.ai/artifact/YQvB1tFHNgzK74MvfgomPY** (page "Pulse Prototype", screens via its sidebar, files under `project/`); the local copies can be older, so check the canvas first. Details in `docs/design/README.md`.
 Design-system elements with their own reusable look (buttons, badges; even one variant) get one base in `src/components/shared/<group>/` (look variants like primary/secondary/ghost are a variant style object on it) plus a separate component per distinct type (e.g. `TextButton`, `IconButton`), built from tokens. Every button uses a type, even with no `className` today. Primitives the design does not style stay a direct `ui/` import, no wrapper. Read `workflow/12-design-system-variants.md` before adding one.
 
 ## Code Style

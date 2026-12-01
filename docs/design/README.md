@@ -1,5 +1,16 @@
 # Handoff: Pulse — Recovery Sanctuary
 
+## Where the current design lives
+
+The up-to-date design is the **Claude Design canvas** "Pulse" (a Migrated Design artifact, owned by the project owner and private; open it signed in to the work account):
+
+https://claude.ai/artifact/YQvB1tFHNgzK74MvfgomPY
+
+- Open the canvas, pick the **Pulse Prototype** page, and use the prototype's sidebar to reach each screen. The chat screen is **AI Chat**.
+- Source files inside the canvas live under `project/` (for example `project/aichat.jsx` for chat, `project/sidebar.jsx`, `project/dashboard.jsx`). The canvas page list is `project/compat.json`.
+- The files in this folder (`docs/design/`) are older local exports. Where they differ from the canvas, the canvas wins: the chat screen here (`pages/chat/aichat.jsx`) predates the canvas version.
+- Before building or changing a screen, read its file in the canvas, not only the copy here, and diff against the running app (see the `match-design` skill).
+
 ## Overview
 Pulse is a recovery-support web application focused on mood/wellness check-ins, progress tracking, AI-assisted reflection, community support, and goal management. This handoff packages the complete prototype: a marketing/auth flow and a logged-in app with 14 internal screens, navigated via a persistent left sidebar.
 
