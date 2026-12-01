@@ -1,0 +1,43 @@
+import {
+    describe,
+    expect,
+    it,
+    vi
+} from 'vitest'
+
+import { render, screen } from '@testing-library/react'
+
+import { chatLocales } from '@/locales/chatLocales'
+
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key
+}))
+
+import { ChatMessages } from '../Messages'
+
+const messages = [
+    {
+        id: '1',
+        role: 'user' as const,
+        content: 'hello',
+        timestamp: '10:00'
+    }
+]
+
+describe('ChatMessages typing indicator', () => {
+    it('shows the indicator while a reply is awaited', () => {
+        render(<ChatMessages messages={messages} isTyping/>)
+
+        expect(
+            screen.getByRole('status', {
+                name: chatLocales.messages.typing
+            })
+        ).toBeTruthy()
+    })
+
+    it('hides the indicator by default', () => {
+        render(<ChatMessages messages={messages}/>)
+
+        expect(screen.queryByRole('status')).toBeNull()
+    })
+})

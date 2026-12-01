@@ -88,6 +88,8 @@
       "generic": "משהו השתבש. נסו שוב."
     },
     "messages": {
+      "assistantLabel": "צ'אט תמיכה",
+      "typing": "צ'אט התמיכה כותב",
       "youLabel": "אתה",
       "openingMessage": "היי {name}. אני כאן איתך היום. איך אתה מרגיש כרגע?",
       "exampleUserRestlessness": "הרגשתי קצת חסר מנוחה היום...",

@@ -88,6 +88,7 @@
       "generic": "Something went wrong. Please try again."
     },
     "messages": {
+      "typing": "Support Chat is typing",
       "assistantLabel": "Support Chat",
       "youLabel": "You",
       "openingMessage": "Hi {name}. I'm here with you today. How are you feeling right now?",

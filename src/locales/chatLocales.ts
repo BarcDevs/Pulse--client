@@ -10,6 +10,7 @@ export const chatLocales = {
     messages: {
         assistantLabel: 'chat.messages.assistantLabel',
         youLabel: 'chat.messages.youLabel',
+        typing: 'chat.messages.typing',
         openingMessage: 'chat.messages.openingMessage',
         exampleUserRestlessness: 'chat.messages.exampleUserRestlessness',
         aiResponse1: 'chat.messages.aiResponse1',

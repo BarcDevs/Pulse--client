@@ -38,6 +38,9 @@ export const ChatPageContent = () => {
         send(content).catch(() => undefined)
     }
 
+    const isTyping = !hasError
+        && messages.at(-1)?.role === 'user'
+
     const displayMessages = messages.map((message) => ({
         id: message.id,
         role: message.role,
@@ -54,7 +57,10 @@ export const ChatPageContent = () => {
     return (
         <div className={'flex h-[calc(100vh-4rem)]'}>
             <div className={'flex-1 flex flex-col'}>
-                <ChatMessages messages={displayMessages}/>
+                <ChatMessages
+                    messages={displayMessages}
+                    isTyping={isTyping}
+                />
 
                 {hasError
                     && <p
