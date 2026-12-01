@@ -56,7 +56,7 @@ export const ChatPageContent = () => {
     }))
 
     return (
-        <div className={'flex h-[calc(100vh-4rem)]'}>
+        <div className={'flex min-h-[calc(100dvh-9rem)] lg:h-[calc(100vh-4rem)]'}>
             <div className={'flex-1 flex flex-col'}>
                 <ChatMessages
                     messages={displayMessages}
