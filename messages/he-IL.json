@@ -85,7 +85,12 @@
     "badge": "פרטי ותומך",
     "suggestedForYou": "מומלץ עבורך",
     "errors": {
-      "generic": "משהו השתבש. נסו שוב."
+      "generic": "משהו השתבש. נסו שוב.",
+      "attachmentInvalid": "אפשר לצרף עד 5 קבצים, תמונות או PDF, עד 10MB כל אחד."
+    },
+    "attach": {
+      "label": "צרף קובץ",
+      "remove": "הסר את {name}"
     },
     "messages": {
       "assistantLabel": "צ'אט תמיכה",

@@ -9,10 +9,14 @@ import {
 
 import { useChat } from '@/hooks/useChat'
 
+import { addChatAttachments } from '@/lib/chat/attachments'
+
 import {
     CHAT_MESSAGE_MAX_LENGTH,
     CHAT_SUGGESTIONS_MAX_MESSAGES
 } from '@/constants/chat'
+
+import { FEATURES } from '@/config/features'
 
 import { chatLocales } from '@/locales/chatLocales'
 
@@ -31,6 +35,20 @@ export const ChatPageContent = () => {
         send
     } = useChat()
     const [inputValue, setInputValue] = useState('')
+    const [attachments, setAttachments] = useState<File[]>([])
+    const [attachmentsInvalid, setAttachmentsInvalid] = useState(false)
+
+    const handleAttach = (incoming: File[]) => {
+        const result = addChatAttachments(attachments, incoming)
+
+        setAttachments(result.files)
+        setAttachmentsInvalid(result.hasRejected)
+    }
+
+    const handleRemoveAttachment = (index: number) => {
+        setAttachments((previous) => previous.filter((_, i) => i !== index))
+        setAttachmentsInvalid(false)
+    }
 
     const sendContent = (text: string) => {
         const content = text.trim()
@@ -65,18 +83,25 @@ export const ChatPageContent = () => {
                     onSuggestionSelect={sendContent}
                 />
 
-                {hasError
+                {(hasError || attachmentsInvalid)
                     && <p
                         role={'alert'}
                         className={'px-4 pb-2 text-center text-sm text-destructive'}
                     >
-                        {t(chatLocales.errors.generic)}
+                        {t(hasError
+                            ? chatLocales.errors.generic
+                            : chatLocales.errors.attachmentInvalid)}
                     </p>
                 }
 
                 <ChatInput
                     value={inputValue}
                     showSuggestions={messages.length < CHAT_SUGGESTIONS_MAX_MESSAGES}
+                    attachments={attachments}
+                    onAttachAction={FEATURES.chatAttachments
+                        ? handleAttach
+                        : undefined}
+                    onRemoveAttachmentAction={handleRemoveAttachment}
                     onSuggestionAction={sendContent}
                     onChangeAction={setInputValue}
                     onSendAction={() => sendContent(inputValue)}

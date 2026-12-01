@@ -85,7 +85,12 @@
     "badge": "Private and supportive",
     "suggestedForYou": "Suggested for you",
     "errors": {
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "attachmentInvalid": "You can attach up to 5 images or PDFs, 10 MB each."
+    },
+    "attach": {
+      "label": "Attach a file",
+      "remove": "Remove {name}"
     },
     "messages": {
       "typing": "Support Chat is typing",

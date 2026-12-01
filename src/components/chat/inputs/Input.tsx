@@ -4,11 +4,15 @@ import { KeyboardEvent } from 'react'
 
 import { ChatSuggestionsPanel } from '../suggestions/ChatSuggestionsPanel'
 
+import { AttachmentList } from './AttachmentList'
 import { ChatInputField } from './ChatInputField'
 
 type ChatInputProps = {
     value: string
     showSuggestions?: boolean
+    attachments?: File[]
+    onAttachAction?: (files: File[]) => void
+    onRemoveAttachmentAction?: (index: number) => void
     onSuggestionAction: (suggestion: string) => void
     onChangeAction: (value: string) => void
     onSendAction: () => void
@@ -17,6 +21,9 @@ type ChatInputProps = {
 export const ChatInput = ({
     value,
     showSuggestions = true,
+    attachments = [],
+    onAttachAction,
+    onRemoveAttachmentAction,
     onSuggestionAction,
     onChangeAction,
     onSendAction
@@ -38,9 +45,16 @@ export const ChatInput = ({
                         onSuggestionClick={onSuggestionAction}
                     />
                 }
+                {attachments.length > 0 && onRemoveAttachmentAction
+                    && <AttachmentList
+                        files={attachments}
+                        onRemove={onRemoveAttachmentAction}
+                    />
+                }
                 <ChatInputField
                     value={value}
                     onChange={onChangeAction}
+                    onAttach={onAttachAction}
                     onSend={onSendAction}
                     onKeyDown={handleKeyDown}
                 />

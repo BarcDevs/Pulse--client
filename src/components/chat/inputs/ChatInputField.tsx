@@ -9,9 +9,12 @@ import { Input } from '@/components/shared/inputs/Input'
 
 import { chatLocales } from '@/locales/chatLocales'
 
+import { AttachButton } from './AttachButton'
+
 type ChatInputFieldProps = {
     value: string
     onChange: (value: string) => void
+    onAttach?: (files: File[]) => void
     onSend: () => void
     onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void
 }
@@ -19,6 +22,7 @@ type ChatInputFieldProps = {
 export const ChatInputField = ({
     value,
     onChange,
+    onAttach,
     onSend,
     onKeyDown
 }: ChatInputFieldProps) => {
@@ -26,6 +30,7 @@ export const ChatInputField = ({
 
     return (
         <div className={'flex items-center gap-2'}>
+            {onAttach && <AttachButton onFilesSelected={onAttach}/>}
             <Input
                 id={'chatInput'}
                 type={'text'}

@@ -5,7 +5,12 @@ export const chatLocales = {
     badge: 'chat.badge',
     suggestedForYou: 'chat.suggestedForYou',
     errors: {
-        generic: 'chat.errors.generic'
+        generic: 'chat.errors.generic',
+        attachmentInvalid: 'chat.errors.attachmentInvalid'
+    },
+    attach: {
+        label: 'chat.attach.label',
+        remove: 'chat.attach.remove'
     },
     messages: {
         assistantLabel: 'chat.messages.assistantLabel',
