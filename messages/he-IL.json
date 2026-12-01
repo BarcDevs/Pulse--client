@@ -104,7 +104,7 @@
     "sidebar": {
       "nextMilestoneLabel": "אבן הדרך הבאה",
       "nextMilestoneTitle": "{days} ימים",
-      "nextMilestoneBadge": "{percent}% הושלמו",
+      "nextMilestoneBadge": "עוד {days} ימים",
       "insightsTitle": "תובנות מהזמן האחרון",
       "insightsTimeframe": "7 הימים האחרונים",
       "emotionalTrendLabel": "מגמה רגשית",
