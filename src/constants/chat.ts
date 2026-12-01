@@ -1,0 +1,3 @@
+export const CHAT_SOCKET_RECONNECT_MS = 3000
+
+export const CHAT_MESSAGE_MAX_LENGTH = 2000

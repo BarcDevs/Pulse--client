@@ -1,0 +1,44 @@
+export type ChatLocale = 'he' | 'en'
+
+export type ChatMessageStatus
+    = 'complete' | 'streaming' | 'failed' | 'blocked'
+
+export type ChatMessage = {
+    id: string
+    role: 'user' | 'assistant'
+    content: string
+    status: ChatMessageStatus
+    createdAt: string
+}
+
+export type ChatConversation = {
+    id: string
+    title: string
+    updatedAt: string
+}
+
+export type ChatPage<T> = {
+    items: T[]
+    nextCursor: string | null
+}
+
+export type ChatAccepted = {
+    conversationId: string
+    messageId: string
+    status: 'accepted'
+}
+
+export type ChatSocketEventType
+    = 'message.delta'
+    | 'message.complete'
+    | 'message.failed'
+    | 'message.blocked'
+
+export type ChatSocketEvent = {
+    type: ChatSocketEventType
+    conversation_id: string
+    message_id: string
+    request_id: string
+    seq: number
+    data: { text?: string, code?: string, reason?: string }
+}

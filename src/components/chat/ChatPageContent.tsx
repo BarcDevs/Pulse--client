@@ -2,39 +2,69 @@
 
 import { useState } from 'react'
 
-import { initialChatMessages } from '@/mocks/chatMessages'
+import {
+    useLocale,
+    useTranslations
+} from 'next-intl'
+
+import { useChat } from '@/hooks/useChat'
+
+import { CHAT_MESSAGE_MAX_LENGTH } from '@/constants/chat'
+
+import { chatLocales } from '@/locales/chatLocales'
 
 import { ChatInput } from './inputs/Input'
 import { ChatMessages } from './messages/Messages'
 import { ChatPanel } from './ChatPanel'
 
-// TODO: Implement real AI chat API and add error handling for chat failures
 export const ChatPageContent = () => {
-    const [messages, setMessages] = useState(initialChatMessages)
+    const t = useTranslations()
+    const locale = useLocale()
+    const {
+        messages,
+        isSending,
+        hasError,
+        send
+    } = useChat()
     const [inputValue, setInputValue] = useState('')
 
     const handleSend = () => {
-        if (!inputValue.trim())
+        const content = inputValue.trim()
+
+        if (!content || isSending || content.length > CHAT_MESSAGE_MAX_LENGTH)
             return
 
-        const newMessage = {
-            id: Date.now().toString(),
-            role: 'user' as const,
-            content: inputValue,
-            timestamp: new Date().toLocaleTimeString([], {
+        setInputValue('')
+        send(content).catch(() => undefined)
+    }
+
+    const displayMessages = messages.map((message) => ({
+        id: message.id,
+        role: message.role,
+        content: message.content,
+        timestamp: new Date(message.createdAt).toLocaleTimeString(
+            locale,
+            {
                 hour: '2-digit',
                 minute: '2-digit'
-            })
-        }
-
-        setMessages([...messages, newMessage])
-        setInputValue('')
-    }
+            }
+        )
+    }))
 
     return (
         <div className={'flex h-[calc(100vh-4rem)]'}>
             <div className={'flex-1 flex flex-col'}>
-                <ChatMessages messages={messages}/>
+                <ChatMessages messages={displayMessages}/>
+
+                {hasError
+                    && <p
+                        role={'alert'}
+                        className={'px-4 pb-2 text-center text-sm text-destructive'}
+                    >
+                        {t(chatLocales.errors.generic)}
+                    </p>
+                }
+
                 <ChatInput
                     value={inputValue}
                     onChangeAction={setInputValue}

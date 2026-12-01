@@ -15,8 +15,6 @@ export const FEATURES = {
     shareProgress: true,
     // Community forum - post sharing and linking
     forumLinking: true,
-    // Chat with AI assistant for recovery support
-    chat: false,
     // Community mentors
     mentors: false,
     // Profile preferences - system privacy and notification settings
