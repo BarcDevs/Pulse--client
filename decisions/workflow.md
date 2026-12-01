@@ -38,3 +38,14 @@ When you relay an approval yourself: quote the user's words verbatim, name the a
 
 **How to apply:** do not add fix, review or merge steps back to the watcher; they belong to the fixer.
 
+---
+
+## 01/12/2026 — The ship rules are the only deploy gate: no required reviewer on `aws-production`
+
+**Problem:** every deploy to production waited for an approval click on the `aws-production` environment (required reviewer: the owner), on top of the ship rules (`classify`, `needs-review` / `ship-ok`). A held release needed two clearances, the label and then the click, and a Deploy run could sit in `waiting` for hours.
+
+**Decision (owner):** remove the required-reviewer rule from the `aws-production` environment in both repos. The ship rules are the only gate. "יש כבר את השיפ אוקיי, אני לא צריך גם את זה וגם את זה, זה מיותר."
+
+**Why over alternatives:** keeping both gave no extra protection for a release the owner had already cleared with `ship-ok`, and it blocked releases the ship rules let through.
+
+**How to apply:** the deploy job keeps `environment: aws-production`: the deploy role's IAM trust policy accepts tokens only from that environment, so removing the line would break the deploy. Keep the environment's branch policy (`main` only). The job guard against fork PRs in `deploy.yml` is a separate control and stays. A held release is cleared with `ship-ok` (or by removing `needs-review`) and then needs a manual Deploy re-run, as recorded in `corrections/dev-workflow.md` (30/11/2026).

@@ -21,7 +21,7 @@ type Config = {
 const config: Config = {
     hostname: process.env.NEXT_PUBLIC_HOSTNAME || 'http://localhost:5173',
     appDomain: process.env.NEXT_PUBLIC_APP_DOMAIN || 'https://pulse.app',
-    serverApiVersion: process.env.NEXT_PUBLIC_SERVER_API_VERSION || 'v1',
+    serverApiVersion: process.env.NEXT_PUBLIC_SERVER_API_VERSION || 'v2',
     isDev: process.env.NODE_ENV === 'development',
     loginDuration: 7 * dayInMs,
     communityDraftTtlMinutes: 5,
