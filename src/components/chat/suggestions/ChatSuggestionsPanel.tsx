@@ -17,10 +17,7 @@ export const ChatSuggestionsPanel = ({
 }: ChatSuggestionsPanelProps) => {
     const t = useTranslations()
 
-    const suggestions = [
-        t(chatLocales.messages.suggestions[0]),
-        t(chatLocales.messages.suggestions[1])
-    ]
+    const suggestions = t.raw(chatLocales.messages.suggestions) as string[]
 
     return (
         <div className={'mb-3'}>
