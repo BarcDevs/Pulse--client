@@ -49,6 +49,9 @@ export const useChat = () => {
     const [messages, setMessages] = useState<ChatMessage[]>([])
     const [isSending, setIsSending] = useState(false)
     const [hasError, setHasError] = useState(false)
+    // Only a message sent in this session is awaited: an opened old conversation
+    // may end with a user message whose reply never came, and must not look busy
+    const [isAwaitingReply, setIsAwaitingReply] = useState(false)
     const [conversationId, setConversationId] = useState<string | null>(null)
     const conversationIdRef = useRef<string | null>(null)
 
@@ -128,7 +131,7 @@ export const useChat = () => {
         && !lastMessage.content
 
     const isWaitingForReply = !hasError
-        && (lastMessage?.role === 'user' || isEmptyStreamingReply)
+        && ((isAwaitingReply && lastMessage?.role === 'user') || isEmptyStreamingReply)
 
     // Pub/Sub is at-most-once: events sent while the socket was down are gone,
     // so ask the server until that reply is finished
@@ -162,6 +165,7 @@ export const useChat = () => {
 
         setHasError(false)
         setIsSending(true)
+        setIsAwaitingReply(true)
         setMessages((previous) => [
             ...previous,
             {
@@ -201,12 +205,14 @@ export const useChat = () => {
     }
 
     const startNewChat = () => {
+        setIsAwaitingReply(false)
         activateConversation(null)
         setMessages([])
         setHasError(false)
     }
 
     const openConversation = async (id: string) => {
+        setIsAwaitingReply(false)
         activateConversation(id)
         setMessages([])
         setHasError(false)
