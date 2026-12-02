@@ -17,6 +17,7 @@ import type {
 import { applyChatEvent } from '@/lib/chat/applyChatEvent'
 
 import {
+    CHAT_REPLY_POLL_MS,
     CHAT_REPLY_TIMEOUT_MS,
     CHAT_SOCKET_RECONNECT_MS
 } from '@/constants/chat'
@@ -57,15 +58,21 @@ export const useChat = () => {
     }, [])
 
     // Pub/Sub is at-most-once: after a (re)connect, reload the stored state.
-    const recover = useCallback(async () => {
+    const recover = useCallback(async (onlyWhenFinished = false) => {
         const conversationId = conversationIdRef.current
 
         if (!conversationId)
             return
 
         const page = await fetchChatMessages(conversationId)
+        const stored = [...page.items].reverse()
 
-        setMessages([...page.items].reverse())
+        // While polling, keep what the socket already showed until the reply is done
+        if (onlyWhenFinished && stored.at(-1)?.status === 'streaming')
+            return
+
+        if (conversationIdRef.current === conversationId)
+            setMessages(stored)
     }, [])
 
     useEffect(() => {
@@ -113,8 +120,28 @@ export const useChat = () => {
         }
     }, [recover, activateConversation])
 
+    const lastMessage = messages.at(-1)
+    // A stored reply that has not started streaming here (for example after the
+    // socket reconnected and the page was reloaded) is still being waited for
+    const isEmptyStreamingReply = lastMessage?.role === 'assistant'
+        && lastMessage.status === 'streaming'
+        && !lastMessage.content
+
     const isWaitingForReply = !hasError
-        && messages.at(-1)?.role === 'user'
+        && (lastMessage?.role === 'user' || isEmptyStreamingReply)
+
+    // Pub/Sub is at-most-once: events sent while the socket was down are gone,
+    // so ask the server until that reply is finished
+    useEffect(() => {
+        if (!isEmptyStreamingReply)
+            return undefined
+
+        const timer = setInterval(() => {
+            recover(true).catch(() => undefined)
+        }, CHAT_REPLY_POLL_MS)
+
+        return () => clearInterval(timer)
+    }, [isEmptyStreamingReply, recover])
 
     useEffect(() => {
         if (!isWaitingForReply)

@@ -96,7 +96,12 @@ export const ChatPageContent = () => {
         openConversation(id).catch(() => undefined)
     }
 
-    const displayMessages = messages.map((message) => ({
+    // A reply that has not produced any text yet shows as the typing indicator, not an empty bubble
+    const displayMessages = messages
+        .filter((message) => !(message.role === 'assistant'
+            && message.status === 'streaming'
+            && !message.content))
+        .map((message) => ({
         id: message.id,
         role: message.role,
         content: message.content,

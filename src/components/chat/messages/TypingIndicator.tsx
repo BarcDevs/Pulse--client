@@ -15,7 +15,7 @@ export const TypingIndicator = () => {
         <div
             role={'status'}
             aria-label={t(chatLocales.messages.typing)}
-            className={'flex flex-row gap-3'}
+            className={'flex flex-row-reverse gap-3'}
         >
             <MessageAvatar role={'assistant'}/>
 

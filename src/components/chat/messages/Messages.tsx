@@ -52,9 +52,10 @@ export const ChatMessages = ({
                     key={message.id}
                     className={cn(
                         'flex gap-3',
+                        // The user's bubble sits at the start side of the language, Spark's at the end
                         message.role === 'user'
-                            ? 'flex-row-reverse'
-                            : 'flex-row'
+                            ? 'flex-row'
+                            : 'flex-row-reverse'
                     )}
                 >
                     <MessageAvatar role={message.role}/>

@@ -30,8 +30,8 @@ export const MessageBubble = ({
             className={cn(
                 'max-w-[80%] rounded-[14px] px-4 py-3',
                 role === 'user'
-                    ? 'rounded-se-[4px] bg-primary text-white'
-                    : 'rounded-ss-[4px] bg-surface-card text-foreground shadow-sm'
+                    ? 'rounded-ss-[4px] bg-primary text-white'
+                    : 'rounded-se-[4px] bg-surface-card text-foreground shadow-sm'
             )}
         >
             <p className={'whitespace-pre-wrap text-sm leading-relaxed'}>
