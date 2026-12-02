@@ -108,7 +108,7 @@ export const ChatPageContent = () => {
                 />
             </div>
 
-            <ChatPanel/>
+            {FEATURES.chatInsightsPanel && <ChatPanel/>}
         </div>
     )
 }
