@@ -15,11 +15,12 @@ import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
 
 import { addChatAttachments } from '@/lib/chat/attachments'
+import { toDisplayMessages } from '@/lib/chat/toDisplayMessages'
 
-import { CHAT_MESSAGE_MAX_LENGTH } from '@/constants/chat'
 import { chatQueryKeys } from '@/constants/queryKeys'
 
 import { FEATURES } from '@/config/features'
+import chatFormConfig from '@/config/schema/chatForm'
 
 import { useAuth } from '@/context/AuthContext'
 
@@ -69,7 +70,7 @@ export const ChatPageContent = () => {
     const sendContent = (text: string) => {
         const content = text.trim()
 
-        if (!content || isSending || content.length > CHAT_MESSAGE_MAX_LENGTH)
+        if (!content || isSending || content.length > chatFormConfig.message.maxLength)
             return
 
         setInputValue('')
@@ -96,24 +97,7 @@ export const ChatPageContent = () => {
         openConversation(id).catch(() => undefined)
     }
 
-    // A reply that has not produced any text yet shows as the typing indicator, not an empty bubble
-    const displayMessages = messages
-        .filter((message) => !(message.role === 'assistant'
-            && message.status === 'streaming'
-            && !message.content))
-        .map((message) => ({
-        id: message.id,
-        role: message.role,
-        content: message.content,
-        suggestions: message.suggestions ?? undefined,
-        timestamp: new Date(message.createdAt).toLocaleTimeString(
-            locale,
-            {
-                hour: '2-digit',
-                minute: '2-digit'
-            }
-        )
-    }))
+    const displayMessages = toDisplayMessages(messages, locale)
 
     return (
         <div className={'flex min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-4rem)]'}>

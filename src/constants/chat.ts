@@ -1,7 +1,5 @@
 export const CHAT_SOCKET_RECONNECT_MS = 3000
 
-export const CHAT_MESSAGE_MAX_LENGTH = 2000
-
 export const CHAT_ATTACHMENT_MAX_FILES = 5
 
 export const CHAT_ATTACHMENT_MAX_BYTES = 10 * 1024 * 1024
