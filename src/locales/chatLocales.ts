@@ -30,6 +30,8 @@ export const chatLocales = {
         newChat: 'chat.sidebar.newChat',
         historyTitle: 'chat.sidebar.historyTitle',
         untitled: 'chat.sidebar.untitled',
+        openHistory: 'chat.sidebar.openHistory',
+        closeHistory: 'chat.sidebar.closeHistory',
         historyEmptyTitle: 'chat.sidebar.historyEmptyTitle',
         historyEmptyText: 'chat.sidebar.historyEmptyText',
         insightsTitle: 'chat.sidebar.insightsTitle',

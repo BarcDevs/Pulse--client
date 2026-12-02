@@ -114,6 +114,8 @@
       "newChat": "New chat",
       "historyTitle": "Chat history",
       "untitled": "New chat",
+      "openHistory": "Open chat history",
+      "closeHistory": "Close chat history",
       "historyEmptyTitle": "No chat history yet",
       "historyEmptyText": "Start a new chat and it will show up here.",
       "insightsTitle": "Recent insights",

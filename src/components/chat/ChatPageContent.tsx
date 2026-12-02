@@ -23,6 +23,7 @@ import { useAuth } from '@/context/AuthContext'
 
 import { chatLocales } from '@/locales/chatLocales'
 
+import { ChatHistoryDrawer } from './history/ChatHistoryDrawer'
 import { ChatInput } from './inputs/Input'
 import { ChatWelcome } from './messages/ChatWelcome'
 import { ChatMessages } from './messages/Messages'
@@ -102,6 +103,17 @@ export const ChatPageContent = () => {
     return (
         <div className={'flex min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-4rem)]'}>
             <div className={'flex min-w-0 flex-1 flex-col'}>
+                {conversations.length > 0 && (
+                    <div className={'flex justify-end px-4 pt-2.5 md:px-6 lg:hidden'}>
+                        <button
+                            type={'button'}
+                            onClick={handleNewChat}
+                            className={'rounded-full border border-border bg-surface-card px-3 py-1.5 text-xs font-semibold text-primary'}
+                        >
+                            {t(chatLocales.sidebar.newChat)}
+                        </button>
+                    </div>
+                )}
                 <ChatMessages
                     messages={displayMessages}
                     isTyping={isWaitingForReply}
@@ -136,6 +148,14 @@ export const ChatPageContent = () => {
                 />
                 </div>
             </div>
+
+            <ChatHistoryDrawer
+                conversations={conversations}
+                isLoading={isLoadingConversations}
+                activeConversationId={conversationId}
+                onNewChatAction={handleNewChat}
+                onOpenChatAction={handleOpenChat}
+            />
 
             <ChatPanel
                 conversations={conversations}
