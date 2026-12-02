@@ -23,21 +23,21 @@ const nextContent = (
 }
 
 // Folds one socket event into the message list. A delta that is not newer than
-// the last applied seq is dropped, so a duplicate never doubles the text.
+// the last applied seq is dropped, so a duplicate never doubles the text. Pure:
+// the seq lives on the message, because React may run a state updater twice.
 export const applyChatEvent = (
     messages: ChatMessage[],
-    event: ChatSocketEvent,
-    seqByMessage: Map<string, number>
+    event: ChatSocketEvent
 ): ChatMessage[] => {
-    const lastSeq = seqByMessage.get(event.message_id) ?? -1
-
-    if (event.type === 'message.delta' && event.seq <= lastSeq)
-        return messages
-
-    seqByMessage.set(event.message_id, event.seq)
-
     const status = statusByType[event.type]
     const existing = messages.find(({ id }) => id === event.message_id)
+
+    if (
+        event.type === 'message.delta'
+        && existing
+        && event.seq <= (existing.lastSeq ?? -1)
+    )
+        return messages
 
     if (!existing) {
         return [
@@ -48,7 +48,8 @@ export const applyChatEvent = (
                 content: nextContent(event, ''),
                 status,
                 createdAt: new Date().toISOString(),
-                suggestions: event.data.suggestions
+                suggestions: event.data.suggestions,
+                lastSeq: event.seq
             }
         ]
     }
@@ -58,7 +59,8 @@ export const applyChatEvent = (
             ...message,
             content: nextContent(event, message.content),
             status,
-            suggestions: event.data.suggestions ?? message.suggestions
+            suggestions: event.data.suggestions ?? message.suggestions,
+            lastSeq: event.seq
         }
         : message)
 }

@@ -50,7 +50,6 @@ export const useChat = () => {
     const [hasError, setHasError] = useState(false)
     const [conversationId, setConversationId] = useState<string | null>(null)
     const conversationIdRef = useRef<string | null>(null)
-    const seqByMessageRef = useRef(new Map<string, number>())
 
     const activateConversation = useCallback((id: string | null) => {
         conversationIdRef.current = id
@@ -96,11 +95,7 @@ export const useChat = () => {
                 if (event.type === 'message.failed')
                     setHasError(true)
 
-                setMessages((previous) => applyChatEvent(
-                    previous,
-                    event,
-                    seqByMessageRef.current
-                ))
+                setMessages((previous) => applyChatEvent(previous, event))
             }
 
             socket.onclose = () => {
@@ -180,14 +175,12 @@ export const useChat = () => {
 
     const startNewChat = () => {
         activateConversation(null)
-        seqByMessageRef.current.clear()
         setMessages([])
         setHasError(false)
     }
 
     const openConversation = async (id: string) => {
         activateConversation(id)
-        seqByMessageRef.current.clear()
         setMessages([])
         setHasError(false)
 

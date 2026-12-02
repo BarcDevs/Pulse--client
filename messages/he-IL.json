@@ -97,8 +97,8 @@
       "remove": "הסר את {name}"
     },
     "messages": {
-      "assistantLabel": "צ'אט תמיכה",
-      "typing": "צ'אט התמיכה כותב",
+      "assistantLabel": "Spark",
+      "typing": "Spark כותב",
       "youLabel": "אתה",
       "openingMessage": "היי {name}. אני כאן איתך היום. איך אתה מרגיש כרגע?",
       "exampleUserRestlessness": "הרגשתי קצת חסר מנוחה היום...",
