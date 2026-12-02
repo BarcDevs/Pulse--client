@@ -7,6 +7,9 @@ import {
     useTranslations
 } from 'next-intl'
 
+import { useQueryClient } from '@tanstack/react-query'
+
+import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
 
 import { addChatAttachments } from '@/lib/chat/attachments'
@@ -15,6 +18,7 @@ import {
     CHAT_MESSAGE_MAX_LENGTH,
     CHAT_SUGGESTIONS_MAX_MESSAGES
 } from '@/constants/chat'
+import { chatQueryKeys } from '@/constants/queryKeys'
 
 import { FEATURES } from '@/config/features'
 
@@ -28,12 +32,17 @@ export const ChatPageContent = () => {
     const t = useTranslations()
     const locale = useLocale()
     const {
+        conversationId,
         messages,
         isSending,
         isWaitingForReply,
         hasError,
-        send
+        send,
+        startNewChat,
+        openConversation
     } = useChat()
+    const queryClient = useQueryClient()
+    const { conversations } = useChatConversations()
     const [inputValue, setInputValue] = useState('')
     const [attachments, setAttachments] = useState<File[]>([])
     const [attachmentsInvalid, setAttachmentsInvalid] = useState(false)
@@ -57,7 +66,19 @@ export const ChatPageContent = () => {
             return
 
         setInputValue('')
-        send(content).catch(() => undefined)
+        send(content)
+            .then(() => queryClient.invalidateQueries({ queryKey: chatQueryKeys.conversations }))
+            .catch(() => undefined)
+    }
+
+    const handleNewChat = () => {
+        setInputValue('')
+        startNewChat()
+    }
+
+    const handleOpenChat = (id: string) => {
+        setInputValue('')
+        openConversation(id).catch(() => undefined)
     }
 
     const displayMessages = messages.map((message) => ({
@@ -108,7 +129,12 @@ export const ChatPageContent = () => {
                 />
             </div>
 
-            {FEATURES.chatInsightsPanel && <ChatPanel/>}
+            <ChatPanel
+                conversations={conversations}
+                activeConversationId={conversationId}
+                onNewChatAction={handleNewChat}
+                onOpenChatAction={handleOpenChat}
+            />
         </div>
     )
 }

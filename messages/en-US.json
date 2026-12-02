@@ -107,9 +107,9 @@
       "aiResponse2": "Let's begin with a grounding exercise. It can help bring your attention back to the present moment and create a sense of stability."
     },
     "sidebar": {
-      "nextMilestoneLabel": "Next milestone",
-      "nextMilestoneTitle": "{days} days",
-      "nextMilestoneBadge": "{days} days to go",
+      "newChat": "New chat",
+      "historyTitle": "Chat history",
+      "untitled": "New chat",
       "insightsTitle": "Recent insights",
       "insightsTimeframe": "Last 7 days",
       "emotionalTrendLabel": "Emotional trend",
@@ -117,9 +117,7 @@
       "emotionalTrendDescription": "Your mood has been more balanced recently",
       "sleepQualityLabel": "Sleep quality",
       "sleepQualityTitle": "Rest needs attention",
-      "sleepQualityDescription": "Your average sleep has dropped by 45 minutes. Consistency is key.",
-      "quote": "Consistent small steps can create meaningful change over time",
-      "quoteAuthor": "{brandName} Community"
+      "sleepQualityDescription": "Your average sleep has dropped by 45 minutes. Consistency is key."
     }
   },
   "checkIn": {

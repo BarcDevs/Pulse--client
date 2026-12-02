@@ -48,8 +48,14 @@ export const useChat = () => {
     const [messages, setMessages] = useState<ChatMessage[]>([])
     const [isSending, setIsSending] = useState(false)
     const [hasError, setHasError] = useState(false)
+    const [conversationId, setConversationId] = useState<string | null>(null)
     const conversationIdRef = useRef<string | null>(null)
     const seqByMessageRef = useRef(new Map<string, number>())
+
+    const activateConversation = useCallback((id: string | null) => {
+        conversationIdRef.current = id
+        setConversationId(id)
+    }, [])
 
     // Pub/Sub is at-most-once: after a (re)connect, reload the stored state.
     const recover = useCallback(async () => {
@@ -85,7 +91,7 @@ export const useChat = () => {
                 if (!event || (currentId && event.conversation_id !== currentId))
                     return
 
-                conversationIdRef.current = event.conversation_id
+                activateConversation(event.conversation_id)
 
                 if (event.type === 'message.failed')
                     setHasError(true)
@@ -110,7 +116,7 @@ export const useChat = () => {
             clearTimeout(timer)
             socket?.close()
         }
-    }, [recover])
+    }, [recover, activateConversation])
 
     const isWaitingForReply = !hasError
         && messages.at(-1)?.role === 'user'
@@ -138,7 +144,7 @@ export const useChat = () => {
                 conversationIdRef.current
             )
 
-            conversationIdRef.current = accepted.conversationId
+            activateConversation(accepted.conversationId)
             setMessages((previous) => [
                 ...previous,
                 {
@@ -156,11 +162,38 @@ export const useChat = () => {
         }
     }
 
+    const startNewChat = () => {
+        activateConversation(null)
+        seqByMessageRef.current.clear()
+        setMessages([])
+        setHasError(false)
+    }
+
+    const openConversation = async (id: string) => {
+        activateConversation(id)
+        seqByMessageRef.current.clear()
+        setMessages([])
+        setHasError(false)
+
+        try {
+            const page = await fetchChatMessages(id)
+
+            // The user may have switched to another conversation meanwhile
+            if (conversationIdRef.current === id)
+                setMessages([...page.items].reverse())
+        } catch {
+            setHasError(true)
+        }
+    }
+
     return {
+        conversationId,
         messages,
         isSending,
         isWaitingForReply,
         hasError,
-        send
+        send,
+        startNewChat,
+        openConversation
     }
 }

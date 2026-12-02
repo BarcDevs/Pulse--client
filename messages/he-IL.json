@@ -107,9 +107,9 @@
       "aiResponse2": "בוא נתחיל עם תרגיל קצר שיעזור לך להתמקד ברגע הנוכחי ולהרגיש קצת יותר יציב."
     },
     "sidebar": {
-      "nextMilestoneLabel": "אבן הדרך הבאה",
-      "nextMilestoneTitle": "{days} ימים",
-      "nextMilestoneBadge": "עוד {days} ימים",
+      "newChat": "שיחה חדשה",
+      "historyTitle": "היסטוריית שיחות",
+      "untitled": "שיחה חדשה",
       "insightsTitle": "תובנות מהזמן האחרון",
       "insightsTimeframe": "7 הימים האחרונים",
       "emotionalTrendLabel": "מגמה רגשית",
@@ -117,9 +117,7 @@
       "emotionalTrendDescription": "מצב הרוח שלך מרגיש יציב יותר לאחרונה",
       "sleepQualityLabel": "איכות שינה",
       "sleepQualityTitle": "השינה זקוקה לתשומת לב",
-      "sleepQualityDescription": "משך השינה הממוצע שלך ירד ב-45 דקות. עקביות היא המפתח.",
-      "quote": "צעדים קטנים ועקביים יכולים ליצור שינוי משמעותי לאורך זמן.",
-      "quoteAuthor": "קהילת {brandName}"
+      "sleepQualityDescription": "משך השינה הממוצע שלך ירד ב-45 דקות. עקביות היא המפתח."
     }
   },
   "checkIn": {

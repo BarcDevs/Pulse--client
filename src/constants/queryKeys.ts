@@ -45,3 +45,7 @@ export const recoveryGoalsQueryKeys = {
     milestones: (goalId: string) =>
         ['recoveryGoals', goalId, 'milestones'] as const
 }
+
+export const chatQueryKeys = {
+    conversations: ['chat', 'conversations'] as const
+}

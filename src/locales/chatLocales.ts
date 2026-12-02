@@ -23,9 +23,9 @@ export const chatLocales = {
         aiResponse2: 'chat.messages.aiResponse2'
     },
     sidebar: {
-        nextMilestoneLabel: 'chat.sidebar.nextMilestoneLabel',
-        nextMilestoneTitle: 'chat.sidebar.nextMilestoneTitle',
-        nextMilestoneBadge: 'chat.sidebar.nextMilestoneBadge',
+        newChat: 'chat.sidebar.newChat',
+        historyTitle: 'chat.sidebar.historyTitle',
+        untitled: 'chat.sidebar.untitled',
         insightsTitle: 'chat.sidebar.insightsTitle',
         insightsTimeframe: 'chat.sidebar.insightsTimeframe',
         emotionalTrendLabel: 'chat.sidebar.emotionalTrendLabel',
@@ -33,8 +33,6 @@ export const chatLocales = {
         emotionalTrendDescription: 'chat.sidebar.emotionalTrendDescription',
         sleepQualityLabel: 'chat.sidebar.sleepQualityLabel',
         sleepQualityTitle: 'chat.sidebar.sleepQualityTitle',
-        sleepQualityDescription: 'chat.sidebar.sleepQualityDescription',
-        quote: 'chat.sidebar.quote',
-        quoteAuthor: 'chat.sidebar.quoteAuthor'
+        sleepQualityDescription: 'chat.sidebar.sleepQualityDescription'
     }
 } as const

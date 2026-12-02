@@ -1,22 +1,74 @@
-import { StickySidebar } from '@/components/shared/StickySidebar'
+'use client'
 
-import { InsightQuoteCard } from './cards/InsightQuoteCard'
-import { NextMilestoneCard } from './cards/NextMilestoneCard'
-import { RecentInsightsCard } from './cards/RecentInsightsCard'
+import { useLocale, useTranslations } from 'next-intl'
+
+import { Plus } from 'lucide-react'
+
+import type { ChatConversation } from '@/types/chat'
+
+import { StickySidebar } from '@/components/shared/StickySidebar'
+import { Button } from '@/components/ui/button'
+
+import { formatChatDate } from '@/lib/chat/formatChatDate'
+
+import { FEATURES } from '@/config/features'
+
+import { chatLocales } from '@/locales/chatLocales'
+
+import { ChatHistoryItem } from './history/ChatHistoryItem'
+import { ChatInsightsToggle } from './ChatInsightsToggle'
+
+type ChatPanelProps = {
+    conversations: ChatConversation[]
+    activeConversationId: string | null
+    onNewChatAction: () => void
+    onOpenChatAction: (id: string) => void
+}
 
 const PANEL_WIDTH = 'w-68'
 
 // The chat area is exactly one screen tall, so the panel can only stay put while the
 // page scrolls (footer) by being fixed; the spacer keeps its place in the layout
-export const ChatPanel = () => (
-    <>
-        <div className={`hidden shrink-0 lg:block ${PANEL_WIDTH}`}/>
-        <StickySidebar className={`below-header hidden h-[calc(100dvh-var(--header-offset))] end-0 shrink-0 border-s border-border bg-surface-card p-4 lg:fixed lg:block ${PANEL_WIDTH}`}>
-            <div className={'space-y-4'}>
-                <RecentInsightsCard/>
-                <NextMilestoneCard/>
-                <InsightQuoteCard/>
-            </div>
-        </StickySidebar>
-    </>
-)
+export const ChatPanel = ({
+    conversations,
+    activeConversationId,
+    onNewChatAction,
+    onOpenChatAction
+}: ChatPanelProps) => {
+    const t = useTranslations()
+    const locale = useLocale()
+
+    return (
+        <>
+            <div className={`hidden shrink-0 lg:block ${PANEL_WIDTH}`}/>
+            <StickySidebar className={`below-header hidden h-[calc(100dvh-var(--header-offset))] end-0 shrink-0 flex-col border-s border-border bg-surface-card lg:fixed lg:flex ${PANEL_WIDTH}`}>
+                <div className={'border-b border-border p-4'}>
+                    <Button
+                        className={'w-full'}
+                        onClick={onNewChatAction}
+                    >
+                        <Plus className={'size-3.5'}/>
+                        {t(chatLocales.sidebar.newChat)}
+                    </Button>
+                </div>
+
+                <div className={'flex-1 overflow-y-auto px-2.5 py-3.5'}>
+                    <p className={'label-uppercase px-2 pb-2 text-muted-foreground'}>
+                        {t(chatLocales.sidebar.historyTitle)}
+                    </p>
+                    {conversations.map((conversation) => (
+                        <ChatHistoryItem
+                            key={conversation.id}
+                            title={conversation.title || t(chatLocales.sidebar.untitled)}
+                            date={formatChatDate(conversation.updatedAt, locale)}
+                            isActive={conversation.id === activeConversationId}
+                            onOpenAction={() => onOpenChatAction(conversation.id)}
+                        />
+                    ))}
+                </div>
+
+                {FEATURES.chatInsightsPanel && <ChatInsightsToggle/>}
+            </StickySidebar>
+        </>
+    )
+}
