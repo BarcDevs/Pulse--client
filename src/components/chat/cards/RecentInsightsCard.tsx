@@ -2,13 +2,6 @@ import { useTranslations } from 'next-intl'
 
 import { Moon, TrendingUp } from 'lucide-react'
 
-import { Card } from '@/components/shared/cards/Card'
-import {
-    CardContent,
-    CardHeader,
-    CardTitle
-} from '@/components/ui/card'
-
 import { chatLocales } from '@/locales/chatLocales'
 
 import { InsightItem } from './InsightItem'
@@ -17,31 +10,31 @@ export const RecentInsightsCard = () => {
     const t = useTranslations()
 
     return (
-        <Card variant={'section'}>
-            <CardHeader className={'pb-2'}>
-                <CardTitle className={'text-sm font-medium text-muted-foreground'}>
+        <section>
+            <div className={'mb-4'}>
+                <h2 className={'text-base font-semibold text-foreground'}>
                     {t(chatLocales.sidebar.insightsTitle)}
-                </CardTitle>
+                </h2>
                 <p className={'text-xs text-muted-foreground'}>
                     {t(chatLocales.sidebar.insightsTimeframe)}
                 </p>
-            </CardHeader>
-            <CardContent className={'space-y-4'}>
+            </div>
+            <div className={'space-y-3'}>
                 <InsightItem
                     icon={TrendingUp}
-                    iconBg={'bg-amber-100'}
+                    tone={'accent'}
                     label={t(chatLocales.sidebar.emotionalTrendLabel)}
                     title={t(chatLocales.sidebar.emotionalTrendTitle)}
                     description={t(chatLocales.sidebar.emotionalTrendDescription)}
                 />
                 <InsightItem
                     icon={Moon}
-                    iconBg={'bg-blue-100'}
+                    tone={'primary'}
                     label={t(chatLocales.sidebar.sleepQualityLabel)}
                     title={t(chatLocales.sidebar.sleepQualityTitle)}
                     description={t(chatLocales.sidebar.sleepQualityDescription)}
                 />
-            </CardContent>
-        </Card>
+            </div>
+        </section>
     )
 }

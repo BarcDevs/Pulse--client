@@ -83,26 +83,43 @@
     "pageTitle": "צ'אט תמיכה",
     "pageSubtitle": "מרחב לשיתוף, שאלות ותמיכה",
     "badge": "פרטי ותומך",
-    "suggestedForYou": "אולי זה יכול לעזור",
+    "suggestedForYou": "מומלץ עבורך",
     "errors": {
-      "generic": "משהו השתבש. נסו שוב."
+      "generic": "משהו השתבש. נסו שוב.",
+      "attachmentInvalid": "אפשר לצרף עד 5 קבצים, תמונות או PDF, עד 10MB כל אחד."
+    },
+    "attach": {
+      "label": "צרף קובץ",
+      "remove": "הסר את {name}"
     },
     "messages": {
+      "assistantLabel": "צ'אט תמיכה",
+      "typing": "צ'אט התמיכה כותב",
       "youLabel": "אתה",
       "openingMessage": "היי {name}. אני כאן איתך היום. איך אתה מרגיש כרגע?",
       "exampleUserRestlessness": "הרגשתי קצת חסר מנוחה היום...",
       "aiResponse1": "זה יכול לקרות במהלך ההחלמה, במיוחד כשהראש או הגוף מרגישים חסרי שקט. לפעמים עוזר לעצור לרגע ולהתמקד במה שמרגיש אפשרי כרגע.",
       "suggestions": [
-        "נסה תרגיל נשימה קצר",
-        "שפר את סביבת השינה שלך"
+        "איך אפשר לשפר את השינה שלי?",
+        "שגרת מתיחות של 5 דקות",
+        "רעיונות לארוחות שתומכות בהחלמה"
       ],
       "aiResponse2": "בוא נתחיל עם תרגיל קצר שיעזור לך להתמקד ברגע הנוכחי ולהרגיש קצת יותר יציב."
     },
     "sidebar": {
-      "nextMilestoneBadge": "{percent}% השלמת",
+      "nextMilestoneLabel": "אבן הדרך הבאה",
+      "nextMilestoneTitle": "{days} ימים",
+      "nextMilestoneBadge": "עוד {days} ימים",
       "insightsTitle": "תובנות מהזמן האחרון",
+      "insightsTimeframe": "7 הימים האחרונים",
+      "emotionalTrendLabel": "מגמה רגשית",
+      "emotionalTrendTitle": "יציבות גוברת",
       "emotionalTrendDescription": "מצב הרוח שלך מרגיש יציב יותר לאחרונה",
-      "quote": "צעדים קטנים ועקביים יכולים ליצור שינוי משמעותי לאורך זמן."
+      "sleepQualityLabel": "איכות שינה",
+      "sleepQualityTitle": "השינה זקוקה לתשומת לב",
+      "sleepQualityDescription": "משך השינה הממוצע שלך ירד ב-45 דקות. עקביות היא המפתח.",
+      "quote": "צעדים קטנים ועקביים יכולים ליצור שינוי משמעותי לאורך זמן.",
+      "quoteAuthor": "קהילת {brandName}"
     }
   },
   "checkIn": {

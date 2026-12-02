@@ -50,4 +50,19 @@ describe('applyChatEvent', () => {
         expect(messages[0].content).toBe('Safe text')
         expect(messages[0].status).toBe('blocked')
     })
+
+    it('keeps the suggestions sent with the complete event', () => {
+        const seqs = new Map<string, number>()
+        const event: ChatSocketEvent = {
+            ...buildEvent('message.complete', 1, 'Hi'),
+            data: {
+                text: 'Hi',
+                suggestions: ['Try grounding']
+            }
+        }
+
+        const messages = applyChatEvent([], event, seqs)
+
+        expect(messages[0].suggestions).toEqual(['Try grounding'])
+    })
 })

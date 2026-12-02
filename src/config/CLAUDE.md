@@ -1,14 +1,14 @@
 # Config — Environment Variables
 
-CRITICAL: Only `src/config/index` can use `import.meta.env` directly.
+Only `src/config/index` can use `process.env` directly.
 
 ## Rules
-- All env vars must be prefixed with VITE_
+- Client-visible env vars must be prefixed with NEXT_PUBLIC_
 - Access ONLY through config object from `@/config`
-- Never use import.meta.env outside `src/config/index`
+- Never use process.env outside `src/config/index`
 
 ## Adding Variables
-1. Add to .env.local with VITE_ prefix
+1. Add to .env.local with NEXT_PUBLIC_ prefix
 2. Add to config object in `src/config/index`
 3. Use via config.yourVariable throughout app
 

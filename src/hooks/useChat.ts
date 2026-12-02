@@ -16,7 +16,10 @@ import type {
 
 import { applyChatEvent } from '@/lib/chat/applyChatEvent'
 
-import { CHAT_SOCKET_RECONNECT_MS } from '@/constants/chat'
+import {
+    CHAT_REPLY_TIMEOUT_MS,
+    CHAT_SOCKET_RECONNECT_MS
+} from '@/constants/chat'
 
 import config from '@/config'
 
@@ -109,6 +112,21 @@ export const useChat = () => {
         }
     }, [recover])
 
+    const isWaitingForReply = !hasError
+        && messages.at(-1)?.role === 'user'
+
+    useEffect(() => {
+        if (!isWaitingForReply)
+            return undefined
+
+        const timer = setTimeout(
+            () => setHasError(true),
+            CHAT_REPLY_TIMEOUT_MS
+        )
+
+        return () => clearTimeout(timer)
+    }, [isWaitingForReply, messages.length])
+
     const send = async (content: string) => {
         setHasError(false)
         setIsSending(true)
@@ -141,6 +159,7 @@ export const useChat = () => {
     return {
         messages,
         isSending,
+        isWaitingForReply,
         hasError,
         send
     }

@@ -47,7 +47,8 @@ export const applyChatEvent = (
                 role: 'assistant',
                 content: nextContent(event, ''),
                 status,
-                createdAt: new Date().toISOString()
+                createdAt: new Date().toISOString(),
+                suggestions: event.data.suggestions
             }
         ]
     }
@@ -56,7 +57,8 @@ export const applyChatEvent = (
         ? {
             ...message,
             content: nextContent(event, message.content),
-            status
+            status,
+            suggestions: event.data.suggestions ?? message.suggestions
         }
         : message)
 }

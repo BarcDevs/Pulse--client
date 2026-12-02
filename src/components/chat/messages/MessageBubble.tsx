@@ -13,23 +13,25 @@ type MessageBubbleProps = {
     content: string
     timestamp: string
     suggestions?: string[]
+    onSuggestionSelect?: (suggestion: string) => void
 }
 
 export const MessageBubble = ({
     role,
     content,
     timestamp,
-    suggestions
+    suggestions,
+    onSuggestionSelect
 }: MessageBubbleProps) => {
     const t = useTranslations()
 
     return (
         <div
             className={cn(
-                'max-w-[80%] rounded-2xl px-4 py-3',
+                'max-w-[80%] rounded-[14px] px-4 py-3',
                 role === 'user'
-                    ? 'bg-primary text-white'
-                    : 'bg-surface-card text-foreground shadow-sm'
+                    ? 'rounded-se-[4px] bg-primary text-white'
+                    : 'rounded-ss-[4px] bg-surface-card text-foreground shadow-sm'
             )}
         >
             <p className={'whitespace-pre-wrap text-sm leading-relaxed'}>
@@ -37,12 +39,15 @@ export const MessageBubble = ({
             </p>
 
             {suggestions
-                && <MessageSuggestions suggestions={suggestions}/>
+                && <MessageSuggestions
+                    suggestions={suggestions}
+                    onSelect={onSuggestionSelect}
+                />
             }
 
             <p
                 className={cn(
-                    'mt-2 text-xs',
+                    'mt-2 text-xs uppercase tracking-wide',
                     role === 'user'
                         ? 'text-white/70'
                         : 'text-muted-foreground'
@@ -51,7 +56,7 @@ export const MessageBubble = ({
                 {role === 'assistant'
                     ? t(chatLocales.messages.assistantLabel)
                     : t(chatLocales.messages.youLabel)}
-                {' - '}
+                {' • '}
                 {timestamp}
             </p>
         </div>

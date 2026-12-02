@@ -43,5 +43,7 @@ export const FEATURES = {
     // Support page - chat / care team / crisis quick-help cards (features not built)
     supportQuickHelp: false,
     // Support page - browse-by-topic cards (no help articles yet)
-    supportTopics: false
+    supportTopics: false,
+    // Chat file attachments - picker is built, but the server has no upload endpoint yet
+    chatAttachments: false
 } as const

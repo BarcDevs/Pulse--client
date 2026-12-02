@@ -9,6 +9,8 @@ export type ChatMessage = {
     content: string
     status: ChatMessageStatus
     createdAt: string
+    // Up to 3 quick replies; stored messages carry null when there are none
+    suggestions?: string[] | null
 }
 
 export type ChatConversation = {
@@ -40,5 +42,10 @@ export type ChatSocketEvent = {
     message_id: string
     request_id: string
     seq: number
-    data: { text?: string, code?: string, reason?: string }
+    data: {
+        text?: string
+        code?: string
+        reason?: string
+        suggestions?: string[]
+    }
 }

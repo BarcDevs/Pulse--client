@@ -2,20 +2,29 @@
 
 import { KeyboardEvent } from 'react'
 
-import type { SetState } from '@/types/react'
-
 import { ChatSuggestionsPanel } from '../suggestions/ChatSuggestionsPanel'
 
+import { AttachmentList } from './AttachmentList'
 import { ChatInputField } from './ChatInputField'
 
 type ChatInputProps = {
     value: string
-    onChangeAction: SetState<string>
+    showSuggestions?: boolean
+    attachments?: File[]
+    onAttachAction?: (files: File[]) => void
+    onRemoveAttachmentAction?: (index: number) => void
+    onSuggestionAction: (suggestion: string) => void
+    onChangeAction: (value: string) => void
     onSendAction: () => void
 }
 
 export const ChatInput = ({
     value,
+    showSuggestions = true,
+    attachments = [],
+    onAttachAction,
+    onRemoveAttachmentAction,
+    onSuggestionAction,
     onChangeAction,
     onSendAction
 }: ChatInputProps) => {
@@ -29,12 +38,23 @@ export const ChatInput = ({
     }
 
     return (
-        <div className={'border-t border-border bg-surface-card p-4'}>
+        <div className={'sticky bottom-20 z-10 border-t border-border bg-surface-card p-4 lg:static'}>
             <div className={'mx-auto max-w-3xl'}>
-                <ChatSuggestionsPanel onSuggestionClick={onChangeAction}/>
+                {showSuggestions
+                    && <ChatSuggestionsPanel
+                        onSuggestionClick={onSuggestionAction}
+                    />
+                }
+                {attachments.length > 0 && onRemoveAttachmentAction
+                    && <AttachmentList
+                        files={attachments}
+                        onRemove={onRemoveAttachmentAction}
+                    />
+                }
                 <ChatInputField
                     value={value}
                     onChange={onChangeAction}
+                    onAttach={onAttachAction}
                     onSend={onSendAction}
                     onKeyDown={handleKeyDown}
                 />

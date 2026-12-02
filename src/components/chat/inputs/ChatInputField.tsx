@@ -4,17 +4,17 @@ import { useTranslations } from 'next-intl'
 
 import type { KeyboardEvent } from 'react'
 
-import type { SetState } from '@/types/react'
-
-import { UserAvatar } from '@/components/shared/avatars/UserAvatar'
 import { ChatSendButton } from '@/components/shared/buttons/ChatSendButton'
 import { Input } from '@/components/shared/inputs/Input'
 
 import { chatLocales } from '@/locales/chatLocales'
 
+import { AttachButton } from './AttachButton'
+
 type ChatInputFieldProps = {
     value: string
-    onChange: SetState<string>
+    onChange: (value: string) => void
+    onAttach?: (files: File[]) => void
     onSend: () => void
     onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void
 }
@@ -22,33 +22,32 @@ type ChatInputFieldProps = {
 export const ChatInputField = ({
     value,
     onChange,
+    onAttach,
     onSend,
     onKeyDown
 }: ChatInputFieldProps) => {
     const t = useTranslations()
 
     return (
-        <div className={'flex items-center gap-3'}>
-            <UserAvatar initials={'AR'}/>
-
-            <div className={'relative flex-1'}>
-                <Input
-                    id={'chatInput'}
-                    type={'text'}
-                    variant={'chat'}
-                    className={'pr-12'}
-                    value={value}
-                    onChange={(e) =>
-                        onChange(e.target.value)
-                    }
-                    onKeyDown={onKeyDown}
-                    placeholder={t(chatLocales.inputPlaceholder)}
-                />
-                <ChatSendButton
-                    onClick={onSend}
-                    className={'absolute right-1.5 top-1/2 -translate-y-1/2'}
-                />
-            </div>
+        <div className={'flex items-center gap-2'}>
+            {onAttach && <AttachButton onFilesSelected={onAttach}/>}
+            <Input
+                id={'chatInput'}
+                type={'text'}
+                variant={'chat'}
+                className={'flex-1'}
+                value={value}
+                onChange={(e) =>
+                    onChange(e.target.value)
+                }
+                onKeyDown={onKeyDown}
+                placeholder={t(chatLocales.inputPlaceholder)}
+            />
+            <ChatSendButton
+                className={'size-10'}
+                disabled={!value.trim()}
+                onClick={onSend}
+            />
         </div>
     )
 }

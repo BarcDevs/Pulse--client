@@ -1,0 +1,77 @@
+import {
+    describe,
+    expect,
+    it,
+    vi
+} from 'vitest'
+
+import { render, screen } from '@testing-library/react'
+
+import { chatLocales } from '@/locales/chatLocales'
+
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key
+}))
+
+vi.mock('next/image', () => ({
+    default: () => null
+}))
+
+vi.mock('@/context/AuthContext', () => ({
+    useAuth: () => ({ user: null })
+}))
+
+import { ChatMessages } from '../Messages'
+
+const messages = [
+    {
+        id: '1',
+        role: 'user' as const,
+        content: 'hello',
+        timestamp: '10:00'
+    }
+]
+
+describe('ChatMessages typing indicator', () => {
+    it('shows the indicator while a reply is awaited', () => {
+        render(<ChatMessages messages={messages} isTyping/>)
+
+        expect(
+            screen.getByRole('status', {
+                name: chatLocales.messages.typing
+            })
+        ).toBeTruthy()
+    })
+
+    it('hides the indicator by default', () => {
+        render(<ChatMessages messages={messages}/>)
+
+        expect(screen.queryByRole('status')).toBeNull()
+    })
+
+    it('shows quick-reply chips only under the last message', () => {
+        render(
+            <ChatMessages
+                messages={[
+                    {
+                        id: 'a',
+                        role: 'assistant' as const,
+                        content: 'first',
+                        timestamp: '10:00',
+                        suggestions: ['Old chip']
+                    },
+                    {
+                        id: 'b',
+                        role: 'assistant' as const,
+                        content: 'second',
+                        timestamp: '10:01',
+                        suggestions: ['New chip']
+                    }
+                ]}
+            />
+        )
+
+        expect(screen.queryByText('Old chip')).toBeNull()
+        expect(screen.getByText('New chip')).toBeTruthy()
+    })
+})
