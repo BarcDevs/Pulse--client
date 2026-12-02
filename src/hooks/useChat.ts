@@ -136,7 +136,8 @@ export const useChat = () => {
     // Pub/Sub is at-most-once: events sent while the socket was down are gone,
     // so ask the server until that reply is finished
     useEffect(() => {
-        if (!isEmptyStreamingReply)
+        // Stops with the reply timeout, which turns on the error state
+        if (!isEmptyStreamingReply || hasError)
             return undefined
 
         const timer = setInterval(() => {
@@ -144,7 +145,7 @@ export const useChat = () => {
         }, CHAT_REPLY_POLL_MS)
 
         return () => clearInterval(timer)
-    }, [isEmptyStreamingReply, recover])
+    }, [isEmptyStreamingReply, hasError, recover])
 
     useEffect(() => {
         if (!isWaitingForReply)

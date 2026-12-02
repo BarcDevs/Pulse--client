@@ -12,7 +12,10 @@ import {
     renderHook
 } from '@testing-library/react'
 
-import { CHAT_REPLY_TIMEOUT_MS } from '@/constants/chat'
+import {
+    CHAT_REPLY_POLL_MS,
+    CHAT_REPLY_TIMEOUT_MS
+} from '@/constants/chat'
 
 const sendChatMessage = vi.fn()
 const fetchChatMessages = vi.fn()
@@ -114,6 +117,50 @@ describe('useChat reply wait', () => {
         expect(isSent).toBe(false)
         expect(result.current.messages).toHaveLength(0)
         expect(result.current.hasError).toBe(true)
+    })
+
+    it('stops polling for a stored reply once the reply timeout shows the error', async () => {
+        fetchChatMessages.mockResolvedValue({
+            items: [
+                {
+                    id: 'a1',
+                    role: 'assistant',
+                    content: '',
+                    status: 'streaming',
+                    createdAt: '2026-12-02T10:00:01.000Z'
+                },
+                {
+                    id: 'm1',
+                    role: 'user',
+                    content: 'hello',
+                    status: 'complete',
+                    createdAt: '2026-12-02T10:00:00.000Z'
+                }
+            ],
+            nextCursor: null
+        })
+
+        const { result } = renderHook(() => useChat())
+
+        await act(async () => {
+            await result.current.openConversation('c1')
+        })
+
+        expect(result.current.isWaitingForReply).toBe(true)
+
+        act(() => {
+            vi.advanceTimersByTime(CHAT_REPLY_TIMEOUT_MS)
+        })
+
+        expect(result.current.hasError).toBe(true)
+
+        const callsAtTimeout = fetchChatMessages.mock.calls.length
+
+        act(() => {
+            vi.advanceTimersByTime(CHAT_REPLY_POLL_MS * 5)
+        })
+
+        expect(fetchChatMessages.mock.calls.length).toBe(callsAtTimeout)
     })
 
     it('is not waiting before anything is sent', () => {
