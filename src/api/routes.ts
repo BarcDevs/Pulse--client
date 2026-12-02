@@ -64,6 +64,8 @@ export const ENDPOINTS = {
     chat: {
         messages: '/chat/messages',
         conversations: '/chat/conversations',
+        conversation: (conversationId: string) =>
+            `/chat/conversations/${encodeSegment(conversationId)}`,
         conversationMessages: (conversationId: string) =>
             `/chat/conversations/${encodeSegment(conversationId)}/messages`,
         socket: '/chat/ws'

@@ -11,6 +11,7 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { Button } from '@/components/shared/buttons/Button'
 
+import { useDeleteChatConversation } from '@/hooks/mutations/useDeleteChatConversation'
 import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
 
@@ -47,6 +48,7 @@ export const ChatPageContent = () => {
     } = useChat()
     const { user } = useAuth()
     const queryClient = useQueryClient()
+    const deleteConversation = useDeleteChatConversation()
     const {
         conversations,
         isLoading: isLoadingConversations
@@ -90,6 +92,14 @@ export const ChatPageContent = () => {
     const handleNewChat = () => {
         setInputValue('')
         startNewChat()
+    }
+
+    const handleDeleteChat = async (id: string) => {
+        await deleteConversation.mutateAsync(id)
+
+        // The chat on screen was the one deleted: start a fresh one
+        if (id === conversationId)
+            handleNewChat()
     }
 
     const handleOpenChat = (id: string) => {
@@ -155,6 +165,7 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
+                onDeleteChatAction={handleDeleteChat}
             />
 
             <ChatPanel
@@ -163,6 +174,7 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
+                onDeleteChatAction={handleDeleteChat}
             />
         </div>
     )
