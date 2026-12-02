@@ -133,9 +133,23 @@ export const useChat = () => {
         return () => clearTimeout(timer)
     }, [isWaitingForReply, messages.length])
 
-    const send = async (content: string) => {
+    // Optimistic: the message is on screen the moment it is sent, the server
+    // round trip happens behind it. Resolves false when the send failed.
+    const send = async (content: string): Promise<boolean> => {
+        const pendingId = `pending-${crypto.randomUUID()}`
+
         setHasError(false)
         setIsSending(true)
+        setMessages((previous) => [
+            ...previous,
+            {
+                id: pendingId,
+                role: 'user',
+                content,
+                status: 'complete',
+                createdAt: new Date().toISOString()
+            }
+        ])
 
         try {
             const accepted = await sendChatMessage(
@@ -145,18 +159,20 @@ export const useChat = () => {
             )
 
             activateConversation(accepted.conversationId)
-            setMessages((previous) => [
-                ...previous,
-                {
-                    id: accepted.messageId,
-                    role: 'user',
-                    content,
-                    status: 'complete',
-                    createdAt: new Date().toISOString()
-                }
-            ])
+            setMessages((previous) => previous.map((message) => (
+                message.id === pendingId
+                    ? { ...message, id: accepted.messageId }
+                    : message
+            )))
+
+            return true
         } catch {
+            setMessages((previous) => previous.filter(
+                (message) => message.id !== pendingId
+            ))
             setHasError(true)
+
+            return false
         } finally {
             setIsSending(false)
         }

@@ -72,7 +72,15 @@ export const ChatPageContent = () => {
 
         setInputValue('')
         send(content)
-            .then(() => queryClient.invalidateQueries({ queryKey: chatQueryKeys.conversations }))
+            .then((isSent) => {
+                if (isSent)
+                    return queryClient.invalidateQueries({ queryKey: chatQueryKeys.conversations })
+
+                // Give the text back so nothing the user typed is lost
+                setInputValue((current) => current || content)
+
+                return undefined
+            })
             .catch(() => undefined)
     }
 
