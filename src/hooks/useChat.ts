@@ -71,8 +71,14 @@ export const useChat = () => {
         if (onlyWhenFinished && stored.at(-1)?.status === 'streaming')
             return
 
-        if (conversationIdRef.current === conversationId)
-            setMessages(stored)
+        if (conversationIdRef.current !== conversationId)
+            return
+
+        setMessages(stored)
+
+        // A reply the server gave up on (for example one the reaper failed) is an error here too
+        if (onlyWhenFinished && stored.at(-1)?.status === 'failed')
+            setHasError(true)
     }, [])
 
     useEffect(() => {

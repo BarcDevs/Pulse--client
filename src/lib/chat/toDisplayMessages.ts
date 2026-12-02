@@ -1,14 +1,14 @@
 import type { ChatMessage } from '@/types/chat'
 
-// A reply that has not produced any text yet shows as the typing indicator,
-// not as an empty bubble
+// A reply that has not produced any text (still streaming, or failed) shows as
+// the typing indicator or the error line, not as an empty bubble
 export const toDisplayMessages = (
     messages: ChatMessage[],
     locale: string
 ) => messages
     .filter((message) => !(
         message.role === 'assistant'
-        && message.status === 'streaming'
+        && (message.status === 'streaming' || message.status === 'failed')
         && !message.content
     ))
     .map((message) => ({
