@@ -123,18 +123,18 @@ describe('useChat reply wait', () => {
         fetchChatMessages.mockResolvedValue({
             items: [
                 {
-                    id: 'a1',
-                    role: 'assistant',
-                    content: '',
-                    status: 'streaming',
-                    createdAt: '2026-12-02T10:00:01.000Z'
-                },
-                {
                     id: 'm1',
                     role: 'user',
                     content: 'hello',
                     status: 'complete',
                     createdAt: '2026-12-02T10:00:00.000Z'
+                },
+                {
+                    id: 'a1',
+                    role: 'assistant',
+                    content: '',
+                    status: 'streaming',
+                    createdAt: '2026-12-02T10:00:01.000Z'
                 }
             ],
             nextCursor: null

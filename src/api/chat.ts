@@ -38,11 +38,15 @@ export const fetchChatConversations = async (
     return data.data
 }
 
+// The server lists messages oldest first, a page at a time
 export const fetchChatMessages = async (
-    conversationId: string
+    conversationId: string,
+    cursor?: string,
+    limit?: number
 ): Promise<ChatPage<ChatMessage>> => {
     const { data } = await api.get<Response<ChatPage<ChatMessage>>>(
-        ENDPOINTS.chat.conversationMessages(conversationId)
+        ENDPOINTS.chat.conversationMessages(conversationId),
+        { params: { cursor, limit } }
     )
 
     return data.data

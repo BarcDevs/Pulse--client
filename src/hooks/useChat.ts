@@ -15,6 +15,7 @@ import type {
 } from '@/types/chat'
 
 import { applyChatEvent } from '@/lib/chat/applyChatEvent'
+import { loadChatMessages } from '@/lib/chat/loadChatMessages'
 
 import {
     CHAT_REPLY_POLL_MS,
@@ -24,10 +25,7 @@ import {
 
 import config from '@/config'
 
-import {
-    fetchChatMessages,
-    sendChatMessage
-} from '@/api/chat'
+import { sendChatMessage } from '@/api/chat'
 import { ENDPOINTS } from '@/api/routes'
 
 const buildSocketUrl = () => {
@@ -67,8 +65,7 @@ export const useChat = () => {
         if (!conversationId)
             return
 
-        const page = await fetchChatMessages(conversationId)
-        const stored = [...page.items].reverse()
+        const stored = await loadChatMessages(conversationId)
 
         // While polling, keep what the socket already showed until the reply is done
         if (onlyWhenFinished && stored.at(-1)?.status === 'streaming')
@@ -219,11 +216,11 @@ export const useChat = () => {
         setHasError(false)
 
         try {
-            const page = await fetchChatMessages(id)
+            const stored = await loadChatMessages(id)
 
             // The user may have switched to another conversation meanwhile
             if (conversationIdRef.current === id)
-                setMessages([...page.items].reverse())
+                setMessages(stored)
         } catch {
             setHasError(true)
         }

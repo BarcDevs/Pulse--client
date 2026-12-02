@@ -14,3 +14,8 @@ export const CHAT_REPLY_POLL_MS = 2000
 
 // Suggested prompts are shown only while a conversation is short
 export const CHAT_SUGGESTIONS_MAX_MESSAGES = 6
+
+// A conversation is loaded in pages of this size (the server's maximum is 50), up to this many pages
+export const CHAT_HISTORY_PAGE_SIZE = 50
+
+export const CHAT_HISTORY_MAX_PAGES = 10
