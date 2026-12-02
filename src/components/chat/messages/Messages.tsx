@@ -6,10 +6,7 @@ import {
     useRef
 } from 'react'
 
-import { cn } from '@/lib/utils'
-
-import { MessageAvatar } from './MessageAvatar'
-import { MessageBubble } from './MessageBubble'
+import { ChatMessageRow } from './ChatMessageRow'
 import { TypingIndicator } from './TypingIndicator'
 
 type Message = {
@@ -48,28 +45,16 @@ export const ChatMessages = ({
         {messages.length === 0 && !isTyping && emptyState}
         <div className={'mx-auto w-full max-w-3xl space-y-6'}>
             {messages.map((message, index) => (
-                <div
+                <ChatMessageRow
                     key={message.id}
-                    className={cn(
-                        'flex gap-3',
-                        // The user's bubble sits at the start side of the language, Spark's at the end
-                        message.role === 'user'
-                            ? 'flex-row'
-                            : 'flex-row-reverse'
-                    )}
-                >
-                    <MessageAvatar role={message.role}/>
-
-                    <MessageBubble
-                        role={message.role}
-                        content={message.content}
-                        timestamp={message.timestamp}
-                        suggestions={index === messages.length - 1
-                            ? message.suggestions
-                            : undefined}
-                        onSuggestionSelect={onSuggestionSelect}
-                    />
-                </div>
+                    role={message.role}
+                    content={message.content}
+                    timestamp={message.timestamp}
+                    suggestions={index === messages.length - 1
+                        ? message.suggestions
+                        : undefined}
+                    onSuggestionSelect={onSuggestionSelect}
+                />
             ))}
 
             {isTyping

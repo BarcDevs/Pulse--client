@@ -52,6 +52,30 @@ describe('ChatMessages typing indicator', () => {
         expect(screen.queryByRole('status')).toBeNull()
     })
 
+    it('puts the user at the start side and Spark at the end side', () => {
+        render(
+            <ChatMessages
+                messages={[
+                    ...messages,
+                    {
+                        id: '2',
+                        role: 'assistant' as const,
+                        content: 'hi there',
+                        timestamp: '10:01'
+                    }
+                ]}
+            />
+        )
+
+        const alignOf = (text: string) => screen
+            .getByText(text)
+            .closest('[data-slot="message"]')
+            ?.getAttribute('data-align')
+
+        expect(alignOf('hello')).toBe('start')
+        expect(alignOf('hi there')).toBe('end')
+    })
+
     it('shows quick-reply chips only under the last message', () => {
         render(
             <ChatMessages

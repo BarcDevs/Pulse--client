@@ -9,7 +9,8 @@ export const MessageSuggestions = ({
     suggestions,
     onSelect
 }: MessageSuggestionsProps) => (
-    <div className={'mt-3 flex flex-wrap gap-2'}>
+    // Under Spark's bubble, clear of the avatar
+    <div className={'me-12 flex flex-wrap justify-end gap-2'}>
         {suggestions.map((suggestion) => (
             <ChipButton
                 key={suggestion}
