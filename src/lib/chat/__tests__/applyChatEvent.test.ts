@@ -61,4 +61,18 @@ describe('applyChatEvent', () => {
 
         expect(messages[0].suggestions).toEqual(['Try grounding'])
     })
+
+    it('marks the reply when the fallback model wrote it', () => {
+        const event: ChatSocketEvent = {
+            ...buildEvent('message.complete', 1, 'Hi'),
+            data: { text: 'Hi', fallback_used: true }
+        }
+
+        const messages = applyChatEvent(
+            applyChatEvent([], buildEvent('message.delta', 0, 'H')),
+            event
+        )
+
+        expect(messages[0].fallbackUsed).toBe(true)
+    })
 })

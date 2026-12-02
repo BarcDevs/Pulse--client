@@ -100,6 +100,7 @@
     },
     "messages": {
       "typing": "Spark is typing",
+      "fallbackNote": "The main model was unavailable, so a lighter model answered this one. The reply may be less detailed.",
       "assistantLabel": "Spark",
       "youLabel": "You",
       "openingMessage": "Hi {name}. I'm here with you today. How are you feeling right now?",
