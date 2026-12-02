@@ -73,27 +73,30 @@ export const ChatHistoryDrawer = ({
                     <SheetTitle className={'sr-only'}>
                         {t(chatLocales.sidebar.historyTitle)}
                     </SheetTitle>
+                    {/* Same tab as the one that opened it, on the drawer's edge, pointing back */}
+                    <button
+                        type={'button'}
+                        aria-label={t(chatLocales.sidebar.closeHistory)}
+                        onClick={() => setIsOpen(false)}
+                        className={'absolute end-full top-1/2 flex h-14 w-7 -translate-y-1/2 items-center justify-center rounded-s-xl border border-e-0 border-border bg-surface-card text-primary shadow-md'}
+                    >
+                        <CloseIcon className={'size-3.5'}/>
+                    </button>
                     <div className={'flex h-full flex-col'}>
-                        <div className={'flex gap-2 border-b border-border p-4'}>
-                            <Button
-                                className={'flex-1'}
-                                onClick={() => {
-                                    onNewChatAction()
-                                    setIsOpen(false)
-                                }}
-                            >
-                                <Plus className={'size-3.5'}/>
-                                {t(chatLocales.sidebar.newChat)}
-                            </Button>
-                            <Button
-                                variant={'outline'}
-                                size={'icon'}
-                                aria-label={t(chatLocales.sidebar.closeHistory)}
-                                onClick={() => setIsOpen(false)}
-                            >
-                                <CloseIcon className={'size-3.5'}/>
-                            </Button>
-                        </div>
+                        {conversations.length > 0 && (
+                            <div className={'border-b border-border p-4'}>
+                                <Button
+                                    className={'w-full'}
+                                    onClick={() => {
+                                        onNewChatAction()
+                                        setIsOpen(false)
+                                    }}
+                                >
+                                    <Plus className={'size-3.5'}/>
+                                    {t(chatLocales.sidebar.newChat)}
+                                </Button>
+                            </div>
+                        )}
                         <ChatHistoryList
                             conversations={conversations}
                             isLoading={isLoading}
