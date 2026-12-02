@@ -1,7 +1,5 @@
 'use client'
 
-import { useState } from 'react'
-
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
@@ -16,6 +14,8 @@ import {
 
 import { MOBILE_NAV_ITEMS } from '@/constants/mobileNavItems'
 
+import { useMobileNav } from '@/context/MobileNavContext'
+
 import { globalLocales } from '@/locales/globalLocales'
 
 import { MobileNavDrawer } from './MobileNavDrawer'
@@ -24,7 +24,10 @@ import { MobileNavItem } from './MobileNavItem'
 export const MobileNavBar = () => {
     const pathname = usePathname()
     const t = useTranslations()
-    const [drawerOpen, setDrawerOpen] = useState(false)
+    const {
+        isDrawerOpen,
+        setDrawerOpen
+    } = useMobileNav()
 
     const filteredItems = filterNavItemsByFeatures(MOBILE_NAV_ITEMS)
 
@@ -51,7 +54,7 @@ export const MobileNavBar = () => {
                 </div>
             </nav>
             <MobileNavDrawer
-                open={drawerOpen}
+                open={isDrawerOpen}
                 onOpenChangeAction={setDrawerOpen}
             />
         </>
