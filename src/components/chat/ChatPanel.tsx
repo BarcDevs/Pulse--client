@@ -39,26 +39,30 @@ export const ChatPanel = ({
 }: ChatPanelProps) => {
     const t = useTranslations()
     const locale = useLocale()
+    const hasHistory = conversations.length > 0
+    const isEmptyHistory = !isLoading && !hasHistory
 
     return (
         <>
             <div className={`hidden shrink-0 lg:block ${PANEL_WIDTH}`}/>
             <StickySidebar className={`below-header hidden h-[calc(100dvh-var(--header-offset))] end-0 shrink-0 flex-col border-s border-border bg-surface-card lg:fixed lg:flex ${PANEL_WIDTH}`}>
-                <div className={'border-b border-border p-4'}>
-                    <Button
-                        className={'w-full'}
-                        onClick={onNewChatAction}
-                    >
-                        <Plus className={'size-3.5'}/>
-                        {t(chatLocales.sidebar.newChat)}
-                    </Button>
-                </div>
+                {hasHistory && (
+                    <div className={'border-b border-border p-4'}>
+                        <Button
+                            className={'w-full'}
+                            onClick={onNewChatAction}
+                        >
+                            <Plus className={'size-3.5'}/>
+                            {t(chatLocales.sidebar.newChat)}
+                        </Button>
+                    </div>
+                )}
 
                 <div className={'flex-1 overflow-y-auto px-2.5 py-3.5'}>
                     <p className={'label-uppercase px-2 pb-2 text-muted-foreground'}>
                         {t(chatLocales.sidebar.historyTitle)}
                     </p>
-                    {!isLoading && conversations.length === 0 && (
+                    {isEmptyHistory && (
                         <div className={'flex flex-col items-center gap-3 px-2 py-6 text-center'}>
                             <p className={'text-sm font-medium text-foreground'}>
                                 {t(chatLocales.sidebar.historyEmptyTitle)}
