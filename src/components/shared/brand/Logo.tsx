@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { cn } from '@/lib/utils'
+
 import { ROUTES } from '@/constants/routes'
 
 import { appSettings } from '@/config/appSettings'
@@ -11,7 +13,13 @@ import { useAuth } from '@/context/AuthContext'
 
 const BRAND_NAME = appSettings.brandName
 
-export const Logo = ({}) => {
+type LogoProps = {
+    labelClassName?: string
+}
+
+export const Logo = ({
+    labelClassName
+}: LogoProps) => {
     const { user } = useAuth()
 
     return (
@@ -29,7 +37,10 @@ export const Logo = ({}) => {
                 />
             </div>
 
-            <span className={'font-(family-name:--font-heading) text-xl font-semibold text-logo'}>
+            <span className={cn(
+                'font-(family-name:--font-heading) text-xl font-semibold text-logo',
+                labelClassName
+            )}>
                 {BRAND_NAME}
             </span>
         </Link>

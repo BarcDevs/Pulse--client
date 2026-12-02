@@ -100,7 +100,7 @@ export const ChatPageContent = () => {
     }))
 
     return (
-        <div className={'flex min-h-[calc(100dvh-9rem)] lg:min-h-[calc(100dvh-4rem)]'}>
+        <div className={'flex min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-4rem)]'}>
             <div className={'flex min-w-0 flex-1 flex-col'}>
                 <ChatMessages
                     messages={displayMessages}
@@ -110,7 +110,7 @@ export const ChatPageContent = () => {
                 />
 
                 {/* Docked to the bottom of the screen, whatever banner or header is above */}
-                <div className={'sticky bottom-20 z-10 bg-surface-card lg:bottom-0'}>
+                <div className={'sticky bottom-20 z-10 bg-surface-card md:bottom-0'}>
                 {(hasError || attachmentsInvalid)
                     && <p
                         role={'alert'}
