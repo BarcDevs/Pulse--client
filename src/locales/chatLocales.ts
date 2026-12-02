@@ -4,6 +4,7 @@ export const chatLocales = {
     pageSubtitle: 'chat.pageSubtitle',
     badge: 'chat.badge',
     suggestedForYou: 'chat.suggestedForYou',
+    scrollToLatest: 'chat.scrollToLatest',
     characterCount: 'chat.characterCount',
     limitReached: 'chat.limitReached',
     welcome: {

@@ -31,6 +31,7 @@ import { ChatInput } from './inputs/Input'
 import { ChatWelcome } from './messages/ChatWelcome'
 import { ChatMessages } from './messages/Messages'
 import { ChatPanel } from './ChatPanel'
+import { ChatViewport } from './ChatViewport'
 
 export const ChatPageContent = () => {
     const t = useTranslations()
@@ -100,8 +101,8 @@ export const ChatPageContent = () => {
     const displayMessages = toDisplayMessages(messages, locale)
 
     return (
-        <div className={'flex min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-4rem)]'}>
-            <div className={'flex min-w-0 flex-1 flex-col'}>
+        <ChatViewport>
+            <div className={'flex min-h-0 min-w-0 flex-1 flex-col'}>
                 {conversations.length > 0 && (
                     <div className={'flex justify-end px-4 pt-2.5 md:px-6 lg:hidden'}>
                         <Button
@@ -164,6 +165,6 @@ export const ChatPageContent = () => {
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
             />
-        </div>
+        </ChatViewport>
     )
 }

@@ -5,10 +5,10 @@ import { useTranslations } from 'next-intl'
 import type { KeyboardEvent } from 'react'
 
 import { ChatSendButton } from '@/components/shared/buttons/ChatSendButton'
-import { Input } from '@/components/shared/inputs/Input'
 import {
     InputGroup,
-    InputGroupAddon
+    InputGroupAddon,
+    InputGroupTextarea
 } from '@/components/ui/input-group'
 
 import chatFormConfig from '@/config/schema/chatForm'
@@ -23,12 +23,14 @@ type ChatInputFieldProps = {
     onChange: (value: string) => void
     onAttach?: (files: File[]) => void
     onSend: () => void
-    onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void
+    onKeyDown: (e: KeyboardEvent<HTMLTextAreaElement>) => void
 }
 
 // The group is only the row: the field and the buttons keep their own shapes, as in the design
-const GROUP_STYLES = 'h-auto gap-2 border-0 shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0 has-[>[data-align=inline-start]]:[&>input]:ps-4 has-[>[data-align=inline-end]]:[&>input]:pe-4'
-const ADDON_STYLES = 'cursor-default p-0 has-[>button]:ms-0 has-[>button]:me-0'
+const GROUP_STYLES = 'h-auto items-end gap-2 border-0 shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0'
+const ADDON_STYLES = 'cursor-default self-end p-0 has-[>button]:ms-0 has-[>button]:me-0'
+// A pill that grows with the text; 16px on phones so iOS does not zoom in on focus
+const FIELD_STYLES = 'max-h-32 min-h-8 rounded-[20px] border border-input bg-muted px-4 py-1 text-base leading-6 text-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 md:min-h-9 md:py-1.75 md:text-sm md:leading-5'
 
 export const ChatInputField = ({
     value,
@@ -47,12 +49,10 @@ export const ChatInputField = ({
                         <AttachButton onFilesSelected={onAttach}/>
                     </InputGroupAddon>
                 )}
-                <Input
+                <InputGroupTextarea
                     id={'chatInput'}
-                    data-slot={'input-group-control'}
-                    type={'text'}
-                    variant={'chat'}
-                    className={'flex-1'}
+                    rows={1}
+                    className={FIELD_STYLES}
                     value={value}
                     maxLength={chatFormConfig.message.maxLength}
                     onChange={(e) =>

@@ -23,9 +23,6 @@ vi.mock('@/context/AuthContext', () => ({
 
 import { ChatMessages } from '../Messages'
 
-// jsdom has no layout, so it does not implement scrollIntoView
-Element.prototype.scrollIntoView = vi.fn()
-
 const messages = [
     {
         id: '1',

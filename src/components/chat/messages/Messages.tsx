@@ -1,12 +1,22 @@
 'use client'
 
+import { ReactNode } from 'react'
+
+import { useTranslations } from 'next-intl'
+
 import {
-    ReactNode,
-    useEffect,
-    useRef
-} from 'react'
+    MessageScroller,
+    MessageScrollerContent,
+    MessageScrollerItem,
+    MessageScrollerProvider,
+    MessageScrollerViewport
+} from '@/components/ui/message-scroller'
+
+import { chatLocales } from '@/locales/chatLocales'
 
 import { ChatMessageRow } from './ChatMessageRow'
+import { ScrollToLatestButton } from './ScrollToLatestButton'
+import { ScrollToSentMessage } from './ScrollToSentMessage'
 import { TypingIndicator } from './TypingIndicator'
 
 type Message = {
@@ -30,38 +40,52 @@ export const ChatMessages = ({
     emptyState,
     onSuggestionSelect
 }: ChatMessagesProps) => {
-    const endRef = useRef<HTMLDivElement>(null)
+    const t = useTranslations()
 
-    // The page scrolls, not this list: keep the newest message above the docked input
-    const lastContent = messages.at(-1)?.content
-
-    useEffect(() => {
-        if (messages.length > 0 || isTyping)
-            endRef.current?.scrollIntoView({ block: 'end' })
-    }, [messages.length, lastContent, isTyping])
+    if (messages.length === 0 && !isTyping)
+        return (
+            <div className={'flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6'}>
+                {emptyState}
+            </div>
+        )
 
     return (
-    <div className={'flex flex-1 flex-col p-4 md:p-6'}>
-        {messages.length === 0 && !isTyping && emptyState}
-        <div className={'mx-auto w-full max-w-3xl space-y-6'}>
-            {messages.map((message, index) => (
-                <ChatMessageRow
-                    key={message.id}
-                    role={message.role}
-                    content={message.content}
-                    timestamp={message.timestamp}
-                    suggestions={index === messages.length - 1
-                        ? message.suggestions
-                        : undefined}
-                    onSuggestionSelect={onSuggestionSelect}
-                />
-            ))}
+        <MessageScrollerProvider autoScroll>
+            <ScrollToSentMessage
+                messageId={messages.findLast((message) => message.role === 'user')?.id}
+            />
+            <MessageScroller className={'flex-1'}>
+                <MessageScrollerViewport
+                    aria-label={t(chatLocales.pageTitle)}
+                    className={'p-4 md:p-6'}
+                >
+                    <MessageScrollerContent className={'mx-auto w-full max-w-3xl gap-6'}>
+                        {messages.map((message, index) => (
+                            <MessageScrollerItem
+                                key={message.id}
+                                messageId={message.id}
+                            >
+                                <ChatMessageRow
+                                    role={message.role}
+                                    content={message.content}
+                                    timestamp={message.timestamp}
+                                    suggestions={index === messages.length - 1
+                                        ? message.suggestions
+                                        : undefined}
+                                    onSuggestionSelect={onSuggestionSelect}
+                                />
+                            </MessageScrollerItem>
+                        ))}
 
-            {isTyping
-                && <TypingIndicator/>
-            }
-            <div ref={endRef} className={'scroll-mb-48'}/>
-        </div>
-    </div>
+                        {isTyping && (
+                            <MessageScrollerItem messageId={'typing'}>
+                                <TypingIndicator/>
+                            </MessageScrollerItem>
+                        )}
+                    </MessageScrollerContent>
+                </MessageScrollerViewport>
+                <ScrollToLatestButton/>
+            </MessageScroller>
+        </MessageScrollerProvider>
     )
 }

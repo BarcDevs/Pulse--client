@@ -25,7 +25,7 @@ export const ChatHistoryItem = ({
                 onOpenAction()
         }}
         className={cn(
-            'mb-0.5 flex-col items-start gap-0.5 px-2.5 py-2',
+            'w-full flex-col items-start gap-0.5 px-2.5 py-2',
             isActive && 'cursor-default'
         )}
     >

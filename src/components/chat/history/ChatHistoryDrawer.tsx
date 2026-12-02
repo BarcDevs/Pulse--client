@@ -6,13 +6,11 @@ import { useTranslations } from 'next-intl'
 
 import {
     ArrowLeft,
-    ArrowRight,
-    Plus
+    ArrowRight
 } from 'lucide-react'
 
 import type { ChatConversation } from '@/types/chat'
 
-import { Button } from '@/components/shared/buttons/Button'
 import { IconButton } from '@/components/shared/buttons/IconButton'
 import {
     Sheet,
@@ -24,6 +22,7 @@ import { useDirection } from '@/hooks/useDirection'
 
 import { chatLocales } from '@/locales/chatLocales'
 
+import { ChatHistoryHeader } from './ChatHistoryHeader'
 import { ChatHistoryList } from './ChatHistoryList'
 
 type ChatHistoryDrawerProps = {
@@ -89,18 +88,12 @@ export const ChatHistoryDrawer = ({
                     </IconButton>
                     <div className={'flex h-full flex-col'}>
                         {conversations.length > 0 && (
-                            <div className={'border-b border-border p-4'}>
-                                <Button
-                                    className={'w-full'}
-                                    onClick={() => {
-                                        onNewChatAction()
-                                        setIsOpen(false)
-                                    }}
-                                >
-                                    <Plus className={'size-3.5'}/>
-                                    {t(chatLocales.sidebar.newChat)}
-                                </Button>
-                            </div>
+                            <ChatHistoryHeader
+                                onNewChatAction={() => {
+                                    onNewChatAction()
+                                    setIsOpen(false)
+                                }}
+                            />
                         )}
                         <ChatHistoryList
                             conversations={conversations}

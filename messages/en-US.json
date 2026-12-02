@@ -84,6 +84,7 @@
     "pageSubtitle": "A space to reflect, ask questions, and feel supported",
     "badge": "Private and supportive",
     "suggestedForYou": "Suggested for you",
+    "scrollToLatest": "Scroll to latest message",
     "characterCount": "{count} / {max}",
     "limitReached": "the longest message you can send",
     "welcome": {

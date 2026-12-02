@@ -7,9 +7,15 @@ import {
 
 import { useTranslations } from 'next-intl'
 
-import { Plus } from 'lucide-react'
+import { Paperclip, Plus } from 'lucide-react'
 
 import { IconButton } from '@/components/shared/buttons/IconButton'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu'
 
 import { CHAT_ATTACHMENT_ACCEPT } from '@/constants/chat'
 
@@ -32,16 +38,29 @@ export const AttachButton = ({
 
     return (
         <>
-            <IconButton
-                type={'button'}
-                outlined
-                round
-                size={'md'}
-                aria-label={t(chatLocales.attach.label)}
-                onClick={() => inputRef.current?.click()}
-            >
-                <Plus className={'size-4'}/>
-            </IconButton>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <IconButton
+                        type={'button'}
+                        outlined
+                        round
+                        size={'md'}
+                        className={'mb-0.5'}
+                        aria-label={t(chatLocales.attach.label)}
+                    >
+                        <Plus className={'size-4'}/>
+                    </IconButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                    side={'top'}
+                    align={'start'}
+                >
+                    <DropdownMenuItem onSelect={() => inputRef.current?.click()}>
+                        <Paperclip className={'size-4'}/>
+                        {t(chatLocales.attach.label)}
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
             <input
                 ref={inputRef}
                 type={'file'}

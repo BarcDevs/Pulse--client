@@ -1,18 +1,12 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-
-import { Plus } from 'lucide-react'
-
 import type { ChatConversation } from '@/types/chat'
 
-import { Button } from '@/components/shared/buttons/Button'
 import { StickySidebar } from '@/components/shared/StickySidebar'
 
 import { FEATURES } from '@/config/features'
 
-import { chatLocales } from '@/locales/chatLocales'
-
+import { ChatHistoryHeader } from './history/ChatHistoryHeader'
 import { ChatHistoryList } from './history/ChatHistoryList'
 import { ChatInsightsToggle } from './ChatInsightsToggle'
 
@@ -34,35 +28,23 @@ export const ChatPanel = ({
     activeConversationId,
     onNewChatAction,
     onOpenChatAction
-}: ChatPanelProps) => {
-    const t = useTranslations()
+}: ChatPanelProps) => (
+    <>
+        <div className={`hidden shrink-0 lg:block ${PANEL_WIDTH}`}/>
+        <StickySidebar className={`below-header hidden h-[calc(100dvh-var(--header-offset))] end-0 shrink-0 flex-col border-s border-border bg-surface-card lg:fixed lg:flex ${PANEL_WIDTH}`}>
+            {conversations.length > 0
+                && <ChatHistoryHeader onNewChatAction={onNewChatAction}/>
+            }
 
-    return (
-        <>
-            <div className={`hidden shrink-0 lg:block ${PANEL_WIDTH}`}/>
-            <StickySidebar className={`below-header hidden h-[calc(100dvh-var(--header-offset))] end-0 shrink-0 flex-col border-s border-border bg-surface-card lg:fixed lg:flex ${PANEL_WIDTH}`}>
-                {conversations.length > 0 && (
-                    <div className={'border-b border-border p-4'}>
-                        <Button
-                            className={'w-full'}
-                            onClick={onNewChatAction}
-                        >
-                            <Plus className={'size-3.5'}/>
-                            {t(chatLocales.sidebar.newChat)}
-                        </Button>
-                    </div>
-                )}
+            <ChatHistoryList
+                conversations={conversations}
+                isLoading={isLoading}
+                activeConversationId={activeConversationId}
+                onNewChatAction={onNewChatAction}
+                onOpenChatAction={onOpenChatAction}
+            />
 
-                <ChatHistoryList
-                    conversations={conversations}
-                    isLoading={isLoading}
-                    activeConversationId={activeConversationId}
-                    onNewChatAction={onNewChatAction}
-                    onOpenChatAction={onOpenChatAction}
-                />
-
-                {FEATURES.chatInsightsPanel && <ChatInsightsToggle/>}
-            </StickySidebar>
-        </>
-    )
-}
+            {FEATURES.chatInsightsPanel && <ChatInsightsToggle/>}
+        </StickySidebar>
+    </>
+)
