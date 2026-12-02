@@ -1,3 +1,5 @@
+import { NavItemButton } from '@/components/shared/buttons/NavItemButton'
+
 import { cn } from '@/lib/utils'
 
 type ChatHistoryItemProps = {
@@ -13,30 +15,28 @@ export const ChatHistoryItem = ({
     isActive,
     onOpenAction
 }: ChatHistoryItemProps) => (
-    <button
-        type={'button'}
+    <NavItemButton
+        soft
+        layout={'compact'}
+        isActive={isActive}
         aria-current={isActive ? 'true' : undefined}
         onClick={() => {
             if (!isActive)
                 onOpenAction()
         }}
         className={cn(
-            'mb-0.5 block w-full rounded-lg px-2.5 py-2 text-start',
-            isActive
-                ? 'cursor-default bg-primary-light'
-                : 'cursor-pointer hover:bg-surface-page'
+            'mb-0.5 flex-col items-start gap-0.5 px-2.5 py-2',
+            isActive && 'cursor-default'
         )}
     >
         <span className={cn(
-            'block truncate text-sm',
-            isActive
-                ? 'font-semibold text-primary'
-                : 'font-medium text-foreground'
+            'block w-full truncate text-start text-sm',
+            isActive ? 'font-semibold' : 'font-medium text-foreground'
         )}>
             {title}
         </span>
-        <span className={'mt-0.5 block text-xs text-muted-foreground'}>
+        <span className={'block text-xs font-normal text-muted-foreground'}>
             {date}
         </span>
-    </button>
+    </NavItemButton>
 )

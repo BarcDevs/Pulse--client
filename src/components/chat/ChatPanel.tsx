@@ -6,8 +6,8 @@ import { Plus } from 'lucide-react'
 
 import type { ChatConversation } from '@/types/chat'
 
+import { Button } from '@/components/shared/buttons/Button'
 import { StickySidebar } from '@/components/shared/StickySidebar'
-import { Button } from '@/components/ui/button'
 
 import { FEATURES } from '@/config/features'
 

@@ -9,6 +9,8 @@ import {
 
 import { useQueryClient } from '@tanstack/react-query'
 
+import { Button } from '@/components/shared/buttons/Button'
+
 import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
 
@@ -113,13 +115,14 @@ export const ChatPageContent = () => {
             <div className={'flex min-w-0 flex-1 flex-col'}>
                 {conversations.length > 0 && (
                     <div className={'flex justify-end px-4 pt-2.5 md:px-6 lg:hidden'}>
-                        <button
-                            type={'button'}
+                        <Button
+                            variant={'secondary'}
+                            size={'xs'}
+                            className={'rounded-full text-primary'}
                             onClick={handleNewChat}
-                            className={'rounded-full border border-border bg-surface-card px-3 py-1.5 text-xs font-semibold text-primary'}
                         >
                             {t(chatLocales.sidebar.newChat)}
-                        </button>
+                        </Button>
                     </div>
                 )}
                 <ChatMessages

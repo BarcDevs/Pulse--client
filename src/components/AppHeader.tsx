@@ -20,6 +20,7 @@ import { HeaderNotificationButton }
     from '@/components/layout/header/HeaderNotificationButton'
 import { HeaderTitle } from '@/components/layout/header/HeaderTitle'
 import { UserMenu } from '@/components/layout/header/UserMenu'
+import { IconButton } from '@/components/shared/buttons/IconButton'
 import { SearchInput } from '@/components/shared/inputs/SearchInput'
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
 
@@ -79,14 +80,13 @@ export const AppHeader = () => {
     return (
         <header className={'sticky top-0 z-10 print:hidden flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border bg-surface-card px-4 py-3 md:px-6'}>
             <div className={'flex min-w-0 items-center gap-2'}>
-                <button
-                    type={'button'}
+                <IconButton
                     aria-label={t(globalLocales.nav.sidebar.more)}
                     onClick={() => setDrawerOpen(true)}
-                    className={'-ms-1.5 rounded-lg p-1.5 text-muted-foreground hover:bg-surface-section md:hidden'}
+                    className={'-ms-1.5 md:hidden'}
                 >
                     <Menu className={'size-5.5'}/>
-                </button>
+                </IconButton>
             {isGoalDetail
                 ? <GoalDetailBreadcrumb goalId={goalId}/>
                 : <HeaderTitle

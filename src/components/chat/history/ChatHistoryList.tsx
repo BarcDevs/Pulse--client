@@ -6,7 +6,7 @@ import { Plus } from 'lucide-react'
 
 import type { ChatConversation } from '@/types/chat'
 
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/shared/buttons/Button'
 
 import { formatChatDate } from '@/lib/chat/formatChatDate'
 
@@ -48,7 +48,7 @@ export const ChatHistoryList = ({
                         {t(chatLocales.sidebar.historyEmptyText)}
                     </p>
                     <Button
-                        variant={'outline'}
+                        variant={'secondary'}
                         size={'sm'}
                         onClick={onNewChatAction}
                     >
