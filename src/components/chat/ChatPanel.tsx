@@ -20,6 +20,7 @@ import { ChatInsightsToggle } from './ChatInsightsToggle'
 
 type ChatPanelProps = {
     conversations: ChatConversation[]
+    isLoading: boolean
     activeConversationId: string | null
     onNewChatAction: () => void
     onOpenChatAction: (id: string) => void
@@ -31,6 +32,7 @@ const PANEL_WIDTH = 'w-68'
 // page scrolls (footer) by being fixed; the spacer keeps its place in the layout
 export const ChatPanel = ({
     conversations,
+    isLoading,
     activeConversationId,
     onNewChatAction,
     onOpenChatAction
@@ -56,6 +58,24 @@ export const ChatPanel = ({
                     <p className={'label-uppercase px-2 pb-2 text-muted-foreground'}>
                         {t(chatLocales.sidebar.historyTitle)}
                     </p>
+                    {!isLoading && conversations.length === 0 && (
+                        <div className={'flex flex-col items-center gap-3 px-2 py-6 text-center'}>
+                            <p className={'text-sm font-medium text-foreground'}>
+                                {t(chatLocales.sidebar.historyEmptyTitle)}
+                            </p>
+                            <p className={'text-xs text-muted-foreground'}>
+                                {t(chatLocales.sidebar.historyEmptyText)}
+                            </p>
+                            <Button
+                                variant={'outline'}
+                                size={'sm'}
+                                onClick={onNewChatAction}
+                            >
+                                <Plus className={'size-3.5'}/>
+                                {t(chatLocales.sidebar.newChat)}
+                            </Button>
+                        </div>
+                    )}
                     {conversations.map((conversation) => (
                         <ChatHistoryItem
                             key={conversation.id}

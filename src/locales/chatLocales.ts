@@ -4,6 +4,10 @@ export const chatLocales = {
     pageSubtitle: 'chat.pageSubtitle',
     badge: 'chat.badge',
     suggestedForYou: 'chat.suggestedForYou',
+    welcome: {
+        title: 'chat.welcome.title',
+        text: 'chat.welcome.text'
+    },
     errors: {
         generic: 'chat.errors.generic',
         attachmentInvalid: 'chat.errors.attachmentInvalid'
@@ -26,6 +30,8 @@ export const chatLocales = {
         newChat: 'chat.sidebar.newChat',
         historyTitle: 'chat.sidebar.historyTitle',
         untitled: 'chat.sidebar.untitled',
+        historyEmptyTitle: 'chat.sidebar.historyEmptyTitle',
+        historyEmptyText: 'chat.sidebar.historyEmptyText',
         insightsTitle: 'chat.sidebar.insightsTitle',
         insightsTimeframe: 'chat.sidebar.insightsTimeframe',
         emotionalTrendLabel: 'chat.sidebar.emotionalTrendLabel',

@@ -1,4 +1,4 @@
-import { useQueryWithNetworkError } from '@/hooks/useQueryWithNetworkError'
+import { useQueryWithError } from '@/hooks/useQueryWithError'
 
 import { chatQueryKeys } from '@/constants/queryKeys'
 import { minuteInMs } from '@/constants/time'
@@ -9,7 +9,7 @@ export const useChatConversations = () => {
     const {
         data: page,
         isLoading
-    } = useQueryWithNetworkError({
+    } = useQueryWithError({
         queryKey: chatQueryKeys.conversations,
         queryFn: () => fetchChatConversations(),
         staleTime: minuteInMs,

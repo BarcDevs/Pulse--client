@@ -14,17 +14,17 @@ import { useChat } from '@/hooks/useChat'
 
 import { addChatAttachments } from '@/lib/chat/attachments'
 
-import {
-    CHAT_MESSAGE_MAX_LENGTH,
-    CHAT_SUGGESTIONS_MAX_MESSAGES
-} from '@/constants/chat'
+import { CHAT_MESSAGE_MAX_LENGTH } from '@/constants/chat'
 import { chatQueryKeys } from '@/constants/queryKeys'
 
 import { FEATURES } from '@/config/features'
 
+import { useAuth } from '@/context/AuthContext'
+
 import { chatLocales } from '@/locales/chatLocales'
 
 import { ChatInput } from './inputs/Input'
+import { ChatWelcome } from './messages/ChatWelcome'
 import { ChatMessages } from './messages/Messages'
 import { ChatPanel } from './ChatPanel'
 
@@ -41,8 +41,12 @@ export const ChatPageContent = () => {
         startNewChat,
         openConversation
     } = useChat()
+    const { user } = useAuth()
     const queryClient = useQueryClient()
-    const { conversations } = useChatConversations()
+    const {
+        conversations,
+        isLoading: isLoadingConversations
+    } = useChatConversations()
     const [inputValue, setInputValue] = useState('')
     const [attachments, setAttachments] = useState<File[]>([])
     const [attachmentsInvalid, setAttachmentsInvalid] = useState(false)
@@ -96,14 +100,17 @@ export const ChatPageContent = () => {
     }))
 
     return (
-        <div className={'flex min-h-[calc(100dvh-9rem)] lg:h-[calc(100vh-4rem)]'}>
-            <div className={'flex-1 flex flex-col'}>
+        <div className={'flex min-h-[calc(100dvh-9rem)] lg:min-h-[calc(100dvh-4rem)]'}>
+            <div className={'flex min-w-0 flex-1 flex-col'}>
                 <ChatMessages
                     messages={displayMessages}
                     isTyping={isWaitingForReply}
+                    emptyState={<ChatWelcome name={user?.firstName ?? ''}/>}
                     onSuggestionSelect={sendContent}
                 />
 
+                {/* Docked to the bottom of the screen, whatever banner or header is above */}
+                <div className={'sticky bottom-20 z-10 bg-surface-card lg:bottom-0'}>
                 {(hasError || attachmentsInvalid)
                     && <p
                         role={'alert'}
@@ -117,7 +124,7 @@ export const ChatPageContent = () => {
 
                 <ChatInput
                     value={inputValue}
-                    showSuggestions={messages.length < CHAT_SUGGESTIONS_MAX_MESSAGES}
+                    showSuggestions={messages.length === 0}
                     attachments={attachments}
                     onAttachAction={FEATURES.chatAttachments
                         ? handleAttach
@@ -127,10 +134,12 @@ export const ChatPageContent = () => {
                     onChangeAction={setInputValue}
                     onSendAction={() => sendContent(inputValue)}
                 />
+                </div>
             </div>
 
             <ChatPanel
                 conversations={conversations}
+                isLoading={isLoadingConversations}
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}

@@ -38,7 +38,7 @@ export const ChatInput = ({
     }
 
     return (
-        <div className={'sticky bottom-20 z-10 border-t border-border bg-surface-card p-4 lg:static'}>
+        <div className={'border-t border-border bg-surface-card p-4'}>
             <div className={'mx-auto max-w-3xl'}>
                 {showSuggestions
                     && <ChatSuggestionsPanel

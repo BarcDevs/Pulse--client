@@ -79,11 +79,15 @@
     }
   },
   "chat": {
-    "inputPlaceholder": "Share what's on your mind...",
+    "inputPlaceholder": "Type your message here...",
     "pageTitle": "Support Chat",
     "pageSubtitle": "A space to reflect, ask questions, and feel supported",
     "badge": "Private and supportive",
     "suggestedForYou": "Suggested for you",
+    "welcome": {
+      "title": "Hi {name}, how are you feeling today?",
+      "text": "I'm Spark, your recovery companion. Share how you're doing, or pick a suggestion below to start."
+    },
     "errors": {
       "generic": "Something went wrong. Please try again.",
       "attachmentInvalid": "You can attach up to 5 images or PDFs, 10 MB each."
@@ -110,6 +114,8 @@
       "newChat": "New chat",
       "historyTitle": "Chat history",
       "untitled": "New chat",
+      "historyEmptyTitle": "No chat history yet",
+      "historyEmptyText": "Start a new chat and it will show up here.",
       "insightsTitle": "Recent insights",
       "insightsTimeframe": "Last 7 days",
       "emotionalTrendLabel": "Emotional trend",

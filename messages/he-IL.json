@@ -79,11 +79,15 @@
     }
   },
   "chat": {
-    "inputPlaceholder": "אפשר לשתף מה עובר עליך...",
+    "inputPlaceholder": "הקלד את ההודעה שלך כאן...",
     "pageTitle": "צ'אט תמיכה",
     "pageSubtitle": "מרחב לשיתוף, שאלות ותמיכה",
     "badge": "פרטי ותומך",
     "suggestedForYou": "מומלץ עבורך",
+    "welcome": {
+      "title": "היי {name}, איך אתה מרגיש היום?",
+      "text": "אני Spark, בן הלוויה שלך להתאוששות. שתף איך אתה, או בחר הצעה למטה כדי להתחיל."
+    },
     "errors": {
       "generic": "משהו השתבש. נסו שוב.",
       "attachmentInvalid": "אפשר לצרף עד 5 קבצים, תמונות או PDF, עד 10MB כל אחד."
@@ -110,6 +114,8 @@
       "newChat": "שיחה חדשה",
       "historyTitle": "היסטוריית שיחות",
       "untitled": "שיחה חדשה",
+      "historyEmptyTitle": "אין היסטוריית שיחות",
+      "historyEmptyText": "התחל שיחה חדשה והיא תופיע כאן.",
       "insightsTitle": "תובנות מהזמן האחרון",
       "insightsTimeframe": "7 הימים האחרונים",
       "emotionalTrendLabel": "מגמה רגשית",
