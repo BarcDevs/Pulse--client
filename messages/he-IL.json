@@ -79,11 +79,17 @@
     }
   },
   "chat": {
-    "inputPlaceholder": "אפשר לשתף מה עובר עליך...",
+    "inputPlaceholder": "אפשר לכתוב כאן את ההודעה שלך...",
     "pageTitle": "צ'אט תמיכה",
     "pageSubtitle": "מרחב לשיתוף, שאלות ותמיכה",
     "badge": "פרטי ותומך",
     "suggestedForYou": "מומלץ עבורך",
+    "characterCount": "{count} / {max}",
+    "limitReached": "זו ההודעה הארוכה ביותר שאפשר לשלוח",
+    "welcome": {
+      "title": "היי {name}, איך ההרגשה היום?",
+      "text": "אני Spark, המלווה שלך להתאוששות. אפשר לשתף איך עובר עליך, או לבחור הצעה למטה כדי להתחיל."
+    },
     "errors": {
       "generic": "משהו השתבש. נסו שוב.",
       "attachmentInvalid": "אפשר לצרף עד 5 קבצים, תמונות או PDF, עד 10MB כל אחד."
@@ -93,8 +99,8 @@
       "remove": "הסר את {name}"
     },
     "messages": {
-      "assistantLabel": "צ'אט תמיכה",
-      "typing": "צ'אט התמיכה כותב",
+      "assistantLabel": "Spark",
+      "typing": "Spark כותב",
       "youLabel": "אתה",
       "openingMessage": "היי {name}. אני כאן איתך היום. איך אתה מרגיש כרגע?",
       "exampleUserRestlessness": "הרגשתי קצת חסר מנוחה היום...",
@@ -107,9 +113,13 @@
       "aiResponse2": "בוא נתחיל עם תרגיל קצר שיעזור לך להתמקד ברגע הנוכחי ולהרגיש קצת יותר יציב."
     },
     "sidebar": {
-      "nextMilestoneLabel": "אבן הדרך הבאה",
-      "nextMilestoneTitle": "{days} ימים",
-      "nextMilestoneBadge": "עוד {days} ימים",
+      "newChat": "שיחה חדשה",
+      "historyTitle": "היסטוריית שיחות",
+      "untitled": "שיחה חדשה",
+      "openHistory": "פתיחת היסטוריית שיחות",
+      "closeHistory": "סגירת היסטוריית שיחות",
+      "historyEmptyTitle": "אין היסטוריית שיחות",
+      "historyEmptyText": "אפשר להתחיל שיחה חדשה והיא תופיע כאן.",
       "insightsTitle": "תובנות מהזמן האחרון",
       "insightsTimeframe": "7 הימים האחרונים",
       "emotionalTrendLabel": "מגמה רגשית",
@@ -117,9 +127,7 @@
       "emotionalTrendDescription": "מצב הרוח שלך מרגיש יציב יותר לאחרונה",
       "sleepQualityLabel": "איכות שינה",
       "sleepQualityTitle": "השינה זקוקה לתשומת לב",
-      "sleepQualityDescription": "משך השינה הממוצע שלך ירד ב-45 דקות. עקביות היא המפתח.",
-      "quote": "צעדים קטנים ועקביים יכולים ליצור שינוי משמעותי לאורך זמן.",
-      "quoteAuthor": "קהילת {brandName}"
+      "sleepQualityDescription": "משך השינה הממוצע שלך ירד ב-45 דקות. עקביות היא המפתח."
     }
   },
   "checkIn": {

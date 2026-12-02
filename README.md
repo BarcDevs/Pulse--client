@@ -112,6 +112,7 @@ NEXT_PUBLIC_SENTRY_DSN=your-sentry-dsn
 
 ```bash
 npm run dev       # Start Next.js dev server (localhost:3000)
+npm run dev:all   # Client + Node server + Python chat service (../pulse--server, ../pulse--chat) in one terminal
 npm run build     # Production build
 npm run start     # Run production server
 npm run lint      # Check ESLint violations

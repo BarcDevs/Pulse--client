@@ -14,7 +14,7 @@ export const MOBILE_NAV_ITEMS = [
         id: 'progress'
     },
     {
-        ...mainNavItems[5],
+        ...mainNavItems[6],
         id: 'community'
     },
     {

@@ -34,10 +34,13 @@ export const NavButton = ({
             key={item.href}
             isActive={isActive}
             tone={isLogout ? 'destructive' : 'default'}
+            title={t(item.labelKey)}
+            aria-label={t(item.labelKey)}
+            className={'max-lg:mx-auto max-lg:size-11 max-lg:justify-center max-lg:px-0'}
             onClick={handleNavigation}
         >
             <Icon className={'size-5'}/>
-            <span>
+            <span className={'max-lg:sr-only'}>
                 {t(item.labelKey)}
             </span>
         </NavItemButton>

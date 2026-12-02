@@ -11,6 +11,8 @@ export type ChatMessage = {
     createdAt: string
     // Up to 3 quick replies; stored messages carry null when there are none
     suggestions?: string[] | null
+    // Client only: the seq of the last socket event folded into this message
+    lastSeq?: number
 }
 
 export type ChatConversation = {

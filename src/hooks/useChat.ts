@@ -15,18 +15,17 @@ import type {
 } from '@/types/chat'
 
 import { applyChatEvent } from '@/lib/chat/applyChatEvent'
+import { loadChatMessages } from '@/lib/chat/loadChatMessages'
 
 import {
+    CHAT_REPLY_POLL_MS,
     CHAT_REPLY_TIMEOUT_MS,
     CHAT_SOCKET_RECONNECT_MS
 } from '@/constants/chat'
 
 import config from '@/config'
 
-import {
-    fetchChatMessages,
-    sendChatMessage
-} from '@/api/chat'
+import { sendChatMessage } from '@/api/chat'
 import { ENDPOINTS } from '@/api/routes'
 
 const buildSocketUrl = () => {
@@ -48,19 +47,32 @@ export const useChat = () => {
     const [messages, setMessages] = useState<ChatMessage[]>([])
     const [isSending, setIsSending] = useState(false)
     const [hasError, setHasError] = useState(false)
+    // Only a message sent in this session is awaited: an opened old conversation
+    // may end with a user message whose reply never came, and must not look busy
+    const [isAwaitingReply, setIsAwaitingReply] = useState(false)
+    const [conversationId, setConversationId] = useState<string | null>(null)
     const conversationIdRef = useRef<string | null>(null)
-    const seqByMessageRef = useRef(new Map<string, number>())
+
+    const activateConversation = useCallback((id: string | null) => {
+        conversationIdRef.current = id
+        setConversationId(id)
+    }, [])
 
     // Pub/Sub is at-most-once: after a (re)connect, reload the stored state.
-    const recover = useCallback(async () => {
+    const recover = useCallback(async (onlyWhenFinished = false) => {
         const conversationId = conversationIdRef.current
 
         if (!conversationId)
             return
 
-        const page = await fetchChatMessages(conversationId)
+        const stored = await loadChatMessages(conversationId)
 
-        setMessages([...page.items].reverse())
+        // While polling, keep what the socket already showed until the reply is done
+        if (onlyWhenFinished && stored.at(-1)?.status === 'streaming')
+            return
+
+        if (conversationIdRef.current === conversationId)
+            setMessages(stored)
     }, [])
 
     useEffect(() => {
@@ -85,16 +97,12 @@ export const useChat = () => {
                 if (!event || (currentId && event.conversation_id !== currentId))
                     return
 
-                conversationIdRef.current = event.conversation_id
+                activateConversation(event.conversation_id)
 
                 if (event.type === 'message.failed')
                     setHasError(true)
 
-                setMessages((previous) => applyChatEvent(
-                    previous,
-                    event,
-                    seqByMessageRef.current
-                ))
+                setMessages((previous) => applyChatEvent(previous, event))
             }
 
             socket.onclose = () => {
@@ -110,10 +118,31 @@ export const useChat = () => {
             clearTimeout(timer)
             socket?.close()
         }
-    }, [recover])
+    }, [recover, activateConversation])
+
+    const lastMessage = messages.at(-1)
+    // A stored reply that has not started streaming here (for example after the
+    // socket reconnected and the page was reloaded) is still being waited for
+    const isEmptyStreamingReply = lastMessage?.role === 'assistant'
+        && lastMessage.status === 'streaming'
+        && !lastMessage.content
 
     const isWaitingForReply = !hasError
-        && messages.at(-1)?.role === 'user'
+        && ((isAwaitingReply && lastMessage?.role === 'user') || isEmptyStreamingReply)
+
+    // Pub/Sub is at-most-once: events sent while the socket was down are gone,
+    // so ask the server until that reply is finished
+    useEffect(() => {
+        // Stops with the reply timeout, which turns on the error state
+        if (!isEmptyStreamingReply || hasError)
+            return undefined
+
+        const timer = setInterval(() => {
+            recover(true).catch(() => undefined)
+        }, CHAT_REPLY_POLL_MS)
+
+        return () => clearInterval(timer)
+    }, [isEmptyStreamingReply, hasError, recover])
 
     useEffect(() => {
         if (!isWaitingForReply)
@@ -127,9 +156,24 @@ export const useChat = () => {
         return () => clearTimeout(timer)
     }, [isWaitingForReply, messages.length])
 
-    const send = async (content: string) => {
+    // Optimistic: the message is on screen the moment it is sent, the server
+    // round trip happens behind it. Resolves false when the send failed.
+    const send = async (content: string): Promise<boolean> => {
+        const pendingId = `pending-${crypto.randomUUID()}`
+
         setHasError(false)
         setIsSending(true)
+        setIsAwaitingReply(true)
+        setMessages((previous) => [
+            ...previous,
+            {
+                id: pendingId,
+                role: 'user',
+                content,
+                status: 'complete',
+                createdAt: new Date().toISOString()
+            }
+        ])
 
         try {
             const accepted = await sendChatMessage(
@@ -138,29 +182,58 @@ export const useChat = () => {
                 conversationIdRef.current
             )
 
-            conversationIdRef.current = accepted.conversationId
-            setMessages((previous) => [
-                ...previous,
-                {
-                    id: accepted.messageId,
-                    role: 'user',
-                    content,
-                    status: 'complete',
-                    createdAt: new Date().toISOString()
-                }
-            ])
+            activateConversation(accepted.conversationId)
+            setMessages((previous) => previous.map((message) => (
+                message.id === pendingId
+                    ? { ...message, id: accepted.messageId }
+                    : message
+            )))
+
+            return true
         } catch {
+            setMessages((previous) => previous.filter(
+                (message) => message.id !== pendingId
+            ))
             setHasError(true)
+
+            return false
         } finally {
             setIsSending(false)
         }
     }
 
+    const startNewChat = () => {
+        setIsAwaitingReply(false)
+        activateConversation(null)
+        setMessages([])
+        setHasError(false)
+    }
+
+    const openConversation = async (id: string) => {
+        setIsAwaitingReply(false)
+        activateConversation(id)
+        setMessages([])
+        setHasError(false)
+
+        try {
+            const stored = await loadChatMessages(id)
+
+            // The user may have switched to another conversation meanwhile
+            if (conversationIdRef.current === id)
+                setMessages(stored)
+        } catch {
+            setHasError(true)
+        }
+    }
+
     return {
+        conversationId,
         messages,
         isSending,
         isWaitingForReply,
         hasError,
-        send
+        send,
+        startNewChat,
+        openConversation
     }
 }

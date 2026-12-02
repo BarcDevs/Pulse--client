@@ -45,5 +45,7 @@ export const FEATURES = {
     // Support page - browse-by-topic cards (no help articles yet)
     supportTopics: false,
     // Chat file attachments - picker is built, but the server has no upload endpoint yet
-    chatAttachments: false
+    chatAttachments: false,
+    // Chat side panel (insights, next milestone, quote) - hard-coded text, no data behind it yet
+    chatInsightsPanel: false
 } as const

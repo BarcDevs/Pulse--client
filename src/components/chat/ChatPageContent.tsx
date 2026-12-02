@@ -7,20 +7,28 @@ import {
     useTranslations
 } from 'next-intl'
 
+import { useQueryClient } from '@tanstack/react-query'
+
+import { Button } from '@/components/shared/buttons/Button'
+
+import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
 
 import { addChatAttachments } from '@/lib/chat/attachments'
+import { toDisplayMessages } from '@/lib/chat/toDisplayMessages'
 
-import {
-    CHAT_MESSAGE_MAX_LENGTH,
-    CHAT_SUGGESTIONS_MAX_MESSAGES
-} from '@/constants/chat'
+import { chatQueryKeys } from '@/constants/queryKeys'
 
 import { FEATURES } from '@/config/features'
+import chatFormConfig from '@/config/schema/chatForm'
+
+import { useAuth } from '@/context/AuthContext'
 
 import { chatLocales } from '@/locales/chatLocales'
 
+import { ChatHistoryDrawer } from './history/ChatHistoryDrawer'
 import { ChatInput } from './inputs/Input'
+import { ChatWelcome } from './messages/ChatWelcome'
 import { ChatMessages } from './messages/Messages'
 import { ChatPanel } from './ChatPanel'
 
@@ -28,12 +36,21 @@ export const ChatPageContent = () => {
     const t = useTranslations()
     const locale = useLocale()
     const {
+        conversationId,
         messages,
         isSending,
         isWaitingForReply,
         hasError,
-        send
+        send,
+        startNewChat,
+        openConversation
     } = useChat()
+    const { user } = useAuth()
+    const queryClient = useQueryClient()
+    const {
+        conversations,
+        isLoading: isLoadingConversations
+    } = useChatConversations()
     const [inputValue, setInputValue] = useState('')
     const [attachments, setAttachments] = useState<File[]>([])
     const [attachmentsInvalid, setAttachmentsInvalid] = useState(false)
@@ -53,36 +70,59 @@ export const ChatPageContent = () => {
     const sendContent = (text: string) => {
         const content = text.trim()
 
-        if (!content || isSending || content.length > CHAT_MESSAGE_MAX_LENGTH)
+        if (!content || isSending || content.length > chatFormConfig.message.maxLength)
             return
 
         setInputValue('')
-        send(content).catch(() => undefined)
+        send(content)
+            .then((isSent) => {
+                if (isSent)
+                    return queryClient.invalidateQueries({ queryKey: chatQueryKeys.conversations })
+
+                // Give the text back so nothing the user typed is lost
+                setInputValue((current) => current || content)
+
+                return undefined
+            })
+            .catch(() => undefined)
     }
 
-    const displayMessages = messages.map((message) => ({
-        id: message.id,
-        role: message.role,
-        content: message.content,
-        suggestions: message.suggestions ?? undefined,
-        timestamp: new Date(message.createdAt).toLocaleTimeString(
-            locale,
-            {
-                hour: '2-digit',
-                minute: '2-digit'
-            }
-        )
-    }))
+    const handleNewChat = () => {
+        setInputValue('')
+        startNewChat()
+    }
+
+    const handleOpenChat = (id: string) => {
+        setInputValue('')
+        openConversation(id).catch(() => undefined)
+    }
+
+    const displayMessages = toDisplayMessages(messages, locale)
 
     return (
-        <div className={'flex min-h-[calc(100dvh-9rem)] lg:h-[calc(100vh-4rem)]'}>
-            <div className={'flex-1 flex flex-col'}>
+        <div className={'flex min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-4rem)]'}>
+            <div className={'flex min-w-0 flex-1 flex-col'}>
+                {conversations.length > 0 && (
+                    <div className={'flex justify-end px-4 pt-2.5 md:px-6 lg:hidden'}>
+                        <Button
+                            variant={'secondary'}
+                            size={'xs'}
+                            className={'rounded-full text-primary'}
+                            onClick={handleNewChat}
+                        >
+                            {t(chatLocales.sidebar.newChat)}
+                        </Button>
+                    </div>
+                )}
                 <ChatMessages
                     messages={displayMessages}
                     isTyping={isWaitingForReply}
+                    emptyState={<ChatWelcome name={user?.firstName ?? ''}/>}
                     onSuggestionSelect={sendContent}
                 />
 
+                {/* Docked to the bottom of the screen, whatever banner or header is above */}
+                <div className={'sticky bottom-20 z-10 bg-surface-card md:bottom-0'}>
                 {(hasError || attachmentsInvalid)
                     && <p
                         role={'alert'}
@@ -96,7 +136,7 @@ export const ChatPageContent = () => {
 
                 <ChatInput
                     value={inputValue}
-                    showSuggestions={messages.length < CHAT_SUGGESTIONS_MAX_MESSAGES}
+                    showSuggestions={messages.length === 0}
                     attachments={attachments}
                     onAttachAction={FEATURES.chatAttachments
                         ? handleAttach
@@ -106,9 +146,24 @@ export const ChatPageContent = () => {
                     onChangeAction={setInputValue}
                     onSendAction={() => sendContent(inputValue)}
                 />
+                </div>
             </div>
 
-            <ChatPanel/>
+            <ChatHistoryDrawer
+                conversations={conversations}
+                isLoading={isLoadingConversations}
+                activeConversationId={conversationId}
+                onNewChatAction={handleNewChat}
+                onOpenChatAction={handleOpenChat}
+            />
+
+            <ChatPanel
+                conversations={conversations}
+                isLoading={isLoadingConversations}
+                activeConversationId={conversationId}
+                onNewChatAction={handleNewChat}
+                onOpenChatAction={handleOpenChat}
+            />
         </div>
     )
 }

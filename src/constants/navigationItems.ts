@@ -48,14 +48,14 @@ export const mainNavItems: NavItem[] = [
         href: ROUTES.INSIGHTS
     },
     {
-        icon: Users,
-        labelKey: globalLocales.nav.sidebar.community,
-        href: ROUTES.COMMUNITY
-    },
-    {
         icon: MessageCircle,
         labelKey: globalLocales.nav.sidebar.chat,
         href: ROUTES.CHAT
+    },
+    {
+        icon: Users,
+        labelKey: globalLocales.nav.sidebar.community,
+        href: ROUTES.COMMUNITY
     }
 ]
 

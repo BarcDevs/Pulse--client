@@ -5,6 +5,7 @@ import type {
     ChatMessage,
     ChatPage
 } from '@/types/chat'
+import type { Response } from '@/types/responses'
 
 import { api } from '@/api/index'
 import { ENDPOINTS } from '@/api/routes'
@@ -14,7 +15,7 @@ export const sendChatMessage = async (
     locale: ChatLocale,
     conversationId: string | null
 ): Promise<ChatAccepted> => {
-    const { data } = await api.post<ChatAccepted>(
+    const { data } = await api.post<Response<ChatAccepted>>(
         ENDPOINTS.chat.messages,
         {
             conversationId,
@@ -23,26 +24,30 @@ export const sendChatMessage = async (
         }
     )
 
-    return data
+    return data.data
 }
 
 export const fetchChatConversations = async (
     limit?: number
 ): Promise<ChatPage<ChatConversation>> => {
-    const { data } = await api.get<ChatPage<ChatConversation>>(
+    const { data } = await api.get<Response<ChatPage<ChatConversation>>>(
         ENDPOINTS.chat.conversations,
         { params: { limit } }
     )
 
-    return data
+    return data.data
 }
 
+// The server lists messages oldest first, a page at a time
 export const fetchChatMessages = async (
-    conversationId: string
+    conversationId: string,
+    cursor?: string,
+    limit?: number
 ): Promise<ChatPage<ChatMessage>> => {
-    const { data } = await api.get<ChatPage<ChatMessage>>(
-        ENDPOINTS.chat.conversationMessages(conversationId)
+    const { data } = await api.get<Response<ChatPage<ChatMessage>>>(
+        ENDPOINTS.chat.conversationMessages(conversationId),
+        { params: { cursor, limit } }
     )
 
-    return data
+    return data.data
 }

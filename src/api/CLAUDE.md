@@ -3,7 +3,7 @@
 Centralized Axios instance with CSRF interceptors auto-injected for mutations.
 
 ## Core Rules
-- ALWAYS use api instance from @/api
+- Use the api instance from @/api
 - Never create new axios instances or use fetch directly
 - One module per domain (auth, forum, profile, checkIn)
 - Export functions, not raw api calls

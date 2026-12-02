@@ -1,5 +1,11 @@
 'use client'
 
+import {
+    ReactNode,
+    useEffect,
+    useRef
+} from 'react'
+
 import { cn } from '@/lib/utils'
 
 import { MessageAvatar } from './MessageAvatar'
@@ -17,24 +23,39 @@ type Message = {
 type ChatMessagesProps = {
     messages: Message[]
     isTyping?: boolean
+    emptyState?: ReactNode
     onSuggestionSelect?: (suggestion: string) => void
 }
 
 export const ChatMessages = ({
     messages,
     isTyping = false,
+    emptyState,
     onSuggestionSelect
-}: ChatMessagesProps) => (
-    <div className={'flex-1 overflow-y-auto p-4 md:p-6'}>
-        <div className={'mx-auto max-w-3xl space-y-6'}>
+}: ChatMessagesProps) => {
+    const endRef = useRef<HTMLDivElement>(null)
+
+    // The page scrolls, not this list: keep the newest message above the docked input
+    const lastContent = messages.at(-1)?.content
+
+    useEffect(() => {
+        if (messages.length > 0 || isTyping)
+            endRef.current?.scrollIntoView({ block: 'end' })
+    }, [messages.length, lastContent, isTyping])
+
+    return (
+    <div className={'flex flex-1 flex-col p-4 md:p-6'}>
+        {messages.length === 0 && !isTyping && emptyState}
+        <div className={'mx-auto w-full max-w-3xl space-y-6'}>
             {messages.map((message, index) => (
                 <div
                     key={message.id}
                     className={cn(
                         'flex gap-3',
+                        // The user's bubble sits at the start side of the language, Spark's at the end
                         message.role === 'user'
-                            ? 'flex-row-reverse'
-                            : 'flex-row'
+                            ? 'flex-row'
+                            : 'flex-row-reverse'
                     )}
                 >
                     <MessageAvatar role={message.role}/>
@@ -54,6 +75,8 @@ export const ChatMessages = ({
             {isTyping
                 && <TypingIndicator/>
             }
+            <div ref={endRef} className={'scroll-mb-48'}/>
         </div>
     </div>
-)
+    )
+}

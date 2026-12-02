@@ -10,7 +10,7 @@
 - Named exports everywhere. Default exports only in app router files (pages, layouts), at the bottom, per Next.js convention
 
 ## JSX Style
-- Nested content or content wrapped with a jsx/html, ALWAYS on new line
+- Nested content or content wrapped with a jsx/html, on a new line
 - Props (2+): Each on new line
 - Single quotes wrapped with curly braces for all props and string values: `prop={'value'}`
 - Fragment children don't work with Recharts — keep component logic separate

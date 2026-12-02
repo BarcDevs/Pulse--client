@@ -19,11 +19,10 @@ const buildEvent = (
 
 describe('applyChatEvent', () => {
     it('appends deltas and ignores a duplicate seq', () => {
-        const seqs = new Map<string, number>()
-        let messages = applyChatEvent([], buildEvent('message.delta', 0, 'Hel'), seqs)
+        let messages = applyChatEvent([], buildEvent('message.delta', 0, 'Hel'))
 
-        messages = applyChatEvent(messages, buildEvent('message.delta', 1, 'lo'), seqs)
-        messages = applyChatEvent(messages, buildEvent('message.delta', 1, 'lo'), seqs)
+        messages = applyChatEvent(messages, buildEvent('message.delta', 1, 'lo'))
+        messages = applyChatEvent(messages, buildEvent('message.delta', 1, 'lo'))
 
         expect(messages).toHaveLength(1)
         expect(messages[0].content).toBe('Hello')
@@ -31,10 +30,9 @@ describe('applyChatEvent', () => {
     })
 
     it('replaces the content with the full text on complete', () => {
-        const seqs = new Map<string, number>()
-        let messages = applyChatEvent([], buildEvent('message.delta', 0, 'Hel'), seqs)
+        let messages = applyChatEvent([], buildEvent('message.delta', 0, 'Hel'))
 
-        messages = applyChatEvent(messages, buildEvent('message.complete', 2, 'Hello there'), seqs)
+        messages = applyChatEvent(messages, buildEvent('message.complete', 2, 'Hello there'))
 
         expect(messages[0].content).toBe('Hello there')
         expect(messages[0].status).toBe('complete')
@@ -43,8 +41,7 @@ describe('applyChatEvent', () => {
     it('shows the safe replacement text when blocked', () => {
         const messages = applyChatEvent(
             [],
-            buildEvent('message.blocked', 0, 'Safe text'),
-            new Map()
+            buildEvent('message.blocked', 0, 'Safe text')
         )
 
         expect(messages[0].content).toBe('Safe text')
@@ -52,7 +49,6 @@ describe('applyChatEvent', () => {
     })
 
     it('keeps the suggestions sent with the complete event', () => {
-        const seqs = new Map<string, number>()
         const event: ChatSocketEvent = {
             ...buildEvent('message.complete', 1, 'Hi'),
             data: {
@@ -61,7 +57,7 @@ describe('applyChatEvent', () => {
             }
         }
 
-        const messages = applyChatEvent([], event, seqs)
+        const messages = applyChatEvent([], event)
 
         expect(messages[0].suggestions).toEqual(['Try grounding'])
     })

@@ -17,11 +17,12 @@ export const Sidebar = ({
     className
 }: SidebarProps) => (
     <StickySidebar className={cn(
-        'w-64 border-r border-border bg-surface-card flex flex-col max-lg:hidden',
+        // Tablet (md): 64px icons only. Desktop (lg): full width with labels. Phone: hidden, the bottom nav takes over
+        'w-16 lg:w-64 border-r border-border bg-surface-card flex flex-col max-md:hidden',
         className
     )}>
-        <div className={'p-4'}>
-            <Logo/>
+        <div className={'flex justify-center p-3 lg:justify-start lg:p-4'}>
+            <Logo labelClassName={'max-lg:hidden'}/>
         </div>
         <div className={'flex-1 space-y-6 py-4 flex flex-col'}>
             <div className={'flex-1'}>

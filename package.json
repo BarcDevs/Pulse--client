@@ -1,12 +1,13 @@
 {
   "name": "pulse",
-  "version": "1.29.1",
+  "version": "1.36.2",
   "type": "module",
   "private": true,
   "scripts": {
-    "postinstall": "git rev-parse --is-inside-work-tree > /dev/null 2>&1 && git config core.hooksPath .husky || true",
+    "postinstall": "node -e \"try{const e=require('child_process').execSync;e('git rev-parse --is-inside-work-tree',{stdio:'ignore'});e('git config core.hooksPath .husky',{stdio:'ignore'})}catch{}\"",
     "dev": "cross-env NODE_OPTIONS=--max-old-space-size=8192 node scripts/dev.mjs",
     "dev:server": "npm --prefix ../pulse--server run dev",
+    "dev:all": "node scripts/dev-all.mjs",
     "dev:webpack": "cross-env NODE_OPTIONS=--max-old-space-size=8192 node scripts/dev.mjs --webpack",
     "dev:heapdump": "cross-env NODE_OPTIONS=\"--max-old-space-size=8192 --heapsnapshot-near-heap-limit=1\" node scripts/dev.mjs",
     "clear-cache": "node -e \"require('fs').rmSync('.next', { recursive: true, force: true })\"",

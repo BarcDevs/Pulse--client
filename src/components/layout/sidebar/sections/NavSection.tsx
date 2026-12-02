@@ -6,7 +6,7 @@ import { ROUTES } from '@/constants/routes'
 import { FEATURES } from '@/config/features'
 
 export const NavSection = () => (
-    <div className={'space-y-1 px-4'}>
+    <div className={'space-y-1 px-2 lg:px-4'}>
         {mainNavItems
             .filter(
                 (item) => (

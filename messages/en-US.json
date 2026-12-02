@@ -79,11 +79,17 @@
     }
   },
   "chat": {
-    "inputPlaceholder": "Share what's on your mind...",
+    "inputPlaceholder": "Type your message here...",
     "pageTitle": "Support Chat",
     "pageSubtitle": "A space to reflect, ask questions, and feel supported",
     "badge": "Private and supportive",
     "suggestedForYou": "Suggested for you",
+    "characterCount": "{count} / {max}",
+    "limitReached": "the longest message you can send",
+    "welcome": {
+      "title": "Hi {name}, how are you feeling today?",
+      "text": "I'm Spark, your recovery companion. Share how you're doing, or pick a suggestion below to start."
+    },
     "errors": {
       "generic": "Something went wrong. Please try again.",
       "attachmentInvalid": "You can attach up to 5 images or PDFs, 10 MB each."
@@ -93,8 +99,8 @@
       "remove": "Remove {name}"
     },
     "messages": {
-      "typing": "Support Chat is typing",
-      "assistantLabel": "Support Chat",
+      "typing": "Spark is typing",
+      "assistantLabel": "Spark",
       "youLabel": "You",
       "openingMessage": "Hi {name}. I'm here with you today. How are you feeling right now?",
       "exampleUserRestlessness": "I've been feeling a bit restless today...",
@@ -107,9 +113,13 @@
       "aiResponse2": "Let's begin with a grounding exercise. It can help bring your attention back to the present moment and create a sense of stability."
     },
     "sidebar": {
-      "nextMilestoneLabel": "Next milestone",
-      "nextMilestoneTitle": "{days} days",
-      "nextMilestoneBadge": "{days} days to go",
+      "newChat": "New chat",
+      "historyTitle": "Chat history",
+      "untitled": "New chat",
+      "openHistory": "Open chat history",
+      "closeHistory": "Close chat history",
+      "historyEmptyTitle": "No chat history yet",
+      "historyEmptyText": "Start a new chat and it will show up here.",
       "insightsTitle": "Recent insights",
       "insightsTimeframe": "Last 7 days",
       "emotionalTrendLabel": "Emotional trend",
@@ -117,9 +127,7 @@
       "emotionalTrendDescription": "Your mood has been more balanced recently",
       "sleepQualityLabel": "Sleep quality",
       "sleepQualityTitle": "Rest needs attention",
-      "sleepQualityDescription": "Your average sleep has dropped by 45 minutes. Consistency is key.",
-      "quote": "Consistent small steps can create meaningful change over time",
-      "quoteAuthor": "{brandName} Community"
+      "sleepQualityDescription": "Your average sleep has dropped by 45 minutes. Consistency is key."
     }
   },
   "checkIn": {
