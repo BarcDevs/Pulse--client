@@ -29,6 +29,14 @@ const renderField = (value: string) => render(
 )
 
 describe('ChatInputField limit', () => {
+    it('keeps the numbers in left-to-right order', () => {
+        renderField('')
+
+        expect(
+            screen.getByText(chatLocales.characterCount).getAttribute('dir')
+        ).toBe('ltr')
+    })
+
     it('limits the input to the configured length', () => {
         renderField('')
 
@@ -40,22 +48,24 @@ describe('ChatInputField limit', () => {
     it('always shows the character counter, muted at first', () => {
         renderField('a')
 
-        const counter = screen.getByText(chatLocales.characterCount)
+        const counter = screen.getByText(chatLocales.characterCount).closest('p')
 
-        expect(counter.className).toContain('text-muted-foreground')
+        expect(counter?.className).toContain('text-muted-foreground')
     })
 
     it('turns the counter to a warning near the limit', () => {
         renderField('a'.repeat(Math.ceil(maxLength * warnThreshold)))
 
         expect(
-            screen.getByText(chatLocales.characterCount).className
+            screen.getByText(chatLocales.characterCount).closest('p')?.className
         ).toContain('text-destructive')
     })
 
     it('says the limit is reached at the limit', () => {
         renderField('a'.repeat(maxLength))
 
-        expect(screen.getByText(chatLocales.limitReached)).toBeTruthy()
+        expect(
+            screen.getByText(new RegExp(chatLocales.limitReached))
+        ).toBeTruthy()
     })
 })

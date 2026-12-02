@@ -85,7 +85,7 @@
     "badge": "Private and supportive",
     "suggestedForYou": "Suggested for you",
     "characterCount": "{count} / {max}",
-    "limitReached": "{count} / {max} · the longest message you can send",
+    "limitReached": "the longest message you can send",
     "welcome": {
       "title": "Hi {name}, how are you feeling today?",
       "text": "I'm Spark, your recovery companion. Share how you're doing, or pick a suggestion below to start."

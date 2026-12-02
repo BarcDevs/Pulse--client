@@ -67,15 +67,17 @@ export const ChatInputField = ({
                         : 'text-muted-foreground'
                 )}
             >
-                {t(
-                    isAtLimit
-                        ? chatLocales.limitReached
-                        : chatLocales.characterCount,
-                    {
-                        count: value.length,
-                        max: maxLength
-                    }
-                )}
+                {/* Numbers keep their order in right-to-left text */}
+                <span dir={'ltr'}>
+                    {t(
+                        chatLocales.characterCount,
+                        {
+                            count: value.length,
+                            max: maxLength
+                        }
+                    )}
+                </span>
+                {isAtLimit && ` · ${t(chatLocales.limitReached)}`}
             </p>
         </div>
     )
