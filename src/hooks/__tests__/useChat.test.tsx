@@ -163,6 +163,44 @@ describe('useChat reply wait', () => {
         expect(fetchChatMessages.mock.calls.length).toBe(callsAtTimeout)
     })
 
+    it('shows the error when the polled reply turns out failed on the server', async () => {
+        const stored = (status: string) => ({
+            items: [
+                {
+                    id: 'm1',
+                    role: 'user',
+                    content: 'hello',
+                    status: 'complete',
+                    createdAt: '2026-12-02T10:00:00.000Z'
+                },
+                {
+                    id: 'a1',
+                    role: 'assistant',
+                    content: '',
+                    status,
+                    createdAt: '2026-12-02T10:00:01.000Z'
+                }
+            ],
+            nextCursor: null
+        })
+
+        fetchChatMessages.mockResolvedValueOnce(stored('streaming'))
+        fetchChatMessages.mockResolvedValue(stored('failed'))
+
+        const { result } = renderHook(() => useChat())
+
+        await act(async () => {
+            await result.current.openConversation('c1')
+        })
+
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(CHAT_REPLY_POLL_MS)
+        })
+
+        expect(result.current.hasError).toBe(true)
+        expect(result.current.isWaitingForReply).toBe(false)
+    })
+
     it('is not waiting before anything is sent', () => {
         const { result } = renderHook(() => useChat())
 
