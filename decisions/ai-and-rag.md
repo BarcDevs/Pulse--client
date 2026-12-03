@@ -29,3 +29,13 @@
 **Rejected:** Ingest through the job queue: near-immediate, but needs another queue, a change in the post write path, and still a separate backfill script, with the other costs of that option.
 
 **Source:** Bar, terminal, 2026-12-03
+
+## 03/12/2026 — Model risk flag per forum post, phrases as backup
+
+**Decision:** Add to the RAG plan: a model classifies each forum post once in the sweep and stores a risk flag that the recommendation filter reads; the phrase list stays as a backup.
+
+**Why over alternatives:** The Hebrew phrase list caught only 2 of 30 held-out crisis posts.
+
+**Rejected:** Relying on the keyword list alone.
+
+**Source:** Bar, terminal, 2026-12-03
