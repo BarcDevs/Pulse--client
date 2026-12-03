@@ -133,3 +133,4 @@ Auto-recorded decisions.
 | Date | Entry |
 |---|---|
 | 03/12/2026 | Embedding model: Cohere Multilingual v3, tie goes to cheaper |
+| 03/12/2026 | RAG similarity threshold picked by best top 5, 0.30 |

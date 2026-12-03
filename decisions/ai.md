@@ -13,3 +13,13 @@
 **Rejected:** Titan V2: top overall score by 1 point, twice the token price.
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 03/12/2026 — RAG similarity threshold picked by best top 5, 0.30
+
+**Decision:** The cosine threshold is the one whose pipeline top 5 scores best on the calibration queries (nDCG@5). For cohere.embed-multilingual-v3 it is 0.30.
+
+**Why over alternatives:** The max-F1 rule let only 12-31% of relevant posts through and filled slots with weak keyword matches.
+
+**Rejected:** Max-F1 threshold on all query-post pairs.
+
+**Source:** user, auto-recorded: "recorded by the session"
