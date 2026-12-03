@@ -107,3 +107,20 @@ Auto-recorded decisions.
 |---|---|
 | 02/11/2026 | Guest onboarding: server-side guest account, email+password at save step |
 | 02/11/2026 | Guest accounts live about a week, not 30 days |
+| 01/12/2026 | Guest cleanup job never deletes guest or referral rows |
+
+## Ai Provider — [[decisions/ai-provider]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 02/12/2026 | Chat service gets a fallback model with user notice |
+
+## Ai And Rag — [[decisions/ai-and-rag]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 03/12/2026 | Pulse RAG embedding model chosen by benchmark, not pre-picked |
+| 03/12/2026 | Pulse RAG ingestion: periodic scan by the existing worker, not a task queue |
+| 03/12/2026 | RAG post ingest by periodic sweep, not job queue |

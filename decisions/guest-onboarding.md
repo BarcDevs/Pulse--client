@@ -23,3 +23,11 @@
 **Rejected:** "Up to 8 days" (exact today but wrong again if the token lifetime changes); keeping "30 days" (inaccurate).
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 01/12/2026 — Guest cleanup job never deletes guest or referral rows
+
+**Decision:** The daily cleanup job must not delete expired guest accounts or their referral rows. Every user who reached guest mode, with or without a referral, stays in the table. This refines the guest-lifetime entry: a guest's access still expires after about a week, but the record is kept.
+
+**Why over alternatives:** Future features will contact users who started but did not finish registration, with reminder emails or feedback requests.
+
+**Source:** user, auto-recorded: "The user answered: 'היום guest שנכנס דרך לינק ולא נרשם נספר כ-guest רק עד שג'וב הניקוי היומי מוחק אותו (אחרי תפוגת הטוקן ועוד יום), והמחיקה מוחקת גם את שורת ה-referral שלו. איך לשמור שהוא הגיע ולא נרש"
