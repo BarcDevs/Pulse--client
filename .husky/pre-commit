@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+# Pre-commit: zero lint warnings on staged files, then a full typecheck.
+# ALLOW_LINT_WARNINGS=1 is only for warnings unrelated to the commit topic; fix them in the
+# very next commit (see GIT_RULES.md). It never skips the typecheck.
+files=$(git diff --cached --name-only --diff-filter=ACM -- '*.ts' '*.tsx' '*.js' '*.mjs')
+if [ -n "$files" ]; then
+    if [ -n "$ALLOW_LINT_WARNINGS" ]; then
+        npx eslint $files || exit 1
+    else
+        npx eslint --max-warnings=0 $files || exit 1
+    fi
+fi
+npm run typecheck
