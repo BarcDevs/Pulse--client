@@ -43,6 +43,7 @@ const renderList = (onDelete = vi.fn().mockResolvedValue(undefined)) => {
             onNewChatAction={vi.fn()}
             onOpenChatAction={vi.fn()}
             onDeleteChatAction={onDelete}
+            onRenameChatAction={vi.fn()}
         />
     )
 

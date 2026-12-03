@@ -11,9 +11,9 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { Button } from '@/components/shared/buttons/Button'
 
-import { useDeleteChatConversation } from '@/hooks/mutations/useDeleteChatConversation'
 import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
+import { useChatHistoryActions } from '@/hooks/useChatHistoryActions'
 
 import { addChatAttachments } from '@/lib/chat/attachments'
 import { toDisplayMessages } from '@/lib/chat/toDisplayMessages'
@@ -48,7 +48,6 @@ export const ChatPageContent = () => {
     } = useChat()
     const { user } = useAuth()
     const queryClient = useQueryClient()
-    const deleteConversation = useDeleteChatConversation()
     const {
         conversations,
         isLoading: isLoadingConversations
@@ -94,13 +93,10 @@ export const ChatPageContent = () => {
         startNewChat()
     }
 
-    const handleDeleteChat = async (id: string) => {
-        await deleteConversation.mutateAsync(id)
-
-        // The chat on screen was the one deleted: start a fresh one
-        if (id === conversationId)
-            handleNewChat()
-    }
+    const historyActions = useChatHistoryActions({
+        conversationId,
+        onActiveDeletedAction: handleNewChat
+    })
 
     const handleOpenChat = (id: string) => {
         setInputValue('')
@@ -165,7 +161,8 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
-                onDeleteChatAction={handleDeleteChat}
+                onDeleteChatAction={historyActions.deleteChat}
+                onRenameChatAction={historyActions.renameChat}
             />
 
             <ChatPanel
@@ -174,7 +171,8 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
-                onDeleteChatAction={handleDeleteChat}
+                onDeleteChatAction={historyActions.deleteChat}
+                onRenameChatAction={historyActions.renameChat}
             />
         </div>
     )

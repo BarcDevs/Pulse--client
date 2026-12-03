@@ -52,6 +52,18 @@ export const fetchChatMessages = async (
     return data.data
 }
 
+export const renameChatConversation = async (
+    conversationId: string,
+    title: string
+): Promise<ChatConversation> => {
+    const { data } = await api.patch<Response<ChatConversation>>(
+        ENDPOINTS.chat.conversation(conversationId),
+        { title }
+    )
+
+    return data.data
+}
+
 export const deleteChatConversation = async (
     conversationId: string
 ): Promise<void> => {

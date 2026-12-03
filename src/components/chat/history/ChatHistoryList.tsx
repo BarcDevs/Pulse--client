@@ -24,6 +24,7 @@ import { formatChatDate } from '@/lib/chat/formatChatDate'
 import { chatLocales } from '@/locales/chatLocales'
 
 import { ChatHistoryItem } from './ChatHistoryItem'
+import { RenameChatDialog } from './RenameChatDialog'
 
 type ChatHistoryListProps = {
     conversations: ChatConversation[]
@@ -32,6 +33,7 @@ type ChatHistoryListProps = {
     onNewChatAction: () => void
     onOpenChatAction: (id: string) => void
     onDeleteChatAction: (id: string) => Promise<void>
+    onRenameChatAction: (id: string, title: string) => Promise<void>
 }
 
 // The history shown in the desktop panel and in the phone/tablet drawer
@@ -41,12 +43,14 @@ export const ChatHistoryList = ({
     activeConversationId,
     onNewChatAction,
     onOpenChatAction,
-    onDeleteChatAction
+    onDeleteChatAction,
+    onRenameChatAction
 }: ChatHistoryListProps) => {
     const t = useTranslations()
     const locale = useLocale()
     const isEmpty = !isLoading && conversations.length === 0
     const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
+    const [renaming, setRenaming] = useState<ChatConversation | null>(null)
 
     return (
         <SidebarContent className={'px-2.5 py-3.5'}>
@@ -80,11 +84,20 @@ export const ChatHistoryList = ({
                                 deleteLabel={t(chatLocales.sidebar.deleteChat)}
                                 onOpenAction={() => onOpenChatAction(conversation.id)}
                                 onDeleteAction={() => setPendingDeleteId(conversation.id)}
+                                renameLabel={t(chatLocales.sidebar.renameChat)}
+                                onRenameAction={() => setRenaming(conversation)}
                             />
                         </SidebarMenuItem>
                     ))}
                 </SidebarMenu>
             </SidebarGroup>
+            {renaming && (
+                <RenameChatDialog
+                    initialTitle={renaming.title}
+                    onCloseAction={() => setRenaming(null)}
+                    onRenameAction={(title) => onRenameChatAction(renaming.id, title)}
+                />
+            )}
             <ConfirmationDialog
                 open={pendingDeleteId !== null}
                 onOpenChangeAction={(isOpen) => {

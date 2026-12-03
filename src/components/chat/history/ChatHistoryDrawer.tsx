@@ -30,6 +30,7 @@ type ChatHistoryDrawerProps = {
     onNewChatAction: () => void
     onOpenChatAction: (id: string) => void
     onDeleteChatAction: (id: string) => Promise<void>
+    onRenameChatAction: (id: string, title: string) => Promise<void>
 }
 
 const EDGE_TAB_STYLES = 'top-1/2 h-14 w-7 -translate-y-1/2 rounded-s-xl rounded-e-none border-e-0 shadow-md'
@@ -41,7 +42,8 @@ export const ChatHistoryDrawer = ({
     activeConversationId,
     onNewChatAction,
     onOpenChatAction,
-    onDeleteChatAction
+    onDeleteChatAction,
+    onRenameChatAction
 }: ChatHistoryDrawerProps) => {
     const t = useTranslations()
     const [isOpen, setIsOpen] = useState(false)
@@ -104,6 +106,7 @@ export const ChatHistoryDrawer = ({
                                 setIsOpen(false)
                             }}
                             onDeleteChatAction={onDeleteChatAction}
+                            onRenameChatAction={onRenameChatAction}
                         />
                     </div>
                 </SheetContent>

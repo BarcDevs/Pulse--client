@@ -17,6 +17,7 @@ type ChatPanelProps = {
     onNewChatAction: () => void
     onOpenChatAction: (id: string) => void
     onDeleteChatAction: (id: string) => Promise<void>
+    onRenameChatAction: (id: string, title: string) => Promise<void>
 }
 
 const PANEL_WIDTH = 'w-68'
@@ -28,7 +29,8 @@ export const ChatPanel = ({
     activeConversationId,
     onNewChatAction,
     onOpenChatAction,
-    onDeleteChatAction
+    onDeleteChatAction,
+    onRenameChatAction
 }: ChatPanelProps) => (
     <>
         <StickySidebar className={`hidden shrink-0 flex-col border-s border-border bg-surface-card lg:flex ${PANEL_WIDTH}`}>
@@ -43,6 +45,7 @@ export const ChatPanel = ({
                 onNewChatAction={onNewChatAction}
                 onOpenChatAction={onOpenChatAction}
                 onDeleteChatAction={onDeleteChatAction}
+                onRenameChatAction={onRenameChatAction}
             />
 
             {FEATURES.chatInsightsPanel && <ChatInsightsToggle/>}

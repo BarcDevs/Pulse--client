@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 
 import { IconButton } from '@/components/shared/buttons/IconButton'
 import { NavItemButton } from '@/components/shared/buttons/NavItemButton'
@@ -10,8 +10,10 @@ type ChatHistoryItemProps = {
     date: string
     isActive: boolean
     deleteLabel: string
+    renameLabel: string
     onOpenAction: () => void
     onDeleteAction: () => void
+    onRenameAction: () => void
 }
 
 export const ChatHistoryItem = ({
@@ -19,8 +21,10 @@ export const ChatHistoryItem = ({
     date,
     isActive,
     deleteLabel,
+    renameLabel,
     onOpenAction,
-    onDeleteAction
+    onDeleteAction,
+    onRenameAction
 }: ChatHistoryItemProps) => (
     <div className={'group relative'}>
         <NavItemButton
@@ -33,7 +37,7 @@ export const ChatHistoryItem = ({
                     onOpenAction()
             }}
             className={cn(
-                'w-full flex-col items-start gap-0.5 px-2.5 py-2 pe-10',
+                'w-full flex-col items-start gap-0.5 px-2.5 py-2 pe-18',
                 isActive && 'cursor-default'
             )}
         >
@@ -48,6 +52,15 @@ export const ChatHistoryItem = ({
             </span>
         </NavItemButton>
         {/* Always visible on touch screens, on hover or focus on desktop */}
+        <IconButton
+            size={'sm'}
+            aria-label={renameLabel}
+            title={renameLabel}
+            onClick={onRenameAction}
+            className={'absolute end-9 top-1/2 -translate-y-1/2 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100'}
+        >
+            <Pencil className={'size-3.5'}/>
+        </IconButton>
         <IconButton
             size={'sm'}
             tone={'destructive'}
