@@ -31,7 +31,7 @@ export const CriticalInsight = () => {
                     {t(insightsLocales.criticalInsight.buttonPrimary)}
                 </Button>
                 <Button variant={'secondary'}>
-                    <BarChart3 className={'mr-2 h-4 w-4'}/>
+                    <BarChart3 className={'me-2 h-4 w-4'}/>
                     {t(insightsLocales.criticalInsight.buttonSecondary)}
                 </Button>
             </div>

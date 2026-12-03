@@ -39,7 +39,7 @@ export const UserMenuItem = ({
             >
                 <item.icon
                     className={cn(
-                        'mr-2 size-4',
+                        'me-2 size-4',
                         isLogout
                             ? 'text-destructive'
                             : 'hover:text-accent-light'

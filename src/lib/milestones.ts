@@ -97,7 +97,7 @@ export const getMilestoneCardConfig = (
 
     return {
         bgClass: isActive ? 'bg-surface-container-lowest' : 'bg-surface-container-low',
-        borderClass: isActive ? 'border-l-4 border-primary' : '',
+        borderClass: isActive ? 'border-s-4 border-primary' : '',
         opacityClass: isLocked ? 'opacity-50 grayscale' : '',
         padding: isActive ? 'p-5' : 'p-4',
         statusLabelKey: getStatusLabelKey(),

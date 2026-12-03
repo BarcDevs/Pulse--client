@@ -49,6 +49,7 @@ export const applyChatEvent = (
                 status,
                 createdAt: new Date().toISOString(),
                 suggestions: event.data.suggestions,
+                fallbackUsed: event.data.fallback_used,
                 lastSeq: event.seq
             }
         ]
@@ -60,6 +61,7 @@ export const applyChatEvent = (
             content: nextContent(event, message.content),
             status,
             suggestions: event.data.suggestions ?? message.suggestions,
+            fallbackUsed: event.data.fallback_used ?? message.fallbackUsed,
             lastSeq: event.seq
         }
         : message)

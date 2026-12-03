@@ -129,7 +129,11 @@ describe('getReplyAuthorView', () => {
         const placeholder = {
             id: '',
             image: null,
-            user: { firstName: '', lastName: '', username: 'deleted-user' }
+            user: {
+                firstName: '',
+                lastName: '',
+                username: 'deleted-user'
+            }
         } as never
 
         const view = getReplyAuthorView(
@@ -148,7 +152,11 @@ describe('getReplyAuthorView', () => {
     it('never shows the raw placeholder username', () => {
         const placeholder = {
             id: '',
-            user: { firstName: '', lastName: '', username: 'deleted-user' }
+            user: {
+                firstName: '',
+                lastName: '',
+                username: 'deleted-user'
+            }
         } as never
 
         const view = getReplyAuthorView(

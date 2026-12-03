@@ -11,6 +11,7 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { Button } from '@/components/shared/buttons/Button'
 
+import { useDeleteChatConversation } from '@/hooks/mutations/useDeleteChatConversation'
 import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
 
@@ -47,6 +48,7 @@ export const ChatPageContent = () => {
     } = useChat()
     const { user } = useAuth()
     const queryClient = useQueryClient()
+    const deleteConversation = useDeleteChatConversation()
     const {
         conversations,
         isLoading: isLoadingConversations
@@ -92,6 +94,14 @@ export const ChatPageContent = () => {
         startNewChat()
     }
 
+    const handleDeleteChat = async (id: string) => {
+        await deleteConversation.mutateAsync(id)
+
+        // The chat on screen was the one deleted: start a fresh one
+        if (id === conversationId)
+            handleNewChat()
+    }
+
     const handleOpenChat = (id: string) => {
         setInputValue('')
         openConversation(id).catch(() => undefined)
@@ -100,8 +110,8 @@ export const ChatPageContent = () => {
     const displayMessages = toDisplayMessages(messages, locale)
 
     return (
-        <div className={'flex min-h-[calc(100dvh-9rem)] md:min-h-[calc(100dvh-4rem)]'}>
-            <div className={'flex min-w-0 flex-1 flex-col'}>
+        <div className={'flex min-h-0 flex-1'}>
+            <div className={'flex min-h-0 min-w-0 flex-1 flex-col'}>
                 {conversations.length > 0 && (
                     <div className={'flex justify-end px-4 pt-2.5 md:px-6 lg:hidden'}>
                         <Button
@@ -121,8 +131,8 @@ export const ChatPageContent = () => {
                     onSuggestionSelect={sendContent}
                 />
 
-                {/* Docked to the bottom of the screen, whatever banner or header is above */}
-                <div className={'sticky bottom-20 z-10 bg-surface-card md:bottom-0'}>
+                {/* The messages scroll above; this block never moves */}
+                <div className={'shrink-0 bg-surface-card'}>
                 {(hasError || attachmentsInvalid)
                     && <p
                         role={'alert'}
@@ -155,6 +165,7 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
+                onDeleteChatAction={handleDeleteChat}
             />
 
             <ChatPanel
@@ -163,6 +174,7 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
+                onDeleteChatAction={handleDeleteChat}
             />
         </div>
     )

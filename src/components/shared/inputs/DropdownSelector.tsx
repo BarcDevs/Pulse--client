@@ -58,7 +58,7 @@ export const DropdownSelector = ({
                         onClick={() => onChangeAction(key)}
                     >
                         <Check
-                            className={`h-4 w-4 mr-2 ${
+                            className={`h-4 w-4 me-2 ${
                                 key === value
                                     ? 'opacity-100'
                                     : 'opacity-0'

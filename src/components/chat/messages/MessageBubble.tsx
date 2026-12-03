@@ -2,6 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 
+import { Info } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
 
 import { chatLocales } from '@/locales/chatLocales'
@@ -13,6 +15,7 @@ type MessageBubbleProps = {
     content: string
     timestamp: string
     suggestions?: string[]
+    fallbackUsed?: boolean
     onSuggestionSelect?: (suggestion: string) => void
 }
 
@@ -21,6 +24,7 @@ export const MessageBubble = ({
     content,
     timestamp,
     suggestions,
+    fallbackUsed = false,
     onSuggestionSelect
 }: MessageBubbleProps) => {
     const t = useTranslations()
@@ -44,6 +48,16 @@ export const MessageBubble = ({
                     onSelect={onSuggestionSelect}
                 />
             }
+
+            {fallbackUsed && (
+                <p
+                    role={'note'}
+                    className={'mt-2 flex items-start gap-1.5 text-xs text-muted-foreground'}
+                >
+                    <Info className={'mt-0.5 size-3.5 shrink-0'}/>
+                    {t(chatLocales.messages.fallbackNote)}
+                </p>
+            )}
 
             <p
                 className={cn(

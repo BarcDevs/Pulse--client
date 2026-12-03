@@ -19,7 +19,7 @@ export const HeaderNotificationButton = () => {
     return (
         <IconButton className={'relative'}>
             <Bell className={'size-5 text-muted-foreground'}/>
-            <CountBadge className={'absolute -right-1 -top-1'}>
+            <CountBadge className={'absolute -end-1 -top-1'}>
                 {count ?? 0}
             </CountBadge>
             <span className={'sr-only'}>

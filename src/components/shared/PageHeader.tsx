@@ -54,7 +54,10 @@ export const PageHeader = ({
                 onClick={handleBack}
                 className={'mb-8 gap-2 print:hidden'}
             >
-                <ArrowLeft size={16}/>
+                <ArrowLeft
+                    size={16}
+                    className={'rtl:-scale-x-100'}
+                />
                 {backLabel}
             </TextButton>
 

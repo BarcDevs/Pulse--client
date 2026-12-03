@@ -35,7 +35,7 @@ export const PostTagFilterBanner = ({
             <span className={'text-xs font-semibold text-muted-foreground uppercase tracking-wide'}>
                 {t(communityLocales.posts.tagFilter)}
             </span>
-            <span className={'inline-flex items-center gap-1 pl-3 pr-1 py-1 rounded-full bg-primary-foreground text-primary border border-border text-sm font-semibold'}>
+            <span className={'inline-flex items-center gap-1 ps-3 pe-1 py-1 rounded-full bg-primary-foreground text-primary border border-border text-sm font-semibold'}>
                 {displayName}
                 <IconButton
                     size={'xs'}

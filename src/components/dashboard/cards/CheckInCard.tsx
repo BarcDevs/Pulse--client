@@ -40,12 +40,12 @@ export const DashboardCheckInCard = () => {
                 >
                     <Link href={ROUTES.CHECK_IN}>
                         {t(dashboardLocales.checkIn.button)}
-                        <ArrowRight className={'ml-2 size-4'}/>
+                        <ArrowRight className={'ms-2 size-4 rtl:-scale-x-100'}/>
                     </Link>
                 </Button>
             </div>
 
-            <div className={'absolute -right-4 -bottom-4 opacity-20'}>
+            <div className={'absolute -end-4 -bottom-4 opacity-20'}>
                 <ClipboardCheck className={'size-48'}/>
             </div>
         </GradientCard>

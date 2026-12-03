@@ -12,6 +12,9 @@ import { InstallPromptDialog } from '@/components/pwa/InstallPromptDialog'
 import { Footer } from '@/components/shared/footer/Footer'
 
 import { getAppShellMode } from '@/lib/appShell'
+import { cn } from '@/lib/utils'
+
+import { ROUTES } from '@/constants/routes'
 
 import { useAuth } from '@/context/AuthContext'
 
@@ -22,6 +25,7 @@ export const AppShell = ({
     const { user } = useAuth()
     // A guest has no profile or dashboard, so the app shell is not for them
     const mode = getAppShellMode(pathname, !!user && !user.isGuest)
+    const isChat = pathname === ROUTES.CHAT
 
     if (mode === 'none') {
         return children
@@ -40,14 +44,21 @@ export const AppShell = ({
 
     return (
         <DashboardClientProviders>
-            <div className={'flex min-h-screen overflow-clip'}>
+            {/* The chat is one fixed screen: its messages scroll inside, and there is no footer under it */}
+            <div className={cn(
+                'flex overflow-clip',
+                isChat ? 'h-dvh' : 'min-h-screen'
+            )}>
                 <Sidebar className={'top-0 h-screen self-start print:hidden'}/>
                 <div className={'flex min-w-0 flex-1 flex-col'}>
                     <AppHeader/>
-                    <main className={'flex flex-1 flex-col overflow-x-clip bg-surface-page'}>
+                    <main className={cn(
+                        'flex flex-1 flex-col bg-surface-page',
+                        isChat ? 'min-h-0 overflow-hidden pb-20 md:pb-0' : 'overflow-x-clip'
+                    )}>
                         {children}
                     </main>
-                    <Footer className={'pb-20 md:pb-0 print:hidden'}/>
+                    {!isChat && <Footer className={'pb-20 md:pb-0 print:hidden'}/>}
                 </div>
             </div>
             <MobileNavBar/>
