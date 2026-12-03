@@ -42,9 +42,11 @@ export const CheckInActivities = ({
         setValueAction('activities', updated)
     }
 
+    // A top activity stays in its own row when picked, so it is not repeated below
     const customActivities = selectedActivities.filter(
         (activity) =>
-            !DEFAULT_ACTIVITIES.includes(
+            !suggestedActivities.includes(activity)
+            && !DEFAULT_ACTIVITIES.includes(
                 activity as typeof DEFAULT_ACTIVITIES[number]
             )
     )
