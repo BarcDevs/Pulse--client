@@ -126,3 +126,10 @@ Auto-recorded decisions.
 | 03/12/2026 | RAG post ingest by periodic sweep, not job queue |
 | 03/12/2026 | Model risk flag per forum post, phrases as backup |
 | 03/12/2026 | Cohere embedding agreements accepted on the AWS account |
+
+## Ai — [[decisions/ai]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 03/12/2026 | Embedding model: Cohere Multilingual v3, tie goes to cheaper |
