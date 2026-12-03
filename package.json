@@ -1,6 +1,6 @@
 {
   "name": "pulse",
-  "version": "1.38.1",
+  "version": "1.38.8",
   "type": "module",
   "private": true,
   "scripts": {

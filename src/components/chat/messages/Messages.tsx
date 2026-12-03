@@ -12,6 +12,8 @@ import { MessageAvatar } from './MessageAvatar'
 import { MessageBubble } from './MessageBubble'
 import { TypingIndicator } from './TypingIndicator'
 
+const PINNED_DISTANCE_PX = 80
+
 type Message = {
     id: string
     role: 'user' | 'assistant'
@@ -33,18 +35,37 @@ export const ChatMessages = ({
     emptyState,
     onSuggestionSelect
 }: ChatMessagesProps) => {
-    const endRef = useRef<HTMLDivElement>(null)
+    const listRef = useRef<HTMLDivElement>(null)
+    const isPinnedRef = useRef(true)
 
-    // The page scrolls, not this list: keep the newest message above the docked input
-    const lastContent = messages.at(-1)?.content
+    const lastMessage = messages.at(-1)
+    const lastContent = lastMessage?.content
+    const isOwnMessageLast = lastMessage?.role === 'user'
 
+    const handleScroll = () => {
+        const list = listRef.current
+
+        if (list)
+            isPinnedRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < PINNED_DISTANCE_PX
+    }
+
+    // Stay at the newest message until the reader scrolls up; sending always jumps back down
     useEffect(() => {
-        if (messages.length > 0 || isTyping)
-            endRef.current?.scrollIntoView({ block: 'end' })
-    }, [messages.length, lastContent, isTyping])
+        const list = listRef.current
+
+        if (!list || (!isPinnedRef.current && !isOwnMessageLast))
+            return
+
+        isPinnedRef.current = true
+        list.scrollTop = list.scrollHeight
+    }, [messages.length, lastContent, isTyping, isOwnMessageLast])
 
     return (
-    <div className={'flex flex-1 flex-col p-4 md:p-6'}>
+    <div
+        ref={listRef}
+        onScroll={handleScroll}
+        className={'flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6'}
+    >
         {messages.length === 0 && !isTyping && emptyState}
         <div className={'mx-auto w-full max-w-3xl space-y-6'}>
             {messages.map((message, index) => (
@@ -75,7 +96,6 @@ export const ChatMessages = ({
             {isTyping
                 && <TypingIndicator/>
             }
-            <div ref={endRef} className={'scroll-mb-48'}/>
         </div>
     </div>
     )
