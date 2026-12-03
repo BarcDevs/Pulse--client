@@ -19,8 +19,8 @@ export const MessageAvatar = ({
     const { user } = useAuth()
 
     return (
-        // Level with the line under the bubble, as in the design
-        <MessageAvatarSlot className={'bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0'}>
+        // Level with the top of the bubble
+        <MessageAvatarSlot className={'self-start bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0'}>
             {role === 'assistant'
                 ? (
                     <div className={'flex size-9 items-center justify-center rounded-full bg-primary-light'}>

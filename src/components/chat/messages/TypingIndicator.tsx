@@ -23,7 +23,7 @@ export const TypingIndicator = () => {
         >
             <ChatBubble
                 speaker={'assistant'}
-                className={'flex items-center gap-1 py-4'}
+                className={'flex min-h-9 items-center gap-1 rounded-2xl rounded-se-2xl'}
             >
                 {DOT_DELAYS_MS.map((delay) => (
                     <span

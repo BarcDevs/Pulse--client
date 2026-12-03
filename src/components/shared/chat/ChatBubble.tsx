@@ -34,13 +34,14 @@ export const ChatBubble = ({
                 ? 'start'
                 : 'end'}
             className={cn(
-                'max-w-full',
+                // 80% of the whole row: the content column is the row minus the avatar and gap
+                'max-w-[calc(80%+2.4rem)]',
                 !isUser && SPARK_STYLES
             )}
         >
             <BubbleContent
                 className={cn(
-                    'whitespace-pre-wrap rounded-[14px] px-4 py-3',
+                    'rounded-[14px] border-0 px-4 py-3',
                     isUser
                         ? 'rounded-ss-[4px]'
                         : 'rounded-se-[4px] shadow-sm',
