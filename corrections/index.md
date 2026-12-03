@@ -102,3 +102,4 @@ Auto-recorded corrections.
 | Date | Entry |
 |---|---|
 | 03/12/2026 | RAG decision was Bedrock, not Titan specifically |
+| 03/12/2026 | RAG evaluation runs fully automatically, no manual review by Bar |

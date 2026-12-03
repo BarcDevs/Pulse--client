@@ -11,3 +11,11 @@
 **Lesson:** A model name was written into a decision record that the owner never chose. Record only what was said, and do not present a model as decided from the log alone.
 
 **Source:** Bar, terminal, 2026-12-03
+
+## 03/12/2026 — RAG evaluation runs fully automatically, no manual review by Bar
+
+**Correct fact:** The RAG embedding evaluation must be fully automatic: Bar does not review labels, approve term lists or pick the model by hand. Blind judges label by majority and a fixed rule picks model and threshold.
+
+**Lesson:** Bar rejected plan steps that routed manual checks through them; build verification into the pipeline instead.
+
+**Source:** Bar, comment on the plan artifact, 2026-12-03
