@@ -12,15 +12,16 @@ vi.mock('next-intl', () => ({
 }))
 
 describe('CheckInActivities', () => {
-    it('keeps a picked top activity in its place instead of repeating it below', () => {
+    it('shows a top activity only in the top row, never again below', () => {
         render(
             <CheckInActivities
-                watch={(() => ['swimming']) as never}
+                watch={(() => ['swimming', 'walking']) as never}
                 setValueAction={vi.fn() as never}
-                suggestedActivities={['swimming']}
+                suggestedActivities={['swimming', 'walking']}
             />
         )
 
         expect(screen.getAllByText('Swimming')).toHaveLength(1)
+        expect(screen.getAllByText('walking')).toHaveLength(1)
     })
 })

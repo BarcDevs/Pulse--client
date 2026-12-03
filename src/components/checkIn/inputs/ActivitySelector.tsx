@@ -42,7 +42,10 @@ export const CheckInActivities = ({
         setValueAction('activities', updated)
     }
 
-    // A top activity stays in its own row when picked, so it is not repeated below
+    // A top activity lives only in its own row, picked or not, so it is not repeated below
+    const otherActivities = DEFAULT_ACTIVITIES.filter(
+        (activity) => !suggestedActivities.includes(activity)
+    )
     const customActivities = selectedActivities.filter(
         (activity) =>
             !suggestedActivities.includes(activity)
@@ -114,7 +117,7 @@ export const CheckInActivities = ({
                         {t(checkInLocales.activities.allLabel)}
                     </p>
                     <div className={'flex--wrap gap-2'}>
-                        {DEFAULT_ACTIVITIES.map(
+                        {otherActivities.map(
                             (activity) => (
                                 <ActivityToggleButton
                                     key={activity}
