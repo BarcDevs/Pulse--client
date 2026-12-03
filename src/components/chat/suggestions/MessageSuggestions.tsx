@@ -16,7 +16,7 @@ export const MessageSuggestions = ({
                 isSelected
                 onClick={() => onSelect?.(suggestion)}
             >
-                {suggestion}
+                <bdi>{suggestion}</bdi>
             </ChipButton>
         ))}
     </div>

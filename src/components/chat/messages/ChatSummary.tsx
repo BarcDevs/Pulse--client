@@ -19,7 +19,10 @@ export const ChatSummary = ({
             <summary className={'cursor-pointer text-muted-foreground'}>
                 {t(chatLocales.summary.title)}
             </summary>
-            <p className={'mt-2 whitespace-pre-line text-foreground'}>
+            <p
+                dir={'auto'}
+                className={'mt-2 whitespace-pre-line text-foreground'}
+            >
                 {content}
             </p>
         </details>

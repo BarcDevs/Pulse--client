@@ -43,11 +43,17 @@ export const ChatHistoryItem = ({
                 isActive && 'cursor-default'
             )}
         >
+            {/* The title cuts off at its own end, and still sits at the start side of the list */}
             <span className={cn(
-                'block w-full truncate text-start text-sm',
+                'block w-full text-start text-sm',
                 isActive ? 'font-semibold' : 'font-medium text-foreground'
             )}>
-                {title}
+                <span
+                    dir={'auto'}
+                    className={'inline-block max-w-full truncate align-bottom'}
+                >
+                    {title}
+                </span>
             </span>
             <span className={'block text-xs font-normal text-muted-foreground'}>
                 {date}

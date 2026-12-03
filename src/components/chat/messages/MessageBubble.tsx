@@ -34,7 +34,11 @@ export const MessageBubble = ({
 
     return (
         <ChatBubble speaker={role}>
-            <p className={'whitespace-pre-wrap'}>
+            {/* The text keeps its own direction, whatever the interface language is */}
+            <p
+                dir={'auto'}
+                className={'whitespace-pre-wrap'}
+            >
                 {content}
             </p>
 
