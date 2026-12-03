@@ -7,7 +7,6 @@ import { Controller } from 'react-hook-form'
 
 import { Goal } from '@/types/goals'
 
-import { DatePickerInput } from '@/components/shared/inputs/DatePickerInput'
 import { FormInput } from '@/components/shared/inputs/FormInput'
 import { TextArea } from '@/components/shared/inputs/TextArea'
 import { FormError } from '@/components/shared/ui/FormError'
@@ -29,6 +28,7 @@ import { goalsLocales } from '@/locales/goalsLocales'
 
 import { CategoryChipSelector } from './CategoryChipSelector'
 import { GoalFormActions } from './GoalFormActions'
+import { GoalTargetDateField } from './GoalTargetDateField'
 
 type GoalFormProps = {
     goal?: Goal
@@ -137,24 +137,8 @@ export const GoalForm = ({
                         control={form.control}
                     />
 
-                    <FormField
+                    <GoalTargetDateField
                         control={form.control}
-                        name={'targetDate'}
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>
-                                    {t(goalsLocales.goalForm.fields.targetDateLabel)}
-                                </FormLabel>
-                                <FormControl>
-                                    <DatePickerInput
-                                        value={field.value}
-                                        onChangeAction={field.onChange}
-                                        onBlurAction={field.onBlur}
-                                    />
-                                </FormControl>
-                                <FormMessage/>
-                            </FormItem>
-                        )}
                     />
                 </div>
 
