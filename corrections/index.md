@@ -95,3 +95,10 @@ Auto-recorded corrections.
 | Date | Entry |
 |---|---|
 | 02/11/2026 | Use an optimistic update, not a saving status label |
+
+## Ai And Rag — [[corrections/ai-and-rag]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 03/12/2026 | RAG decision was Bedrock, not Titan specifically |
