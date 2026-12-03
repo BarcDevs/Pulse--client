@@ -18,7 +18,7 @@ type NavItemButtonProps = Omit<ComponentProps<typeof Button>, 'variant' | 'size'
 const layoutStyles: Record<NavItemButtonLayout, string> = {
     row: 'w-full justify-start gap-3 rounded-xl px-4 py-3',
     compact: 'w-full justify-start gap-3 rounded-md px-2 py-1.5',
-    stacked: 'min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-2 hover:bg-transparent'
+    stacked: 'min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-2 whitespace-normal hover:bg-transparent has-[>svg]:px-1'
 }
 
 const activeStyles = 'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground'

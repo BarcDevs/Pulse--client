@@ -34,7 +34,7 @@ export const MobileNavBar = () => {
     return (
         <>
             <nav className={'fixed inset-x-0 bottom-0 border-t border-border bg-surface-card md:hidden z-40'}>
-                <div className={'flex items-center justify-between h-20 px-1'}>
+                <div className={'flex items-start justify-between h-20 px-1 pt-3.5'}>
                     {filteredItems.map((item) => (
                         <MobileNavItem
                             key={item.id}
