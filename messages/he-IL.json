@@ -101,6 +101,7 @@
     "messages": {
       "assistantLabel": "Spark",
       "typing": "Spark כותב",
+      "fallbackNote": "המודל הראשי לא היה זמין, ולכן מודל קל יותר ענה על ההודעה הזו. התשובה עשויה להיות פחות מפורטת.",
       "youLabel": "אתה",
       "openingMessage": "היי {name}. אני כאן איתך היום. איך אתה מרגיש כרגע?",
       "exampleUserRestlessness": "הרגשתי קצת חסר מנוחה היום...",
