@@ -23,7 +23,7 @@ const findFreePort = async (start) => {
 
 const port = await findFreePort(basePort)
 if (port !== basePort) {
-    console.log(`Port ${basePort} is busy — starting on ${port} instead`)
+    console.warn(`Port ${basePort} is busy — starting on ${port} instead`)
 }
 
 const child = spawn(

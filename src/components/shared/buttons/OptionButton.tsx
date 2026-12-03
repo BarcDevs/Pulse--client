@@ -11,7 +11,11 @@ type OptionButtonProps = Omit<ComponentProps<typeof Button>, 'variant' | 'size'>
     layout?: OptionButtonLayout
 }
 
-const layoutStyles: Record<OptionButtonLayout, { base: string, selected: string, idle: string }> = {
+const layoutStyles: Record<OptionButtonLayout, {
+    base: string
+    selected: string
+    idle: string
+}> = {
     row: {
         base: 'h-auto w-full justify-start gap-2.5 px-3 py-2.5 text-start text-sm font-normal',
         selected: 'bg-primary/10 font-semibold text-primary hover:bg-primary/15 hover:text-primary',

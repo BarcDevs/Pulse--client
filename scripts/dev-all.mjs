@@ -3,8 +3,16 @@
 import { spawn } from 'child_process'
 
 const procs = [
-    spawn('npm', ['run', 'dev'], { stdio: 'inherit', shell: true }),
-    spawn('npm', ['run', 'dev:server'], { stdio: 'inherit', shell: true })
+    spawn(
+        'npm',
+        ['run', 'dev'],
+        { stdio: 'inherit', shell: true }
+    ),
+    spawn(
+        'npm',
+        ['run', 'dev:server'],
+        { stdio: 'inherit', shell: true }
+    )
 ]
 
 const shutdown = () => {

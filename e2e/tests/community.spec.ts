@@ -26,7 +26,17 @@ test.describe('Community', () => {
             route.fulfill({
                 status: 200,
                 contentType: 'application/json',
-                body: JSON.stringify({ success: true, data: { items: [], pagination: { total: 0, page: 1, limit: 20 } } })
+                body: JSON.stringify({
+                    success: true,
+                    data: {
+                        items: [],
+                        pagination: {
+                            total: 0,
+                            page: 1,
+                            limit: 20
+                        }
+                    }
+                })
             })
         )
         await page.goto('/community')
