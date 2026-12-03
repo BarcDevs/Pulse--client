@@ -128,6 +128,7 @@ export const CheckInActivities = ({
                             <ActivityToggleButton
                                 key={activity}
                                 activity={activity}
+                                label={activityLabels[activity] ?? activity}
                                 isSelected={true}
                                 onToggle={toggleActivity}
                             />
