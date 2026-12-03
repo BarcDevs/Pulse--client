@@ -63,9 +63,8 @@ export const ActionsMenu = ({
         a.id === confirmingActionId)
     const ConfirmIcon = confirmingAction?.icon ?? Trash2
 
-    const stopPropagation = (
-        event: MouseEvent<HTMLElement>
-    ) => event.stopPropagation()
+    const stopPropagation = (event: MouseEvent<HTMLElement>) =>
+        event.stopPropagation()
 
 
     const handleDelete = async () => {
