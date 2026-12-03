@@ -1646,7 +1646,7 @@
                 },
                 {
                   "label": "Support chat",
-                  "text": "To write replies in the chat, your messages are sent to an AI provider. So the assistant knows how you have been doing, a short summary of your last 7 days of check-ins is sent with them: how many check-ins you made, your average mood and pain, your latest check-in, and your most common activities. Your three most recent notes are added only if you chose to share notes with AI, which you can change at any time in Settings, under <appPreferences>App Preferences</appPreferences>. To show the right crisis hotline numbers, your profile location is also sent to the AI provider, which reads only the country from it. We use your profile location for this and nothing else."
+                  "text": "To write replies in the chat, your messages are sent to an AI provider. So the assistant knows how you have been doing, a short summary of your last 7 days of check-ins is sent with them: how many check-ins you made, your average mood and pain, your latest check-in, and your most common activities. Your three most recent notes are added only if you chose to share notes with AI, which you can change at any time in Settings, under <appPreferences>App Preferences</appPreferences>. Your first name is sent, so replies can address you in the right grammatical form. To show the right crisis hotline numbers, your profile location is also sent to the AI provider, which reads only the country from it. We use your profile location for this and nothing else."
                 }
               ]
             }
