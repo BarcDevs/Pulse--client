@@ -5,7 +5,7 @@ export const RepliesSectionSkeletons = () => (
         {[0, 1, 2].map((n) => (
             <div
                 key={n}
-                className={'flex gap-3 p-4 rounded-lg border border-border bg-secondary-50 border-l-4 border-l-primary'}
+                className={'flex gap-3 p-4 rounded-lg border border-border bg-secondary-50 border-s-4 border-s-primary'}
             >
                 <Skeleton className={'h-9 w-9 rounded-full shrink-0'}/>
                 <div className={'flex-1 space-y-2'}>

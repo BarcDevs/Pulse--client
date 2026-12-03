@@ -50,7 +50,7 @@ export const LanguageSwitcher = () => {
                                 {lang.nativeName}
                             </span>
                             {isActive && (
-                                <Check className={'ml-auto h-4 w-4 text-primary'}/>
+                                <Check className={'ms-auto h-4 w-4 text-primary'}/>
                             )}
                         </DropdownMenuItem>
                     )

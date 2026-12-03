@@ -172,7 +172,7 @@ export const PostDetailContent = () => {
                 href={ROUTES.COMMUNITY}
                 className={'inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 transition-colors'}
             >
-                <ArrowLeft className={'h-4 w-4'}/>
+                <ArrowLeft className={'h-4 w-4 rtl:-scale-x-100'}/>
                 {t(communityLocales.postDetail.backToCommunity)}
             </Link>
 

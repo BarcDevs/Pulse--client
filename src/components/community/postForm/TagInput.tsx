@@ -111,7 +111,7 @@ export const TagInput = ({
                     return (
                     <Badge
                         key={tag}
-                        className={'gap-1 pr-1'}
+                        className={'gap-1 pe-1'}
                     >
                         {displayName}
                         <IconButton

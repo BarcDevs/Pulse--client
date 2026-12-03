@@ -123,8 +123,8 @@ export const ReplyCard = ({
         <div className={cn(
             'flex gap-3 p-4 rounded-lg border border-border bg-secondary-50',
             isNested
-                ? 'ml-6 border-l-2 border-l-muted'
-                : 'border-l-4 border-l-primary'
+                ? 'ms-6 border-s-2 border-s-muted'
+                : 'border-s-4 border-s-primary'
         )}>
             {isDeleted && <DeletedUserAvatar/>}
             {initials && (
@@ -148,7 +148,7 @@ export const ReplyCard = ({
                         <span className={'text-xs text-muted-foreground whitespace-nowrap'}>
                             {timeAgo}
                             {isEdited && (
-                                <span className={'italic ml-1'}>
+                                <span className={'italic ms-1'}>
                                     {t(communityLocales.posts.edited)}
                                 </span>
                             )}

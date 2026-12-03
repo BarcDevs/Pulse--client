@@ -65,7 +65,7 @@ export const FormInput = ({
                     variant={'muted'}
                     size={'lg'}
                     className={cn(
-                        isPasswordField && 'pr-10',
+                        isPasswordField && 'pe-10',
                         className
                     )}
                     required={required}
@@ -81,7 +81,7 @@ export const FormInput = ({
                                 ? globalLocales.a11y.hidePassword
                                 : globalLocales.a11y.showPassword
                         )}
-                        className={'absolute right-1 top-1/2 -translate-y-1/2'}
+                        className={'absolute end-1 top-1/2 -translate-y-1/2'}
                     >
                         {showPassword
                             ? <EyeOff className={'size-5'}/>

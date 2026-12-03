@@ -51,7 +51,7 @@ export const PasswordInput = <T extends FieldValues>({
                         placeholder={config.placeholder ?? ''}
                         disabled={config.disabled}
                         autoComplete={'current-password'}
-                        className={cn('pr-10', config.className)}
+                        className={cn('pe-10', config.className)}
                         data-testid={field.name}
                         {...field}
                     />
@@ -64,7 +64,7 @@ export const PasswordInput = <T extends FieldValues>({
                                 ? globalLocales.a11y.hidePassword
                                 : globalLocales.a11y.showPassword
                         )}
-                        className={'absolute right-1 top-1/2 -translate-y-1/2'}
+                        className={'absolute end-1 top-1/2 -translate-y-1/2'}
                     >
                         {showPassword
                             ? <EyeOff className={'size-5'}/>

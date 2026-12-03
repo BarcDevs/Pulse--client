@@ -51,7 +51,7 @@ const CategoryOption = ({
             />
             : <span className={'h-2.5 w-2.5 rounded border border-muted-foreground shrink-0'}/>
         }
-        <span className={'flex-1 text-left'}>
+        <span className={'flex-1 text-start'}>
             {label}
         </span>
         {count !== null && (
