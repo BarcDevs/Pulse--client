@@ -12,6 +12,7 @@ import {
 
 import { AdditionalAction } from '@/types/actionMenu'
 
+import { AdditionalActionMenuItem } from '@/components/shared/AdditionalActionMenuItem'
 import { IconButton } from '@/components/shared/buttons/IconButton'
 import { ConfirmationDialog } from '@/components/shared/ConfirmationDialog'
 import {
@@ -21,10 +22,12 @@ import {
     DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 
-import { globalLocales } from '@/locales/globalLocales'
+import {
+    DESTRUCTIVE_CLASS,
+    DESTRUCTIVE_ICON_CLASS
+} from '@/constants/actionsMenu'
 
-const DESTRUCTIVE_CLASS = 'text-destructive focus:text-destructive'
-const DESTRUCTIVE_ICON_CLASS = 'text-destructive'
+import { globalLocales } from '@/locales/globalLocales'
 
 type ActionsMenuProps = {
     onEditAction: () => void
@@ -110,32 +113,17 @@ export const ActionsMenu = ({
                         {editLabel}
                     </DropdownMenuItem>
                     {additionalActions.map((action) => (
-                        <DropdownMenuItem
+                        <AdditionalActionMenuItem
                             key={action.id}
-                            className={
-                                action.destructive
-                                    ? DESTRUCTIVE_CLASS
-                                    : ''
-                            }
-                            onClick={(event) => {
-                                stopPropagation(event)
-                                if (action.requiresConfirmation) {
-                                    setConfirmingActionId(action.id)
+                            action={action}
+                            onSelectAction={(selected) => {
+                                if (selected.requiresConfirmation) {
+                                    setConfirmingActionId(selected.id)
                                 } else {
-                                    void handleAdditionalAction(action)
+                                    void handleAdditionalAction(selected)
                                 }
                             }}
-                        >
-                            <action.icon
-                                size={14}
-                                className={
-                                    action.destructive
-                                        ? DESTRUCTIVE_ICON_CLASS
-                                        : ''
-                                }
-                            />
-                            {action.label}
-                        </DropdownMenuItem>
+                        />
                     ))}
                     <DropdownMenuItem
                         className={DESTRUCTIVE_CLASS}
