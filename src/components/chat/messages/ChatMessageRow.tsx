@@ -14,6 +14,7 @@ type ChatMessageRowProps = {
     content: string
     timestamp: string
     suggestions?: string[]
+    fallbackUsed?: boolean
     onSuggestionSelect?: (suggestion: string) => void
 }
 
@@ -22,6 +23,7 @@ export const ChatMessageRow = ({
     content,
     timestamp,
     suggestions,
+    fallbackUsed,
     onSuggestionSelect
 }: ChatMessageRowProps) => (
     <div
@@ -41,6 +43,7 @@ export const ChatMessageRow = ({
                 role={role}
                 content={content}
                 timestamp={timestamp}
+                fallbackUsed={fallbackUsed}
             />
         </ChatMessageShell>
 

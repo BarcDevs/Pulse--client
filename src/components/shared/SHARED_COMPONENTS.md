@@ -86,7 +86,7 @@ Floating action button, mobile only (`sm:hidden`), fixed bottom-end, round 56px,
 Round send button for the chat input, icon included. Wraps `Button` (`primary`) at 32px. Position it with `className` (`absolute` inside the input).
 
 ```tsx
-<ChatSendButton onClick={onSend} className={'absolute right-1.5 top-1/2 -translate-y-1/2'}/>
+<ChatSendButton onClick={onSend} className={'absolute end-1.5 top-1/2 -translate-y-1/2'}/>
 ```
 
 ### `ChipButton`
@@ -167,10 +167,10 @@ Uppercase, wide-tracked label pill (goal category, goal status ribbon). Wraps `B
 
 ### `CountBadge`
 
-Round 20px count bubble (notification count). Wraps `Badge`; takes the same `variant` prop. Position it with `className` (`absolute -right-1 -top-1`).
+Round 20px count bubble (notification count). Wraps `Badge`; takes the same `variant` prop. Position it with `className` (`absolute -end-1 -top-1`).
 
 ```tsx
-<CountBadge className={'absolute -right-1 -top-1'}>{count}</CountBadge>
+<CountBadge className={'absolute -end-1 -top-1'}>{count}</CountBadge>
 ```
 
 ## `avatars/`
@@ -203,7 +203,7 @@ Every single-line text field comes from `shared/inputs/Input`; only that file im
 
 ### `Input`
 
-The design system's `.field-input` (`docs/design/designsystem.html`). Wraps `ui/input` with `variant` (`default`, `muted` tinted background, `card` white surface, `pill` fully rounded on a white surface (check-in custom activity), `chat` fully rounded muted field with a primary focus ring (the right padding for the send button goes in `className`), `support` bordered 1.5px rounded form field, `search` rounded-xl search pill), `size` (`'md'` default, `'lg'` h-11) and `isInvalid` (destructive border). Icon padding (`pl-9`, `ps-11`) goes in `className`.
+The design system's `.field-input` (`docs/design/designsystem.html`). Wraps `ui/input` with `variant` (`default`, `muted` tinted background, `card` white surface, `pill` fully rounded on a white surface (check-in custom activity), `chat` fully rounded muted field with a primary focus ring (the right padding for the send button goes in `className`), `support` bordered 1.5px rounded form field, `search` rounded-xl search pill), `size` (`'md'` default, `'lg'` h-11) and `isInvalid` (destructive border). Icon padding (`ps-9`, `ps-11`) goes in `className`.
 
 ```tsx
 <Input variant={'muted'} isInvalid={!!error} value={value} onChange={onChange}/>

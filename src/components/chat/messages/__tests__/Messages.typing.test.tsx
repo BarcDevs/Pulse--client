@@ -73,6 +73,25 @@ describe('ChatMessages typing indicator', () => {
         expect(alignOf('hi there')).toBe('end')
     })
 
+    it('passes the fallback note through to the bubble', () => {
+        render(
+            <ChatMessages
+                messages={[
+                    {
+                        id: 'f',
+                        role: 'assistant' as const,
+                        content: 'from the fallback',
+                        timestamp: '10:00',
+                        fallbackUsed: true
+                    }
+                ]}
+            />
+        )
+
+        expect(screen.getByRole('note').textContent)
+            .toContain(chatLocales.messages.fallbackNote)
+    })
+
     it('shows quick-reply chips only under the last message', () => {
         render(
             <ChatMessages

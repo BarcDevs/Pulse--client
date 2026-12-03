@@ -22,7 +22,7 @@ export const ActivityToggleButton = ({
         onClick={() => onToggle(activity)}
     >
         {isSelected
-            && <span className={'mr-1'}>{'+'}</span>}
+            && <span className={'me-1'}>{'+'}</span>}
         {label || activity}
     </ChipButton>
 )

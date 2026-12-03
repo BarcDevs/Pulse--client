@@ -16,6 +16,7 @@ export const toDisplayMessages = (
         role: message.role,
         content: message.content,
         suggestions: message.suggestions ?? undefined,
+        fallbackUsed: message.fallbackUsed,
         timestamp: new Date(message.createdAt).toLocaleTimeString(
             locale,
             {

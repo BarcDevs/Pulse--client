@@ -25,6 +25,7 @@ type Message = {
     content: string
     timestamp: string
     suggestions?: string[]
+    fallbackUsed?: boolean
 }
 
 type ChatMessagesProps = {
@@ -69,6 +70,7 @@ export const ChatMessages = ({
                                     role={message.role}
                                     content={message.content}
                                     timestamp={message.timestamp}
+                                    fallbackUsed={message.fallbackUsed}
                                     suggestions={index === messages.length - 1
                                         ? message.suggestions
                                         : undefined}

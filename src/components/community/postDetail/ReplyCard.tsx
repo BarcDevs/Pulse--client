@@ -4,18 +4,14 @@ import { useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { Heart } from 'lucide-react'
-
 import type { Reply } from '@/types/community'
 
+import { ReplyCardHeader } from '@/components/community/postDetail/ReplyCardHeader'
+import { ReplyLikeButton } from '@/components/community/postDetail/ReplyLikeButton'
 import { PostForm } from '@/components/community/postForm/PostForm'
-import { PostActionButton } from '@/components/community/posts/postList/PostActionButton'
-import { ActionsMenu } from '@/components/shared/ActionsMenu'
 import { DeletedUserAvatar } from '@/components/shared/avatars/DeletedUserAvatar'
 import { UserAvatar } from '@/components/shared/avatars/UserAvatar'
-import { Badge } from '@/components/shared/badges/Badge'
 
-import { useReplyInteractions } from '@/hooks/mutations/useReplyInteractions'
 import { useDateLocale } from '@/hooks/ui/useDateLocale'
 
 import { toRelative } from '@/lib/time'
@@ -72,15 +68,6 @@ export const ReplyCard = ({
     const isOwner = !isDeleted && currentUserId === reply.authorId
     const isPostAuthor = !isDeleted && !!postAuthorId
         && reply.authorId === postAuthorId
-    const {
-        liked,
-        likeCount,
-        toggleLike
-    } = useReplyInteractions({
-        postId,
-        replyId: reply.id,
-        initialLikes: reply._count?.likes ?? 0
-    })
     const dateLocale = useDateLocale()
     const timeAgo = toRelative(
         new Date(reply.createdAt),
@@ -103,28 +90,12 @@ export const ReplyCard = ({
         return onUpdateAction(reply.id, data)
     }
 
-    const editReplyLabel = t(
-        communityLocales.postActions.editReply
-    )
-    const deleteReplyLabel = t(
-        communityLocales.postActions.deleteReply
-    )
-    const cancelLabel = t(
-        communityLocales.postForm.cancel
-    )
-    const deleteReplyTitle = t(
-        communityLocales.confirmations.deleteReplyTitle
-    )
-    const deleteReplyDesc = t(
-        communityLocales.confirmations.deleteReplyDescription
-    )
-
     return (
         <div className={cn(
             'flex gap-3 p-4 rounded-lg border border-border bg-secondary-50',
             isNested
-                ? 'ml-6 border-l-2 border-l-muted'
-                : 'border-l-4 border-l-primary'
+                ? 'ms-6 border-s-2 border-s-muted'
+                : 'border-s-4 border-s-primary'
         )}>
             {isDeleted && <DeletedUserAvatar/>}
             {initials && (
@@ -135,41 +106,17 @@ export const ReplyCard = ({
             )}
 
             <div className={'flex-1 min-w-0'}>
-                <div className={'flex items-center justify-between gap-2 mb-1'}>
-                    <div className={'flex items-center gap-2 min-w-0'}>
-                        <span className={'font-semibold text-sm truncate'}>
-                            {authorName}
-                        </span>
-                        {isPostAuthor && (
-                            <Badge>
-                                {t(communityLocales.postDetail.authorBadge)}
-                            </Badge>
-                        )}
-                        <span className={'text-xs text-muted-foreground whitespace-nowrap'}>
-                            {timeAgo}
-                            {isEdited && (
-                                <span className={'italic ml-1'}>
-                                    {t(communityLocales.posts.edited)}
-                                </span>
-                            )}
-                        </span>
-                    </div>
-
-                    {isOwner && !isEditing && (
-                        <ActionsMenu
-                            onEditAction={() =>
-                                setIsEditing(true)
-                            }
-                            onDeleteAction={onDeleteAction}
-                            isLoading={isDeleting}
-                            editLabel={editReplyLabel}
-                            deleteLabel={deleteReplyLabel}
-                            cancelLabel={cancelLabel}
-                            confirmTitle={deleteReplyTitle}
-                            confirmDescription={deleteReplyDesc}
-                        />
-                    )}
-                </div>
+                <ReplyCardHeader
+                    authorName={authorName}
+                    isPostAuthor={isPostAuthor}
+                    timeAgo={timeAgo}
+                    isEdited={isEdited}
+                    isOwner={isOwner}
+                    isEditing={isEditing}
+                    isDeleting={isDeleting}
+                    onEditAction={() => setIsEditing(true)}
+                    onDeleteAction={onDeleteAction}
+                />
 
                 {isEditing ? (
                     <PostForm
@@ -195,16 +142,10 @@ export const ReplyCard = ({
                 )}
 
                 {!isEditing && (
-                    <div className={'flex items-center gap-1 mt-2'}>
-                        <PostActionButton
-                            icon={Heart}
-                            ariaLabel={t(communityLocales.postActions.solidarity)}
-                            count={likeCount}
-                            isActive={liked}
-                            activeClassName={'text-destructive hover:text-destructive'}
-                            onClick={toggleLike}
-                        />
-                    </div>
+                    <ReplyLikeButton
+                        postId={postId}
+                        reply={reply}
+                    />
                 )}
             </div>
         </div>

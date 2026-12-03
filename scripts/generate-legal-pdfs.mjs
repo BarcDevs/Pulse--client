@@ -42,7 +42,8 @@ for (const locale of locales) {
                 right: '14mm'
             }
         })
-        console.log(`${outDir}/${doc}-${locale}.pdf`)
+        process.stdout.write(`${outDir}/${doc}-${locale}.pdf
+`)
     }
 
     await context.close()

@@ -10,6 +10,7 @@ import {
 
 import { cn } from '@/lib/utils'
 
+// The welcome size gives up its picture, then its text, on short windows so it stays centered
 type ChatEmptyProps = {
     size?: 'welcome' | 'compact'
     media?: ReactNode
@@ -20,14 +21,16 @@ type ChatEmptyProps = {
 
 const sizeStyles = {
     welcome: {
-        root: 'gap-3.5 text-wrap px-2 py-6 md:px-6 md:py-8',
-        header: 'max-w-105 gap-3.5',
+        root: 'gap-3.5 text-wrap px-2 py-6 md:px-6 md:py-8 [@media(max-height:620px)]:gap-2 [@media(max-height:620px)]:py-2',
+        header: 'max-w-105 gap-3.5 [@media(max-height:620px)]:gap-2',
+        media: 'mb-0 [@media(max-height:620px)]:hidden',
         title: 'text-xl font-bold text-foreground',
-        text: 'text-sm leading-relaxed'
+        text: 'text-sm leading-relaxed [@media(max-height:740px)]:hidden'
     },
     compact: {
         root: 'flex-none gap-3 px-2 py-6 md:px-2 md:py-6',
         header: 'gap-3',
+        media: 'mb-0',
         title: 'text-sm font-medium text-foreground',
         text: 'text-xs'
     }
@@ -43,7 +46,7 @@ export const ChatEmpty = ({
     <Empty className={sizeStyles[size].root}>
         <EmptyHeader className={sizeStyles[size].header}>
             {media && (
-                <EmptyMedia className={'mb-0'}>
+                <EmptyMedia className={sizeStyles[size].media}>
                     {media}
                 </EmptyMedia>
             )}

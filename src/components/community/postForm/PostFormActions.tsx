@@ -42,7 +42,7 @@ export const PostFormActions = ({
             >
                 {isLoading && (
                     <Loader2
-                        className={'animate-spin mr-1'}
+                        className={'animate-spin me-1'}
                         size={14}
                     />
                 )}

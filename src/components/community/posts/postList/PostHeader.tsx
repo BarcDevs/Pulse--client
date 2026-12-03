@@ -45,7 +45,7 @@ export const PostHeader = ({
                 </span>
                 {` - ${timeAgo}`}
                 {isEdited && (
-                    <span className={'italic ml-1'}>
+                    <span className={'italic ms-1'}>
                         {t(communityLocales.posts.edited)}
                     </span>
                 )}

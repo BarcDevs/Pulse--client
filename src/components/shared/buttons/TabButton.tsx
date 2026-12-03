@@ -11,7 +11,11 @@ type TabButtonProps = Omit<ComponentProps<typeof Button>, 'variant' | 'size'> & 
     variant?: TabButtonVariant
 }
 
-const variantStyles: Record<TabButtonVariant, { base: string, active: string, idle: string }> = {
+const variantStyles: Record<TabButtonVariant, {
+    base: string
+    active: string
+    idle: string
+}> = {
     underline: {
         base: 'h-auto rounded-none border-b-2 px-4 py-3 text-xs font-medium hover:bg-transparent',
         active: 'border-primary text-primary hover:text-primary',

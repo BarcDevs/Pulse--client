@@ -52,7 +52,7 @@ export const ErrorBanner = ({
                 size={'sm'}
                 onClick={() => setDismissed(true)}
                 aria-label={t(globalLocales.a11y.dismiss)}
-                className={'ml-4'}
+                className={'ms-4'}
             >
                 <X className={'w-4 h-4'}/>
             </IconButton>
