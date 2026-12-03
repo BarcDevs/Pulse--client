@@ -161,6 +161,8 @@
       "allLabel": "All activities",
       "default": {
         "meditation": "Meditation",
+        "yoga": "Yoga",
+        "swimming": "Swimming",
         "exercise": "Exercise",
         "social time": "Social time",
         "reading": "Reading",
