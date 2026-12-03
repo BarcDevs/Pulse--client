@@ -22,6 +22,7 @@ type ChatPanelProps = {
     activeConversationId: string | null
     onNewChatAction: () => void
     onOpenChatAction: (id: string) => void
+    onDeleteChatAction: (id: string) => Promise<void>
 }
 
 const PANEL_WIDTH = 'w-68'
@@ -33,7 +34,8 @@ export const ChatPanel = ({
     isLoading,
     activeConversationId,
     onNewChatAction,
-    onOpenChatAction
+    onOpenChatAction,
+    onDeleteChatAction
 }: ChatPanelProps) => {
     const t = useTranslations()
 
@@ -59,6 +61,7 @@ export const ChatPanel = ({
                     activeConversationId={activeConversationId}
                     onNewChatAction={onNewChatAction}
                     onOpenChatAction={onOpenChatAction}
+                    onDeleteChatAction={onDeleteChatAction}
                 />
 
                 {FEATURES.chatInsightsPanel && <ChatInsightsToggle/>}

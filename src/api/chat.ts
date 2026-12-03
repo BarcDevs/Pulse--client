@@ -51,3 +51,9 @@ export const fetchChatMessages = async (
 
     return data.data
 }
+
+export const deleteChatConversation = async (
+    conversationId: string
+): Promise<void> => {
+    await api.delete(ENDPOINTS.chat.conversation(conversationId))
+}
