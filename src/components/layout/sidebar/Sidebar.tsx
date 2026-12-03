@@ -18,7 +18,7 @@ export const Sidebar = ({
 }: SidebarProps) => (
     <StickySidebar className={cn(
         // Tablet (md): 64px icons only. Desktop (lg): full width with labels. Phone: hidden, the bottom nav takes over
-        'w-16 lg:w-64 border-r border-border bg-surface-card flex flex-col max-md:hidden',
+        'w-16 lg:w-64 border-e border-border bg-surface-card flex flex-col max-md:hidden',
         className
     )}>
         <div className={'flex justify-center p-3 lg:justify-start lg:p-4'}>

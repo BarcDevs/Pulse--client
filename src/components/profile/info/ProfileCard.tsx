@@ -52,7 +52,7 @@ export const ProfileCard = () => {
                             outlined
                             round
                             aria-label={t(globalLocales.a11y.uploadPhoto)}
-                            className={'absolute -bottom-1 -left-1 size-7'}
+                            className={'absolute -bottom-1 -start-1 size-7'}
                         >
                             <Camera className={'size-3.5'}/>
                         </IconButton>

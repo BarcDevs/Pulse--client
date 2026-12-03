@@ -60,7 +60,7 @@ export const ReplyCardHeader = ({
                 <span className={'text-xs text-muted-foreground whitespace-nowrap'}>
                     {timeAgo}
                     {isEdited && (
-                        <span className={'italic ml-1'}>
+                        <span className={'italic ms-1'}>
                             {t(communityLocales.posts.edited)}
                         </span>
                     )}

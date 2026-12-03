@@ -37,7 +37,7 @@ export const LandingMobileNav = () => {
                 </IconButton>
             </SheetTrigger>
             <SheetContent
-                side={'right'}
+                side={'end'}
                 className={'flex flex-col gap-8 p-6'}
                 showCloseButton={false}
             >

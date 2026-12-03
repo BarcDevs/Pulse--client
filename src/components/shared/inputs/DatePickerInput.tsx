@@ -71,7 +71,7 @@ export const DatePickerInput = ({
                     isPlaceholder={!selected}
                     className={'justify-start'}
                 >
-                    <CalendarIcon className={'mr-2 size-4'}/>
+                    <CalendarIcon className={'me-2 size-4'}/>
                     {selected
                         ? formatByUserPreference(
                             selected,

@@ -45,7 +45,7 @@ export const MobileNavDrawer = ({
             onOpenChange={onOpenChangeAction}
         >
             <SheetContent
-                side={'left'}
+                side={'start'}
                 className={'w-64 p-0'}
                 showCloseButton={false}
             >

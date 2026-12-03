@@ -20,8 +20,6 @@ import {
     SheetTitle
 } from '@/components/ui/sheet'
 
-import { useDirection } from '@/hooks/useDirection'
-
 import { chatLocales } from '@/locales/chatLocales'
 
 import { ChatHistoryList } from './ChatHistoryList'
@@ -47,11 +45,7 @@ export const ChatHistoryDrawer = ({
     onDeleteChatAction
 }: ChatHistoryDrawerProps) => {
     const t = useTranslations()
-    const dir = useDirection()
     const [isOpen, setIsOpen] = useState(false)
-    const isRtl = dir === 'rtl'
-    const CloseIcon = isRtl ? ArrowLeft : ArrowRight
-    const OpenIcon = isRtl ? ArrowRight : ArrowLeft
 
     return (
         <>
@@ -63,7 +57,7 @@ export const ChatHistoryDrawer = ({
                     onClick={() => setIsOpen(true)}
                     className={EDGE_TAB_STYLES + ' fixed end-0 z-40 lg:hidden'}
                 >
-                    <OpenIcon className={'size-3.5'}/>
+                    <ArrowLeft className={'size-3.5 rtl:-scale-x-100'}/>
                 </IconButton>
             )}
 
@@ -72,7 +66,7 @@ export const ChatHistoryDrawer = ({
                 onOpenChange={setIsOpen}
             >
                 <SheetContent
-                    side={isRtl ? 'left' : 'right'}
+                    side={'end'}
                     className={'w-[82%] max-w-80 p-0 md:w-75'}
                     showCloseButton={false}
                 >
@@ -87,7 +81,7 @@ export const ChatHistoryDrawer = ({
                         onClick={() => setIsOpen(false)}
                         className={EDGE_TAB_STYLES + ' absolute end-full'}
                     >
-                        <CloseIcon className={'size-3.5'}/>
+                        <ArrowRight className={'size-3.5 rtl:-scale-x-100'}/>
                     </IconButton>
                     <div className={'flex h-full flex-col'}>
                         {conversations.length > 0 && (

@@ -39,7 +39,7 @@ export const HeaderActionButton = ({
             aria-label={t(action.label)}
         >
             {action.icon && (
-                <action.icon className={'sm:mr-2 h-4 w-4'}/>
+                <action.icon className={'sm:me-2 h-4 w-4'}/>
             )}
             <span className={'hidden sm:inline'}>
                 {t(action.label)}

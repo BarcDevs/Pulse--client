@@ -109,7 +109,7 @@ export const PostDetailActions = ({
                 onClick={interactions.save.toggle}
             />
             {isPostOwner && (
-                <div className={'absolute top-3 right-3'}>
+                <div className={'absolute top-3 end-3'}>
                     <ActionsMenu
                         onEditAction={() =>
                             setIsEditingPost(true)

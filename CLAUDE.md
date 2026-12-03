@@ -76,6 +76,14 @@ SOLID principles | Industry standards | Type-safe forms
 **Never:** Direct fetch/axios | Commented code | `window.location` for navigation
 **Never:** Multiple components per file | NEXT_PUBLIC_ prefix | Server directives
 
+## Direction (RTL / LTR)
+The app switches between RTL (Hebrew) and LTR (English) at runtime, so **never write a physical side**: no `left`/`right` in Tailwind classes, props or code. Use the logical form, which flips with the direction by itself:
+- Tailwind: `ms-*`/`me-*` (not `ml`/`mr`), `ps-*`/`pe-*` (not `pl`/`pr`), `start-*`/`end-*` (not `left-`/`right-`), `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s`/`rounded-e` (`rounded-ss`/`se`/`ee`/`es` for corners), `float-start`/`float-end`, `scroll-ms`/`scroll-me`.
+- Props that take a side (Sheet `side`, popover/dropdown `align`/`side`): pass `start`/`end` (the Sheet supports both). **Never** write `isRtl ? 'left' : 'right'` or any ternary on direction to pick a side; if a component only knows physical sides, add the logical value to it.
+- Things that cannot be logical (`translate-x`, `rotate`, a directional icon such as a chevron or arrow): use the `rtl:` variant (`rtl:rotate-180`, `rtl:-translate-x-*`), not a JS check on the direction.
+- Exception: **charts stay LTR always** (they show numbers), so a chart may keep physical sides and `dir="ltr"`.
+- `useDirection()` is only for the rare logic that has no CSS form; check there is no `start`/`end`/`rtl:` way first.
+
 ## GitHub Actions
 **Never use the `pull_request_target` trigger** (GitHub blocks it globally as a supply-chain risk: it runs with secrets on untrusted PR code). Workflows here use `pull_request`, `push`, `workflow_run` or `workflow_dispatch` only. Do not add it to any workflow, routine or script, and do not suggest it as a fix; enforcement of release rules happens in the deploy workflow instead.
 

@@ -22,7 +22,7 @@ export const GoogleSignupButton = () => {
             <Icon
                 name={'social/google'}
                 size={20}
-                className={'mr-2'}
+                className={'me-2'}
             />
             {t(authLocales.common.continueWithGoogle)}
         </Button>

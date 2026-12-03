@@ -94,8 +94,8 @@ export const ReplyCard = ({
         <div className={cn(
             'flex gap-3 p-4 rounded-lg border border-border bg-secondary-50',
             isNested
-                ? 'ml-6 border-l-2 border-l-muted'
-                : 'border-l-4 border-l-primary'
+                ? 'ms-6 border-s-2 border-s-muted'
+                : 'border-s-4 border-s-primary'
         )}>
             {isDeleted && <DeletedUserAvatar/>}
             {initials && (

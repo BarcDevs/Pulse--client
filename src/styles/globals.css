@@ -12,7 +12,7 @@
 
 [dir="rtl"] .ql-editor {
     direction: rtl;
-    text-align: right;
+    text-align: start;
 }
 
 :root {
