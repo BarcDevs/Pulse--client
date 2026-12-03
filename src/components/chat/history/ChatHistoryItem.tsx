@@ -39,7 +39,7 @@ export const ChatHistoryItem = ({
             className={cn(
                 // The title keeps room for the buttons only while they show
                 'w-full flex-col items-start gap-0.5 px-2.5 py-2 pe-18',
-                'lg:pe-2.5 lg:group-hover:pe-18 lg:group-focus-within:pe-18',
+                'pointer-fine:pe-2.5 pointer-fine:group-hover:pe-18 pointer-fine:group-has-focus-visible:pe-18',
                 isActive && 'cursor-default'
             )}
         >
@@ -53,13 +53,13 @@ export const ChatHistoryItem = ({
                 {date}
             </span>
         </NavItemButton>
-        {/* Always visible on touch screens, on hover or focus on desktop */}
+        {/* Always visible on touch screens, on hover or keyboard focus with a mouse, at any width */}
         <IconButton
             size={'sm'}
             aria-label={renameLabel}
             title={renameLabel}
             onClick={onRenameAction}
-            className={'absolute end-9 top-1/2 -translate-y-1/2 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100'}
+            className={'absolute end-9 top-1/2 -translate-y-1/2 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-has-focus-visible:opacity-100'}
         >
             <Pencil className={'size-3.5'}/>
         </IconButton>
@@ -69,7 +69,7 @@ export const ChatHistoryItem = ({
             aria-label={deleteLabel}
             title={deleteLabel}
             onClick={onDeleteAction}
-            className={'absolute end-1 top-1/2 -translate-y-1/2 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100'}
+            className={'absolute end-1 top-1/2 -translate-y-1/2 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-has-focus-visible:opacity-100'}
         >
             <Trash2 className={'size-3.5'}/>
         </IconButton>
