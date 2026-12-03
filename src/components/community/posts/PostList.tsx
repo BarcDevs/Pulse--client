@@ -1,9 +1,7 @@
 'use client'
 
 import {
-    useEffect,
     useMemo,
-    useRef,
     useState
 } from 'react'
 
@@ -14,26 +12,21 @@ import type {
     Post as PostType
 } from '@/types/community'
 
-import { TabButton } from '@/components/shared/buttons/TabButton'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { ErrorDisplay } from '@/components/shared/ErrorDisplay'
 
 import { useForumPosts } from '@/hooks/queries/useForumPosts'
+import { useInfiniteScrollSentinel } from '@/hooks/ui/useInfiniteScrollSentinel'
 
 import { communityLocales } from '@/locales/communityLocales'
 
 import { PostItem } from './postList/PostItem'
 import { PostTagFilterBanner } from './postList/PostTagFilterBanner'
-import { PostListCategoryFilter } from './PostListCategoryFilter'
+import { PostListFilterBar } from './PostListFilterBar'
 import { PostListSkeletons } from './PostListSkeletons'
 
 // todo - move to config
 const PAGE_SIZE = 20
-const tabs = Object.keys({
-    newest: true,
-    popular: true,
-    unanswered: true
-}) as FilterType[]
 
 type PostListProps = {
     tag?: string | null
@@ -53,8 +46,6 @@ export const PostList = ({
         useState<FilterType>('newest')
     const [category, setCategory] =
         useState<string | null>(null)
-    const sentinelRef = useRef<HTMLDivElement>(null)
-
     const query = useMemo(
         () => {
             const q: {
@@ -90,36 +81,16 @@ export const PostList = ({
         fetchNextPage
     } = useForumPosts(query)
 
+    const sentinelRef = useInfiniteScrollSentinel({
+        hasNextPage,
+        isFetchingNextPage,
+        fetchNextPage
+    })
+
     const allPosts = useMemo(
         () => data?.pages.flat() ?? [],
         [data]
     )
-
-    useEffect(() => {
-        const observer =
-            new IntersectionObserver(
-                (entries) => {
-                    if (
-                        entries[0].isIntersecting
-                        && hasNextPage
-                        && !isFetchingNextPage
-                    ) {
-                        void fetchNextPage()
-                    }
-                },
-                { threshold: 0.1 }
-            )
-
-        if (sentinelRef.current) {
-            observer.observe(
-                sentinelRef.current
-            )
-        }
-
-        return () =>
-            observer.disconnect()
-    }, [hasNextPage, isFetchingNextPage, fetchNextPage])
-
 
     const handleFilterChange = (
         filter: FilterType
@@ -135,25 +106,12 @@ export const PostList = ({
 
     return (
         <div className={'rounded-2xl bg-surface-card overflow-hidden'}>
-            <div className={'flex flex-wrap items-center border-b border-border'}>
-                <div className={'flex flex-1'}>
-                    {tabs.map((tab) => (
-                        <TabButton
-                            key={tab}
-                            isActive={activeFilter === tab}
-                            onClick={() => handleFilterChange(tab)}
-                        >
-                            {t(communityLocales.posts.filterLabels[tab])}
-                        </TabButton>
-                    ))}
-                </div>
-                <div className={'px-2 py-1.5 shrink-0'}>
-                    <PostListCategoryFilter
-                        value={category}
-                        onChangeAction={setCategory}
-                    />
-                </div>
-            </div>
+            <PostListFilterBar
+                activeFilter={activeFilter}
+                category={category}
+                onFilterChangeAction={handleFilterChange}
+                onCategoryChangeAction={setCategory}
+            />
 
             {tag && (
                 <PostTagFilterBanner
