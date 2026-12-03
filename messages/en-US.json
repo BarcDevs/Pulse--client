@@ -114,6 +114,13 @@
       ],
       "aiResponse2": "Let's begin with a grounding exercise. It can help bring your attention back to the present moment and create a sense of stability."
     },
+    "languageNotice": {
+      "text": "Spark replies in the language this chat started in.",
+      "continue": "Continue in English"
+    },
+    "summary": {
+      "title": "Continued from your previous chat"
+    },
     "sidebar": {
       "newChat": "New chat",
       "historyTitle": "Chat history",

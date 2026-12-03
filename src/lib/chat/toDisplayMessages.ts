@@ -17,6 +17,7 @@ export const toDisplayMessages = (
         content: message.content,
         suggestions: message.suggestions ?? undefined,
         fallbackUsed: message.fallbackUsed,
+        isSummary: message.isSummary,
         timestamp: new Date(message.createdAt).toLocaleTimeString(
             locale,
             {

@@ -15,6 +15,7 @@ import {
 import { chatLocales } from '@/locales/chatLocales'
 
 import { ChatMessageRow } from './ChatMessageRow'
+import { ChatSummary } from './ChatSummary'
 import { ScrollToLatestButton } from './ScrollToLatestButton'
 import { ScrollToSentMessage } from './ScrollToSentMessage'
 import { TypingIndicator } from './TypingIndicator'
@@ -26,6 +27,7 @@ type Message = {
     timestamp: string
     suggestions?: string[]
     fallbackUsed?: boolean
+    isSummary?: boolean
 }
 
 type ChatMessagesProps = {
@@ -66,16 +68,20 @@ export const ChatMessages = ({
                                 key={message.id}
                                 messageId={message.id}
                             >
-                                <ChatMessageRow
-                                    role={message.role}
-                                    content={message.content}
-                                    timestamp={message.timestamp}
-                                    fallbackUsed={message.fallbackUsed}
-                                    suggestions={index === messages.length - 1
-                                        ? message.suggestions
-                                        : undefined}
-                                    onSuggestionSelect={onSuggestionSelect}
-                                />
+                                {message.isSummary ? (
+                                    <ChatSummary content={message.content}/>
+                                ) : (
+                                    <ChatMessageRow
+                                        role={message.role}
+                                        content={message.content}
+                                        timestamp={message.timestamp}
+                                        fallbackUsed={message.fallbackUsed}
+                                        suggestions={index === messages.length - 1
+                                            ? message.suggestions
+                                            : undefined}
+                                        onSuggestionSelect={onSuggestionSelect}
+                                    />
+                                )}
                             </MessageScrollerItem>
                         ))}
 

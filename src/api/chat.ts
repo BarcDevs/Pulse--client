@@ -64,6 +64,19 @@ export const renameChatConversation = async (
     return data.data
 }
 
+// Opens a new chat in the given language, starting from a summary of this one
+export const continueChatConversation = async (
+    conversationId: string,
+    locale: ChatLocale
+): Promise<ChatConversation> => {
+    const { data } = await api.post<Response<ChatConversation>>(
+        ENDPOINTS.chat.continueConversation(conversationId),
+        { locale }
+    )
+
+    return data.data
+}
+
 export const deleteChatConversation = async (
     conversationId: string
 ): Promise<void> => {

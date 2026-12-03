@@ -31,6 +31,8 @@ import { ChatHistoryDrawer } from './history/ChatHistoryDrawer'
 import { ChatInput } from './inputs/Input'
 import { ChatWelcome } from './messages/ChatWelcome'
 import { ChatMessages } from './messages/Messages'
+import { ChatInputAlert } from './ChatInputAlert'
+import { ChatLanguageNotice } from './ChatLanguageNotice'
 import { ChatPanel } from './ChatPanel'
 
 export const ChatPageContent = () => {
@@ -129,16 +131,15 @@ export const ChatPageContent = () => {
 
                 {/* The messages scroll above; this block never moves */}
                 <div className={'shrink-0 bg-surface-card'}>
-                {(hasError || attachmentsInvalid)
-                    && <p
-                        role={'alert'}
-                        className={'px-4 pb-2 text-center text-sm text-destructive'}
-                    >
-                        {t(hasError
-                            ? chatLocales.errors.generic
-                            : chatLocales.errors.attachmentInvalid)}
-                    </p>
-                }
+                <ChatInputAlert
+                    hasError={hasError}
+                    attachmentsInvalid={attachmentsInvalid}
+                />
+
+                <ChatLanguageNotice
+                    conversation={conversations.find(({ id }) => id === conversationId)}
+                    onContinuedAction={handleOpenChat}
+                />
 
                 <ChatInput
                     value={inputValue}

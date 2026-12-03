@@ -30,6 +30,13 @@ export const chatLocales = {
         suggestions: 'chat.messages.suggestions',
         aiResponse2: 'chat.messages.aiResponse2'
     },
+    languageNotice: {
+        text: 'chat.languageNotice.text',
+        continue: 'chat.languageNotice.continue'
+    },
+    summary: {
+        title: 'chat.summary.title'
+    },
     sidebar: {
         newChat: 'chat.sidebar.newChat',
         historyTitle: 'chat.sidebar.historyTitle',
