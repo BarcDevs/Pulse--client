@@ -37,7 +37,9 @@ export const ChatHistoryItem = ({
                     onOpenAction()
             }}
             className={cn(
+                // The title keeps room for the buttons only while they show
                 'w-full flex-col items-start gap-0.5 px-2.5 py-2 pe-18',
+                'lg:pe-2.5 lg:group-hover:pe-18 lg:group-focus-within:pe-18',
                 isActive && 'cursor-default'
             )}
         >
