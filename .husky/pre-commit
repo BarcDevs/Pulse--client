@@ -5,9 +5,9 @@
 files=$(git diff --cached --name-only --diff-filter=ACM -- '*.ts' '*.tsx' '*.js' '*.mjs')
 if [ -n "$files" ]; then
     if [ -n "$ALLOW_LINT_WARNINGS" ]; then
-        npx eslint $files || exit 1
+        npx eslint --no-warn-ignored $files || exit 1
     else
-        npx eslint --max-warnings=0 $files || exit 1
+        npx eslint --max-warnings=0 --no-warn-ignored $files || exit 1
     fi
 fi
 npm run typecheck
