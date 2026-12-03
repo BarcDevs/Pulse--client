@@ -125,3 +125,4 @@ Auto-recorded decisions.
 | 03/12/2026 | Pulse RAG ingestion: periodic scan by the existing worker, not a task queue |
 | 03/12/2026 | RAG post ingest by periodic sweep, not job queue |
 | 03/12/2026 | Model risk flag per forum post, phrases as backup |
+| 03/12/2026 | Cohere embedding agreements accepted on the AWS account |

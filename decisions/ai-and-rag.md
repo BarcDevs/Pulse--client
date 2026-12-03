@@ -39,3 +39,11 @@
 **Rejected:** Relying on the keyword list alone.
 
 **Source:** Bar, terminal, 2026-12-03
+
+## 03/12/2026 — Cohere embedding agreements accepted on the AWS account
+
+**Decision:** Bar approved accepting the AWS Marketplace agreements for cohere.embed-english-v3, embed-multilingual-v3 and embed-v4 so the evaluation can compare them with the two Titan models. Usage-based billing, no refunds.
+
+**Why over alternatives:** Checked list prices in eu-central-1 first: Cohere $0.10 to $0.12 per million tokens, below Titan.
+
+**Source:** Bar, terminal, 2026-12-03
