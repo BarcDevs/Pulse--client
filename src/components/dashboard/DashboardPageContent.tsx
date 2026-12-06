@@ -1,6 +1,7 @@
 'use client'
 
 import { useLatestCheckIn } from '@/hooks/queries/useLatestCheckIn'
+import { useRecordReferralEvent } from '@/hooks/useRecordReferralEvent'
 
 import { FEATURES } from '@/config/features'
 
@@ -12,6 +13,7 @@ import { DashboardChartSidebar } from './DashboardChartSidebar'
 
 export const DashboardPageContent = () => {
     const { isTodayCheckInExists } = useLatestCheckIn()
+    useRecordReferralEvent('dashboard')
 
     return (
         <div className={'p-6 space-y-6'}>
