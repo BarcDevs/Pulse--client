@@ -33,3 +33,11 @@
 **Rejected:** Keep the 2048-character cut for the first version (my recommendation, overruled by Bar).
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 06/12/2026 — Chunks break at paragraphs, not mid-topic
+
+**Decision:** Long posts are split at paragraph boundaries so no chunk cuts a paragraph in the middle, with an overlap between neighbouring chunks to keep context. Supersedes the plain character windows (1500 chars, 200 overlap) that cut at spaces.
+
+**Why over alternatives:** Bar: "החיתוך עדיף לפי פסקאות, שלא יהיה חיתוך באמצע פסקה, באמצע הנושא", with overlap kept for context.
+
+**Source:** user, auto-recorded: "recorded by the session"
