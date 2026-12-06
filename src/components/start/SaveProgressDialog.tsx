@@ -16,6 +16,8 @@ import { AuthForm } from '@/components/form/AuthForm'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { TextButton } from '@/components/shared/buttons/TextButton'
 
+import { useRecordReferralEvent } from '@/hooks/useRecordReferralEvent'
+
 import { isConflictError } from '@/utils/error'
 
 import {
@@ -56,6 +58,7 @@ export const SaveProgressDialog = ({
     const descriptionKey = isAutoPrompt
         ? startLocales.save.promptDescription
         : startLocales.save.description
+    useRecordReferralEvent('saveDialog', open)
 
     // The dialog closes at once. If the upgrade throws, React puts `open`
     // back by itself and the error shows when it reopens
