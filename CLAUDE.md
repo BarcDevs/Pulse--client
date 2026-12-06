@@ -56,6 +56,9 @@ shaped `index.md` + per-topic files + `archive/<topic>.md` for superseded entrie
 they are load-bearing context, same tier as this file. **Write immediately, same turn as the correction/decision** — don't wait to be asked, and commit the record right away as its own `docs` commit (records exception under Git & Commits). Load a topic file only when the task
 matches it.
 
+## Codex as External Reviewer (standing, Bar 02/12/2026)
+Before any future non-trivial change (a plan, a refactor, a design choice; not typos or docs), run Codex through the CLI as an outside reviewer: `codex exec -m gpt-6-luna --sandbox read-only --skip-git-repo-check "<prompt>"`. Present the plan neutrally (no "I think X is right"), let it object, answer its points, debate for a few rounds, and bring Bar only the disagreements that remain. Codex runs read-only; it never edits. Model: `gpt-6-luna` (set in `~/.codex/config.toml`; `gpt-5.5` is not available on Bar's ChatGPT account, the catalog is `codex debug models`). Not set up as a hook yet: do it by hand until Bar asks otherwise.
+
 ## Docs Sync
 New feature added → update client README, server PRD, AND server README same time, every time.
 AI insight texts are short by design (about two sentences; the daily observation title is 5 words or fewer in Hebrew, 7 in English). Layouts must not assume long text. Limits live in the server's `TEXT_LIMITS` table (`src/constants/aiInsight/textLimits.ts`); the client README states this.
