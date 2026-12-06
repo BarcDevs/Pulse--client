@@ -1883,6 +1883,7 @@
     "save": {
       "title": "Want to keep this?",
       "description": "Add an email and a password to save your progress and get a reminder for tomorrow's check-in.",
+      "promptDescription": "To keep this data for tomorrow and build a trend for you, you need an account.",
       "submit": "Save my progress",
       "later": "Not now",
       "emailTaken": "This email already has an account. <link>Log in</link> instead.",
