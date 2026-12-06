@@ -23,3 +23,13 @@
 **Rejected:** Max-F1 threshold on all query-post pairs.
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 06/12/2026 — Long posts are embedded in overlapping chunks
+
+**Decision:** A post longer than about 1500 characters is split into chunks of about 1500 characters with a small overlap, each chunk gets its own vector, and a post scores by its best chunk. Replaces cutting at the first 2048 characters.
+
+**Why over alternatives:** Bedrock rejects texts over 2048 chars and a post body can reach 10000, so cutting would make the end of a long post invisible to search. Bar: "פוסטים גדולים אנחנו יכולים לעשות להם צ'אנקינג".
+
+**Rejected:** Keep the 2048-character cut for the first version (my recommendation, overruled by Bar).
+
+**Source:** user, auto-recorded: "recorded by the session"
