@@ -58,6 +58,7 @@ const hasStatus = (status: number) =>
 export const isUnauthorizedError = hasStatus(401)
 export const isForbiddenError = hasStatus(403)
 export const isConflictError = hasStatus(409)
+export const isTooManyRequestsError = hasStatus(429)
 
 const unreachableStatuses = [502, 503, 504]
 

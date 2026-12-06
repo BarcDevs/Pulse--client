@@ -4,6 +4,7 @@ export const startLocales = {
     submitButton: 'start.submitButton',
     starting: 'start.starting',
     startError: 'start.startError',
+    checkInRateLimited: 'start.checkInRateLimited',
     errorTitle: 'start.errorTitle',
     retry: 'start.retry',
     footNote: 'start.footNote',

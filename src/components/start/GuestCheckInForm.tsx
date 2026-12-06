@@ -14,7 +14,10 @@ import { useCheckInForm } from '@/hooks/forms/useCheckInForm'
 
 import { wellnessColors } from '@/lib/wellnessColors'
 
-import { isForbiddenError } from '@/utils/error'
+import {
+    isForbiddenError,
+    isTooManyRequestsError
+} from '@/utils/error'
 
 import { checkInQueryKeys } from '@/constants/queryKeys'
 import { ROUTES } from '@/constants/routes'
@@ -66,7 +69,11 @@ export const GuestCheckInForm = ({
                 return
             }
             form.setError('root', {
-                message: t(startLocales.save.error)
+                message: t(
+                    isTooManyRequestsError(error)
+                        ? startLocales.checkInRateLimited
+                        : startLocales.save.error
+                )
             })
         }
     }
