@@ -11,3 +11,14 @@ export const recordReferral = async (
         referral
     )
 }
+
+export type ReferralEventType = 'saveDialog' | 'dashboard'
+
+export const recordReferralEvent = async (
+    type: ReferralEventType
+): Promise<void> => {
+    await api.post(
+        ENDPOINTS.referral.events,
+        { type }
+    )
+}

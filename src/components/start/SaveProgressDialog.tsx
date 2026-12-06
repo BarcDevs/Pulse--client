@@ -16,6 +16,8 @@ import { AuthForm } from '@/components/form/AuthForm'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { TextButton } from '@/components/shared/buttons/TextButton'
 
+import { useRecordReferralEvent } from '@/hooks/useRecordReferralEvent'
+
 import { isConflictError } from '@/utils/error'
 
 import {
@@ -51,6 +53,7 @@ export const SaveProgressDialog = ({
     const [error, setError] = useState<SaveErrorKind | null>(null)
     const [isOpen, setOptimisticOpen] = useOptimistic(open)
     const isUpgradingRef = useRef(false)
+    useRecordReferralEvent('saveDialog', open)
 
     // The dialog closes at once. If the upgrade throws, React puts `open`
     // back by itself and the error shows when it reopens

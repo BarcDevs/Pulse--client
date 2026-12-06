@@ -72,7 +72,8 @@ export const ENDPOINTS = {
         open: '/launch-funnel/open'
     },
     referral: {
-        base: '/referral'
+        base: '/referral',
+        events: '/referral/events'
     },
 
     checkIn: {
