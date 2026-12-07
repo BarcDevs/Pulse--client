@@ -4,7 +4,7 @@ Pulse — Recovery support platform. Next.js 16, React 19, TypeScript, TanStack 
 Server: `../pulse--server`.
 
 ## Production
-Live at https://pulserehab.app — AWS EC2+Docker, separate instance from the server. Client is the sole public front door (`next.config.mjs` proxies `/api/:path*` to the server over private VPC). Push to `main` passing CI auto-deploys via `.github/workflows/deploy.yml` (blue/green swap over SSM, see `scripts/deploy/ec2-redeploy.sh`). Vercel deploy still runs in parallel for preview/staging — not production.
+Live at https://pulserehab.app — AWS EC2+Docker, on the same instance as the server and chat (`t3.small`, verified 07/12/2026). Client is the sole public front door (`next.config.mjs` proxies `/api/:path*` to the server). Push to `main` passing CI auto-deploys via `.github/workflows/deploy.yml` (blue/green swap over SSM, see `scripts/deploy/ec2-redeploy.sh`). Vercel deploy still runs in parallel for preview/staging — not production.
 
 ## MCP Servers
 `.mcp.json` (this repo only, not shared with sibling projects) has:
@@ -62,6 +62,9 @@ Before any future non-trivial change (a plan, a refactor, a design choice; not t
 ## Docs Sync
 New feature added → update client README, server PRD, AND server README same time, every time.
 AI insight texts are short by design (about two sentences; the daily observation title is 5 words or fewer in Hebrew, 7 in English). Layouts must not assume long text. Limits live in the server's `TEXT_LIMITS` table (`src/constants/aiInsight/textLimits.ts`); the client README states this.
+
+## Deployment & Architecture Docs Sync (Bar, 07/12/2026)
+Any change to Pulse deployment or architecture (instances, instance type, containers, services, ports, networking, databases, queues, deploy flow, secrets layout) updates every place that describes it, in the same change, across all three repos (`pulse--client`, `pulse--server`, `pulse--chat`): each `CLAUDE.md`, `README.md`, `docs/` (deployment docs), the server PRD, and the `pulse-deploy` skill. Before finishing, grep all three repos for the old value and leave no stale copy. A fact read from a doc about live infrastructure is checked against AWS before it is relied on.
 
 ## Design Files
 `docs/design/` — design system, JSX screen specs and OTP emails from Claude Design (reference when building UI). Older sessions/skills may still say `.claude/design/`; same content.
