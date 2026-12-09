@@ -21,7 +21,7 @@ import { useRecordReferralEvent } from '@/hooks/useRecordReferralEvent'
 
 import { isConflictError } from '@/utils/error'
 
-import { TERMS_ACCEPTANCE_VERSION } from '@/constants/legal'
+import { LEGAL_VERSIONS } from '@/constants/legal'
 import {
     authQueryKeys,
     checkInQueryKeys
@@ -83,7 +83,7 @@ export const SaveProgressDialog = ({
                 const { user } = await upgradeGuest({
                     ...data,
                     acceptTerms: true,
-                    termsVersion: TERMS_ACCEPTANCE_VERSION
+                    ...LEGAL_VERSIONS
                 })
                 queryClient.setQueryData(authQueryKeys.getMe, user)
                 onOpenChangeAction(false)

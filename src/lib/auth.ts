@@ -4,6 +4,8 @@ import {
     InternalAxiosRequestConfig
 } from 'axios'
 
+import type { LegalVersionsType } from '@/types/legal'
+
 import {
     clearCsrfToken
 } from '@/lib/csrf'
@@ -103,7 +105,7 @@ export const initiateLogout = async (
 
 export const redirectToGoogleAuth = async (
     redirect?: string | null,
-    termsVersion?: string
+    legalVersions?: LegalVersionsType
 ) => {
     const url = new URL(
         `/api/${config.serverApiVersion}/auth/google`,
@@ -111,6 +113,9 @@ export const redirectToGoogleAuth = async (
     )
     const safeRedirect = getSafeRedirectUrl(redirect, '')
     if (safeRedirect) url.searchParams.set('redirect', safeRedirect)
-    if (termsVersion) url.searchParams.set('terms', termsVersion)
+    if (legalVersions) {
+        url.searchParams.set('terms', legalVersions.termsVersion)
+        url.searchParams.set('privacy', legalVersions.privacyVersion)
+    }
     window.location.href = url.toString()
 }

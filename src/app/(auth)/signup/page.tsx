@@ -12,7 +12,7 @@ import { AuthForm } from '@/components/form/AuthForm'
 import { useGetMe } from '@/hooks/queries/useGetMe'
 import { useAuthHandlers } from '@/hooks/useAuthHandlers'
 
-import { TERMS_ACCEPTANCE_VERSION } from '@/constants/legal'
+import { LEGAL_VERSIONS } from '@/constants/legal'
 import { ROUTES } from '@/constants/routes'
 
 import { authLocales } from '@/locales/authLocales'
@@ -43,7 +43,7 @@ const SignupPage = () => {
             email: userData.email,
             password: userData.password,
             acceptTerms: userData.acceptTerms,
-            termsVersion: TERMS_ACCEPTANCE_VERSION
+            ...LEGAL_VERSIONS
         })
         setError(err)
         setIsLoading(false)
@@ -65,7 +65,7 @@ const SignupPage = () => {
             />
 
             <GoogleLoginButton
-                termsVersion={TERMS_ACCEPTANCE_VERSION}
+                legalVersions={LEGAL_VERSIONS}
                 disabled={!termsAccepted}
             />
         </AuthCard>

@@ -28,6 +28,11 @@ vi.mock('@/lib/auth', () => ({
     redirectToGoogleAuth: vi.fn()
 }))
 
+const versions = {
+    termsVersion: '2026-04-28',
+    privacyVersion: '2026-12-09'
+}
+
 describe('GoogleLoginButton', () => {
     beforeEach(() => {
         vi.clearAllMocks()
@@ -43,11 +48,11 @@ describe('GoogleLoginButton', () => {
         expect(redirectToGoogleAuth).not.toHaveBeenCalled()
     })
 
-    it('sends the terms version to the server when enabled', () => {
-        render(<GoogleLoginButton termsVersion={'v1'}/>)
+    it('sends both versions to the server when enabled', () => {
+        render(<GoogleLoginButton legalVersions={versions}/>)
 
         fireEvent.click(screen.getByRole('button'))
 
-        expect(redirectToGoogleAuth).toHaveBeenCalledWith(undefined, 'v1')
+        expect(redirectToGoogleAuth).toHaveBeenCalledWith(undefined, versions)
     })
 })

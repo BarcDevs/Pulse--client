@@ -1,11 +1,14 @@
-import { LegalCalloutTone } from '@/types/legal'
+import { LegalCalloutTone, LegalVersionsType } from '@/types/legal'
 
 export const PRIVACY_UPDATED_DATE = '2026-11-24'
 export const TERMS_UPDATED_DATE = '2026-04-28'
 export const ACCESSIBILITY_UPDATED_DATE = '2026-12-09'
 
 // Sent with signup so the server records which text the user accepted
-export const TERMS_ACCEPTANCE_VERSION = `terms:${TERMS_UPDATED_DATE};privacy:${PRIVACY_UPDATED_DATE}`
+export const LEGAL_VERSIONS: LegalVersionsType = {
+    termsVersion: TERMS_UPDATED_DATE,
+    privacyVersion: PRIVACY_UPDATED_DATE
+}
 
 export const PRIVACY_CALLOUT_TONES: LegalCalloutTone[] = ['info']
 export const TERMS_CALLOUT_TONES: LegalCalloutTone[] = ['warn']

@@ -1,4 +1,5 @@
 import type { AuthResponse } from '@/types/auth'
+import type { LegalVersionsType } from '@/types/legal'
 import type { Response } from '@/types/responses'
 import type { Role } from '@/types/user'
 
@@ -34,9 +35,8 @@ export const login = async (
     return res.data.data
 }
 
-export type SignupPayload = Omit<SignupSchema, 'confirmPassword'> & {
-    termsVersion: string
-}
+export type SignupPayload = Omit<SignupSchema, 'confirmPassword'>
+    & LegalVersionsType
 
 export const signup = async (
     userData: SignupPayload
@@ -66,8 +66,7 @@ export const createGuest = async ():
 // of upgrading the wrong account
 export type UpgradeGuestPayload = UpgradeGuestSchema & {
     acceptTerms: true
-    termsVersion: string
-}
+} & LegalVersionsType
 
 export const upgradeGuest = async (
     credentials: UpgradeGuestPayload

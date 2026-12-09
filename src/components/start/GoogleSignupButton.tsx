@@ -5,7 +5,7 @@ import { Icon } from '@/components/shared/ui/Icon'
 
 import { redirectToGoogleAuth } from '@/lib/auth'
 
-import { TERMS_ACCEPTANCE_VERSION } from '@/constants/legal'
+import { LEGAL_VERSIONS } from '@/constants/legal'
 
 import { authLocales } from '@/locales/authLocales'
 
@@ -18,7 +18,7 @@ export const GoogleSignupButton = () => {
             variant={'secondary'}
             size={'xl'}
             className={'w-full'}
-            onClick={() => redirectToGoogleAuth(null, TERMS_ACCEPTANCE_VERSION)}
+            onClick={() => redirectToGoogleAuth(null, LEGAL_VERSIONS)}
             data-testid={'guest-google'}
         >
             <Icon
