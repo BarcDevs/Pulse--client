@@ -28,7 +28,9 @@ export const ENDPOINTS = {
         verifyResetCode: '/auth/verify-reset-code',
         resetPassword: '/auth/reset-password',
         changeEmail: '/auth/change-email',
-        confirmEmailChange: '/auth/confirm-email-change'
+        confirmEmailChange: '/auth/confirm-email-change',
+        acceptTerms: '/auth/accept-terms',
+        unsubscribeReminders: '/auth/reminders/unsubscribe'
     },
     support: {
         contact: '/support/contact'

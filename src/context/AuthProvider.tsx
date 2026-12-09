@@ -40,7 +40,8 @@ const PUBLIC_ROUTES = [
     ROUTES.SIGNUP,
     ROUTES.VERIFY,
     ROUTES.START,
-    ROUTES.FORGOT_PASSWORD
+    ROUTES.FORGOT_PASSWORD,
+    ROUTES.UNSUBSCRIBE
 ] as const
 
 export const AuthProvider = ({

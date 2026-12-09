@@ -15,7 +15,6 @@ import { useQueryClient } from '@tanstack/react-query'
 import { AuthForm } from '@/components/form/AuthForm'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { TextButton } from '@/components/shared/buttons/TextButton'
-import { RichText } from '@/components/shared/content/RichText'
 
 import { isConflictError } from '@/utils/error'
 
@@ -53,6 +52,8 @@ export const SaveProgressDialog = ({
     const router = useRouter()
     const queryClient = useQueryClient()
     const [error, setError] = useState<SaveErrorKind | null>(null)
+    const [termsAccepted, setTermsAccepted] = useState(false)
+    const [remindersAccepted, setRemindersAccepted] = useState(false)
     const [isOpen, setOptimisticOpen] = useOptimistic(open)
     const isUpgradingRef = useRef(false)
     const descriptionKey = isAutoPrompt
@@ -120,11 +121,13 @@ export const SaveProgressDialog = ({
                 formType={'upgradeGuest'}
                 onSuccessAction={handleUpgrade}
                 error={error && <SaveErrorMessage kind={error}/>}
+                onAcceptTermsChange={setTermsAccepted}
+                onAcceptRemindersChange={setRemindersAccepted}
             />
-            <GoogleSignupButton/>
-            <p className={'mt-3 text-center text-xs text-muted-foreground'}>
-                <RichText text={t(startLocales.save.consentNotice)}/>
-            </p>
+            <GoogleSignupButton
+                disabled={!termsAccepted}
+                acceptReminderEmails={remindersAccepted}
+            />
             <TextButton
                 type={'button'}
                 tone={'muted'}

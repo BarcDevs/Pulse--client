@@ -25,10 +25,28 @@ export const authLocales = {
         lastNamePlaceholder: 'auth.signup.lastNamePlaceholder',
         confirmPasswordLabel: 'auth.signup.confirmPasswordLabel',
         acceptTerms: 'auth.signup.acceptTerms',
+        acceptReminderEmails: 'auth.signup.acceptReminderEmails',
         signupButton: 'auth.signup.signupButton',
         signingUpButton: 'auth.signup.signingUpButton',
         loginText: 'auth.signup.loginText',
         loginLink: 'auth.signup.loginLink'
+    },
+    termsGate: {
+        title: 'auth.termsGate.title',
+        description: 'auth.termsGate.description',
+        accept: 'auth.termsGate.accept',
+        accepting: 'auth.termsGate.accepting',
+        logout: 'auth.termsGate.logout',
+        failed: 'auth.termsGate.failed'
+    },
+    unsubscribe: {
+        title: 'auth.unsubscribe.title',
+        description: 'auth.unsubscribe.description',
+        button: 'auth.unsubscribe.button',
+        removing: 'auth.unsubscribe.removing',
+        done: 'auth.unsubscribe.done',
+        failed: 'auth.unsubscribe.failed',
+        missing: 'auth.unsubscribe.missing'
     },
     forgotPassword: {
         title: 'auth.forgotPassword.title',

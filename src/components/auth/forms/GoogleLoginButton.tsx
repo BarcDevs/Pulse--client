@@ -14,18 +14,24 @@ import { authLocales } from '@/locales/authLocales'
 type Props = {
     redirect?: string | null
     legalVersions?: LegalVersionsType
+    acceptReminderEmails?: boolean
     disabled?: boolean
 }
 
 export const GoogleLoginButton = ({
     redirect,
     legalVersions,
+    acceptReminderEmails = false,
     disabled = false
 }: Props) => {
     const t = useTranslations()
 
     const handleClick = async () => {
-        await redirectToGoogleAuth(redirect, legalVersions)
+        await redirectToGoogleAuth(
+            redirect,
+            legalVersions,
+            acceptReminderEmails
+        )
     }
 
     return (

@@ -10,6 +10,7 @@ export type User = {
     email: string
     role: Role
     isGuest?: boolean
+    needsTermsAcceptance?: boolean
     passwordUpdatedAt?: string
     createdAt: string
     deletedAt?: string

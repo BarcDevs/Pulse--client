@@ -35,7 +35,6 @@ export const startLocales = {
         later: 'start.save.later',
         emailTaken: 'start.save.emailTaken',
         limitReached: 'start.save.limitReached',
-        consentNotice: 'start.save.consentNotice',
         error: 'start.save.error'
     }
 }

@@ -9,7 +9,15 @@ import { LEGAL_VERSIONS } from '@/constants/legal'
 
 import { authLocales } from '@/locales/authLocales'
 
-export const GoogleSignupButton = () => {
+type Props = {
+    disabled?: boolean
+    acceptReminderEmails?: boolean
+}
+
+export const GoogleSignupButton = ({
+    disabled = false,
+    acceptReminderEmails = false
+}: Props) => {
     const t = useTranslations()
 
     return (
@@ -18,7 +26,12 @@ export const GoogleSignupButton = () => {
             variant={'secondary'}
             size={'xl'}
             className={'w-full'}
-            onClick={() => redirectToGoogleAuth(null, LEGAL_VERSIONS)}
+            disabled={disabled}
+            onClick={() => redirectToGoogleAuth(
+                null,
+                LEGAL_VERSIONS,
+                acceptReminderEmails
+            )}
             data-testid={'guest-google'}
         >
             <Icon
