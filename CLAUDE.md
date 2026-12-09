@@ -54,6 +54,16 @@ shaped `index.md` + per-topic files + `archive/<topic>.md` for superseded entrie
 they are load-bearing context, same tier as this file. **The `decision-recorder` mod records most entries; if it misses one, write it by hand, same turn.** Either way, commit the record right away as its own `docs` commit (records exception under Git & Commits). Load a topic file only when the task
 matches it.
 
+## Review Suggestions Log
+
+Every non-blocking finding from a review agent (`review-agents`, `/code-review`, any other review pass: LOW, MEDIUM and INFO suggestions that do not block the change) that is **not fixed in the same change** is written to `docs/review-suggestions.md`. It never disappears with the conversation: the log is what a later focused cleanup pass works from.
+- One row per finding: date, severity, file, one-line suggestion, what was reviewed, status (`open` / `done`).
+- Blocking findings (HIGH/CRITICAL, any ESCALATE) are fixed or stop the change. They are never logged instead.
+- Skip pure taste and anything the review itself calls acceptable. Check for a duplicate row (same file and suggestion) first.
+- Write the rows in the same turn the review finishes. Short summaries only: the repo may be public, so no exploit paths, secrets or log data.
+- The fixer routine (`prod-error-fixer`, step 5) already files its LOW/MEDIUM findings as `[review]` GitHub issues: such an issue is the record, do not duplicate it here.
+- A cleanup pass takes the `open` rows, fixes them, and flips each to `done` with the commit hash.
+
 ## Docs Sync
 New feature added → update client README, server PRD, AND server README same time, every time.
 AI insight texts are short by design (about two sentences; the daily observation title is 5 words or fewer in Hebrew, 7 in English). Layouts must not assume long text. Limits live in the server's `TEXT_LIMITS` table (`src/constants/aiInsight/textLimits.ts`); the client README states this.
