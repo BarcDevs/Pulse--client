@@ -38,3 +38,16 @@ When you relay an approval yourself: quote the user's words verbatim, name the a
 
 **How to apply:** do not add fix, review or merge steps back to the watcher; they belong to the fixer.
 
+## 07/12/2026 — Keep all Pulse docs in sync on deployment or architecture changes
+
+**Decision:** Add a rule to every CLAUDE.md that Pulse docs must always be up to date. Any change to Pulse deployment or architecture must be updated in every relevant place, so no out-of-sync information remains anywhere.
+
+**Source:** user, auto-recorded: "תוסיף כלל בכל ה-Claude MD להשאיר את כל הדוקס תמיד מעודכנים. אז כל שינוי בפריסה או בארכיטקטורה של פולס צריך להתעדכן בכל המקומות הרלוונטיים, ככה שלא יישאר שום מידע לא מסונכרן בשום מקום."
+
+## 09/12/2026 — Claude may add ship-ok in interactive sessions after green checks
+
+**Decision:** The ship-ok label exists to let the owner review changes that routines push on their own. When Bar works with Claude interactively on the change, Claude may add ship-ok to the PR, but only after the other checks (Integration, Typecheck/Lint/Unit) have finished green. Never for a routine-authored PR.
+
+**Why over alternatives:** Bar, 09/12/2026: ship-ok is meant for routines pushing fixes alone; in an interactive session Bar already sees the change, so it is not a separate review. Not green means not ship-ok.
+
+**Source:** user, auto-recorded: "recorded by the session"

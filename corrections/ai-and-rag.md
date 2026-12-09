@@ -19,3 +19,11 @@
 **Lesson:** Bar rejected plan steps that routed manual checks through them; build verification into the pipeline instead.
 
 **Source:** Bar, comment on the plan artifact, 2026-12-03
+
+## 09/12/2026 — Remove every leftover when a model or provider leaves prod
+
+**Correct fact:** When a provider or model is taken out of production, grep all three Pulse repos, the deploy script, docs and the pulse-deploy skill for it and remove every reference in the same change. Do not leave unused secrets reads, env vars or docs behind.
+
+**Lesson:** Anthropic left the prod chain on 10/10/2026 but ec2-redeploy.sh still fetched pulse/app/ANTHROPIC_API_KEY under set -e, so deleting the secret (which costs money) would have failed every deploy. Found only when Bar scheduled the secret for deletion.
+
+**Source:** user, auto-recorded: "recorded by the session"

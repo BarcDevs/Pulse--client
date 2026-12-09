@@ -103,3 +103,18 @@ Auto-recorded corrections.
 |---|---|
 | 03/12/2026 | RAG decision was Bedrock, not Titan specifically |
 | 03/12/2026 | RAG evaluation runs fully automatically, no manual review by Bar |
+| 09/12/2026 | Remove every leftover when a model or provider leaves prod |
+
+## Workflow — [[corrections/workflow]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Run only the tests related to the change |
+
+## Guest Mode — [[corrections/guest-mode]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Guest insights use the same pipeline as signed-in users |

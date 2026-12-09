@@ -47,3 +47,13 @@
 **Why over alternatives:** Checked list prices in eu-central-1 first: Cohere $0.10 to $0.12 per million tokens, below Titan.
 
 **Source:** Bar, terminal, 2026-12-03
+
+## 09/12/2026 — Prod primary model: gpt-6.2-sol replaces gpt-6.1-sol
+
+**Decision:** openaiModel default in config/default.ts is now gpt-6.2-sol; fallback gemini-3.1-flash-lite unchanged. Audit sol62 (8 reps x 11 scenarios, 3 judges): cross-vendor mean 7.39 vs 7.23 (tie), composite 88.7 vs 83.0, about half the cost per request.
+
+**Why over alternatives:** Owner said "אז לעבור" after the audit showed no quality loss and far fewer output tokens; 50% discount until 15/01/2027. Risk: 5 calls over 15 s (p95 15.1 s) fall to the fallback.
+
+**Rejected:** Moving to AWS Bedrock (no advantage, global inference profiles only, more complexity); staying on 6.1.
+
+**Source:** user, auto-recorded: "recorded by the session"

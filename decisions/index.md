@@ -20,6 +20,8 @@ How Claude sessions coordinate with each other.
 |---|---|
 | 10/10/2026 | Scoped standing authorization: a relayed approval from an interactive, busy local session counts for local reversible git work only (verbatim rule) |
 | 21/10/2026 | The client Sentry watcher files issues and also reads user feedback; the shared fixer routine plans, waits for approval and fixes |
+| 07/12/2026 | Keep all Pulse docs in sync on deployment or architecture changes |
+| 09/12/2026 | Claude may add ship-ok in interactive sessions after green checks |
 
 ## Dashboard — [[decisions/dashboard]]
 What the dashboard cards show and when.
@@ -126,6 +128,7 @@ Auto-recorded decisions.
 | 03/12/2026 | RAG post ingest by periodic sweep, not job queue |
 | 03/12/2026 | Model risk flag per forum post, phrases as backup |
 | 03/12/2026 | Cohere embedding agreements accepted on the AWS account |
+| 09/12/2026 | Prod primary model: gpt-6.2-sol replaces gpt-6.1-sol |
 
 ## Ai — [[decisions/ai]]
 Auto-recorded decisions.
@@ -134,3 +137,20 @@ Auto-recorded decisions.
 |---|---|
 | 03/12/2026 | Embedding model: Cohere Multilingual v3, tie goes to cheaper |
 | 03/12/2026 | RAG similarity threshold picked by best top 5, 0.30 |
+| 06/12/2026 | Long posts are embedded in overlapping chunks |
+| 06/12/2026 | Chunks break at paragraphs, not mid-topic |
+
+## Verification Process — [[decisions/verification-process]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Run only unit tests affected by the change, not the full suite |
+
+## Guest Mode — [[decisions/guest-mode]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Guest English deferred; plan to carry language with check-in |
+| 06/12/2026 | Guest sees real personal support, not generic, on hard check-ins |
