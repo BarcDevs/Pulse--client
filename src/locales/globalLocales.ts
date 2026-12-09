@@ -43,7 +43,8 @@ export const globalLocales = {
             },
             legal: {
                 privacyPolicy: 'global.footer.links.legal.privacyPolicy',
-                termsOfService: 'global.footer.links.legal.termsOfService'
+                termsOfService: 'global.footer.links.legal.termsOfService',
+                accessibility: 'global.footer.links.legal.accessibility'
             },
             support: {
                 helpCenter: 'global.footer.links.support.helpCenter',

@@ -30,7 +30,7 @@ export const Logo = ({
             <div className={'flex size-10 items-center justify-center rounded-xl'}>
                 <Image
                     src={'/logos/PulseLogoNoCaption.webp'}
-                    alt={`${BRAND_NAME} Logo`}
+                    alt={''}
                     width={40}
                     height={40}
                     className={'w-10 h-10 rounded-lg object-contain'}

@@ -6,6 +6,10 @@ export const appSettings = {
     },
     supportPhoneNumber: '',
     supportEmail: 'support@pulserehab.app',
+    accessibilityCoordinator: {
+        name: 'בר',
+        phone: '0543552466'
+    },
     socialMediaUrls: {
         facebook: 'https://www.facebook.com/Pulse-109044114129580',
         x: 'https://www.instagram.com/pulse.co/',

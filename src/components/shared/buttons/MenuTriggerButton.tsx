@@ -14,7 +14,7 @@ export const MenuTriggerButton = ({
         variant={'secondary'}
         size={'sm'}
         className={cn(
-            'gap-2 data-[state=open]:border-primary no-focus',
+            'gap-2 data-[state=open]:border-primary',
             className
         )}
         {...props}

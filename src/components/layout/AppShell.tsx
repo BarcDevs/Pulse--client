@@ -14,6 +14,7 @@ import { Footer } from '@/components/shared/footer/Footer'
 import { getAppShellMode } from '@/lib/appShell'
 import { cn } from '@/lib/utils'
 
+import { MAIN_CONTENT_ID } from '@/constants/accessibility'
 import { ROUTES } from '@/constants/routes'
 
 import { useAuth } from '@/context/AuthContext'
@@ -34,7 +35,11 @@ export const AppShell = ({
     if (mode === 'bare') {
         return (
             <div className={'flex min-h-screen flex-col'}>
-                <main className={'flex flex-1 flex-col bg-surface-page'}>
+                <main
+                    id={MAIN_CONTENT_ID}
+                    tabIndex={-1}
+                    className={'flex flex-1 flex-col bg-surface-page outline-none'}
+                >
                     {children}
                 </main>
                 <Footer className={'print:hidden'}/>
@@ -52,10 +57,14 @@ export const AppShell = ({
                 <Sidebar className={'top-0 h-screen self-start print:hidden'}/>
                 <div className={'flex min-w-0 flex-1 flex-col'}>
                     <AppHeader/>
-                    <main className={cn(
-                        'flex flex-1 flex-col bg-surface-page',
-                        isChat ? 'min-h-0 overflow-hidden pb-20 md:pb-0' : 'overflow-x-clip'
-                    )}>
+                    <main
+                        id={MAIN_CONTENT_ID}
+                        tabIndex={-1}
+                        className={cn(
+                            'flex flex-1 flex-col bg-surface-page outline-none',
+                            isChat ? 'min-h-0 overflow-hidden pb-20 md:pb-0' : 'overflow-x-clip'
+                        )}
+                    >
                         {children}
                     </main>
                     {!isChat && <Footer className={'pb-20 md:pb-0 print:hidden'}/>}

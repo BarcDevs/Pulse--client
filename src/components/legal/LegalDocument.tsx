@@ -25,7 +25,7 @@ type LegalDocumentProps = {
     kickerIcon: LucideIcon
     sections: LegalSectionType[]
     updated: string
-    pdfHref: string
+    pdfHref?: string
     tabs: { label: string; href: string }[]
 }
 

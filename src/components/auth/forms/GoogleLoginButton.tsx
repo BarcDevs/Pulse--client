@@ -11,13 +11,19 @@ import { authLocales } from '@/locales/authLocales'
 
 type Props = {
     redirect?: string | null
+    termsVersion?: string
+    disabled?: boolean
 }
 
-export const GoogleLoginButton = ({ redirect }: Props) => {
+export const GoogleLoginButton = ({
+    redirect,
+    termsVersion,
+    disabled = false
+}: Props) => {
     const t = useTranslations()
 
     const handleClick = async () => {
-        await redirectToGoogleAuth(redirect)
+        await redirectToGoogleAuth(redirect, termsVersion)
     }
 
     return (
@@ -38,6 +44,7 @@ export const GoogleLoginButton = ({ redirect }: Props) => {
                 variant={'secondary'}
                 size={'xl'}
                 className={'w-full mb-6'}
+                disabled={disabled}
                 onClick={handleClick}
             >
                 <Icon
