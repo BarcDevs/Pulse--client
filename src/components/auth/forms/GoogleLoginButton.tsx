@@ -2,6 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 
+import type { LegalVersionsType } from '@/types/legal'
+
 import { Button } from '@/components/shared/buttons/Button'
 import { Icon } from '@/components/shared/ui/Icon'
 
@@ -11,19 +13,19 @@ import { authLocales } from '@/locales/authLocales'
 
 type Props = {
     redirect?: string | null
-    termsVersion?: string
+    legalVersions?: LegalVersionsType
     disabled?: boolean
 }
 
 export const GoogleLoginButton = ({
     redirect,
-    termsVersion,
+    legalVersions,
     disabled = false
 }: Props) => {
     const t = useTranslations()
 
     const handleClick = async () => {
-        await redirectToGoogleAuth(redirect, termsVersion)
+        await redirectToGoogleAuth(redirect, legalVersions)
     }
 
     return (

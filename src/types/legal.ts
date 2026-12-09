@@ -51,3 +51,9 @@ export type LegalDocumentContent = {
     title: string
     subtitle: string
 }
+
+// Dates of the documents the user accepted, stored by the server in two columns
+export type LegalVersionsType = {
+    termsVersion: string
+    privacyVersion: string
+}
