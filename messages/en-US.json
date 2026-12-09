@@ -1798,6 +1798,14 @@
                   "text": "You can withdraw consent at any time by deleting your account or contacting us. Withdrawing does not affect processing done before."
                 },
                 {
+                  "label": "Record of acceptance",
+                  "text": "When you accept the Terms of Service and the Privacy Policy we keep the time of acceptance and the dates of the versions you accepted. If we update them, we may ask you to accept again."
+                },
+                {
+                  "label": "Reminder emails",
+                  "text": "Reminder emails, such as a check-in reminder, are sent only to people who agreed in a separate box that is not ticked in advance. Every such email has an unsubscribe link, and it takes effect at once. You can agree again at any time."
+                },
+                {
                   "label": "Questions",
                   "text": "<contact>Contact us</contact> anytime if you have questions about your privacy. We reply within 30 days."
                 }
