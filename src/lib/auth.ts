@@ -102,7 +102,8 @@ export const initiateLogout = async (
 }
 
 export const redirectToGoogleAuth = async (
-    redirect?: string | null
+    redirect?: string | null,
+    termsVersion?: string
 ) => {
     const url = new URL(
         `/api/${config.serverApiVersion}/auth/google`,
@@ -110,5 +111,6 @@ export const redirectToGoogleAuth = async (
     )
     const safeRedirect = getSafeRedirectUrl(redirect, '')
     if (safeRedirect) url.searchParams.set('redirect', safeRedirect)
+    if (termsVersion) url.searchParams.set('terms', termsVersion)
     window.location.href = url.toString()
 }

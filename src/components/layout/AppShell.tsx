@@ -13,6 +13,8 @@ import { Footer } from '@/components/shared/footer/Footer'
 
 import { getAppShellMode } from '@/lib/appShell'
 
+import { MAIN_CONTENT_ID } from '@/constants/accessibility'
+
 import { useAuth } from '@/context/AuthContext'
 
 export const AppShell = ({
@@ -30,7 +32,11 @@ export const AppShell = ({
     if (mode === 'bare') {
         return (
             <div className={'flex min-h-screen flex-col'}>
-                <main className={'flex flex-1 flex-col bg-surface-page'}>
+                <main
+                    id={MAIN_CONTENT_ID}
+                    tabIndex={-1}
+                    className={'flex flex-1 flex-col bg-surface-page outline-none'}
+                >
                     {children}
                 </main>
                 <Footer className={'print:hidden'}/>
@@ -44,7 +50,11 @@ export const AppShell = ({
                 <Sidebar className={'top-0 h-screen self-start print:hidden'}/>
                 <div className={'flex min-w-0 flex-1 flex-col'}>
                     <AppHeader/>
-                    <main className={'flex flex-1 flex-col overflow-x-clip bg-surface-page'}>
+                    <main
+                        id={MAIN_CONTENT_ID}
+                        tabIndex={-1}
+                        className={'flex flex-1 flex-col overflow-x-clip bg-surface-page outline-none'}
+                    >
                         {children}
                     </main>
                     <Footer className={'pb-20 lg:pb-0 print:hidden'}/>

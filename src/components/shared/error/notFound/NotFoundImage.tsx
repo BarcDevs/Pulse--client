@@ -14,7 +14,7 @@ export const NotFoundImage = () => (
                     />
                 </div>
                 <Image
-                    alt={'Calm natural scenery'}
+                    alt={''}
                     className={'w-full h-full object-cover rounded-full shadow-inner opacity-90'}
                     src={'/assets/notFoundAnimation.webp'}
                     loading={'eager'}

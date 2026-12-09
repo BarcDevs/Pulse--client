@@ -4,6 +4,7 @@ const FILL_PATH = `${CHART_PATH} L240 88 L0 88 Z`
 
 export const MoodChartSvg = () => (
     <svg
+        aria-hidden={'true'}
         viewBox={'0 0 240 88'}
         className={'block h-22 w-full'}
         preserveAspectRatio={'none'}

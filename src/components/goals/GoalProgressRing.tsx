@@ -15,6 +15,7 @@ export const GoalProgressRing = ({
 
     return (
         <svg
+            aria-hidden={'true'}
             width={size}
             height={size}
             style={{ transform: 'rotate(-90deg)' }}

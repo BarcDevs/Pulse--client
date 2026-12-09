@@ -105,7 +105,9 @@ describe(
                             firstName: 'John',
                             lastName: 'Doe',
                             email: 'john@example.com',
-                            password: 'Test@1234'
+                            password: 'Test@1234',
+                            acceptTerms: true,
+                            termsVersion: 'terms:2026-04-28;privacy:2026-12-09'
                         }
                         vi.mocked(api.post)
                             .mockResolvedValueOnce({

@@ -47,5 +47,9 @@ export const footerLegalLinks = [
     {
         titleKey: footerLocales.links.legal.termsOfService,
         href: ROUTES.TERMS
+    },
+    {
+        titleKey: footerLocales.links.legal.accessibility,
+        href: ROUTES.ACCESSIBILITY
     }
 ]

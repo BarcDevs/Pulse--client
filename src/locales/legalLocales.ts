@@ -1,7 +1,8 @@
 export const legalLocales = {
     tabs: {
         privacy: 'legal.tabs.privacy',
-        terms: 'legal.tabs.terms'
+        terms: 'legal.tabs.terms',
+        accessibility: 'legal.tabs.accessibility'
     },
     common: {
         backLabel: 'legal.common.backLabel',

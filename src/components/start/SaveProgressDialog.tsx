@@ -15,9 +15,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { AuthForm } from '@/components/form/AuthForm'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { TextButton } from '@/components/shared/buttons/TextButton'
+import { RichText } from '@/components/shared/content/RichText'
 
 import { isConflictError } from '@/utils/error'
 
+import { TERMS_ACCEPTANCE_VERSION } from '@/constants/legal'
 import {
     authQueryKeys,
     checkInQueryKeys
@@ -75,7 +77,11 @@ export const SaveProgressDialog = ({
                 queryKey: checkInQueryKeys.all
             })
             try {
-                const { user } = await upgradeGuest(data)
+                const { user } = await upgradeGuest({
+                    ...data,
+                    acceptTerms: true,
+                    termsVersion: TERMS_ACCEPTANCE_VERSION
+                })
                 queryClient.setQueryData(authQueryKeys.getMe, user)
                 onOpenChangeAction(false)
                 router.push(ROUTES.DASHBOARD)
@@ -116,6 +122,9 @@ export const SaveProgressDialog = ({
                 error={error && <SaveErrorMessage kind={error}/>}
             />
             <GoogleSignupButton/>
+            <p className={'mt-3 text-center text-xs text-muted-foreground'}>
+                <RichText text={t(startLocales.save.consentNotice)}/>
+            </p>
             <TextButton
                 type={'button'}
                 tone={'muted'}

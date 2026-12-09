@@ -7,17 +7,19 @@ import { cn } from '@/lib/utils'
 type IconProps = {
     name: string
     size: number
+    alt?: string
     className?: ClassName
 }
 
 export const Icon = ({
     name,
     size,
+    alt = 'icon',
     className
 }: IconProps) => (
     <Image
         src={`/assets/icons/${name}.svg`}
-        alt={name}
+        alt={alt}
         width={size}
         height={size}
         loading={'eager'}
