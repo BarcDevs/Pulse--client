@@ -25,6 +25,7 @@ const SignupPage = () => {
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [termsAccepted, setTermsAccepted] = useState(false)
+    const [remindersAccepted, setRemindersAccepted] = useState(false)
 
     const { user } = useGetMe()
 
@@ -43,6 +44,7 @@ const SignupPage = () => {
             email: userData.email,
             password: userData.password,
             acceptTerms: userData.acceptTerms,
+            acceptReminderEmails: userData.acceptReminderEmails,
             ...LEGAL_VERSIONS
         })
         setError(err)
@@ -62,10 +64,12 @@ const SignupPage = () => {
                 isLoading={isLoading}
                 error={error}
                 onAcceptTermsChange={setTermsAccepted}
+                onAcceptRemindersChange={setRemindersAccepted}
             />
 
             <GoogleLoginButton
                 legalVersions={LEGAL_VERSIONS}
+                acceptReminderEmails={remindersAccepted}
                 disabled={!termsAccepted}
             />
         </AuthCard>

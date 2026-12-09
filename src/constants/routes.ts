@@ -29,6 +29,7 @@ export const ROUTES = {
     PRIVACY: '/privacy',
     TERMS: '/terms',
     ACCESSIBILITY: '/accessibility',
+    UNSUBSCRIBE: '/unsubscribe',
     loginWithRedirect: (redirect: string) =>
         `/login?redirect=${encodeURIComponent(redirect)}`,
     communityPost: (postId: string) =>

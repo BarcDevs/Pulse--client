@@ -105,7 +105,8 @@ export const initiateLogout = async (
 
 export const redirectToGoogleAuth = async (
     redirect?: string | null,
-    legalVersions?: LegalVersionsType
+    legalVersions?: LegalVersionsType,
+    acceptReminderEmails = false
 ) => {
     const url = new URL(
         `/api/${config.serverApiVersion}/auth/google`,
@@ -116,6 +117,8 @@ export const redirectToGoogleAuth = async (
     if (legalVersions) {
         url.searchParams.set('terms', legalVersions.termsVersion)
         url.searchParams.set('privacy', legalVersions.privacyVersion)
+        if (acceptReminderEmails)
+            url.searchParams.set('reminders', 'true')
     }
     window.location.href = url.toString()
 }

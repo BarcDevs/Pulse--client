@@ -43,7 +43,25 @@
       "loginText": "Already have an account?",
       "loginLink": "Sign in",
       "passwordDescription": "At least 8 characters, with an uppercase letter, a lowercase letter and a number",
-      "acceptTerms": "I accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>, and I consent to processing of my recovery data, including health information, also by AI providers"
+      "acceptTerms": "I accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>, and I consent to processing of my recovery data, including health information, also by AI providers",
+      "acceptReminderEmails": "I agree to receive reminder emails from Pulse, such as a check-in reminder. I can unsubscribe at any time with the link in the email"
+    },
+    "termsGate": {
+      "title": "Accept the terms and privacy policy",
+      "description": "To keep using Pulse you need to accept the terms and the privacy policy, even if you accepted them before.",
+      "accept": "Accept and continue",
+      "accepting": "Saving...",
+      "logout": "Log out",
+      "failed": "We could not save your acceptance. Please try again."
+    },
+    "unsubscribe": {
+      "title": "Unsubscribe from reminder emails",
+      "description": "Pressing the button stops Pulse reminder emails to this address. You can agree to receive them again at any time.",
+      "button": "Unsubscribe from reminders",
+      "removing": "Unsubscribing...",
+      "done": "You are unsubscribed. We will not send you reminder emails any more.",
+      "failed": "The link is not valid or has expired. You can reach us through support.",
+      "missing": "The unsubscribe link is missing. Use the link in the email."
     },
     "forgotPassword": {
       "title": "Reset your password",
@@ -2059,7 +2077,6 @@
       "later": "Not now",
       "emailTaken": "This email already has an account. <link>Log in</link> instead.",
       "limitReached": "You have used the free check-ins. Create an account to continue.",
-      "consentNotice": "By continuing I accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>, and I consent to processing of my recovery data, including health information, also by AI providers",
       "error": "Something went wrong. Please try again."
     }
   }

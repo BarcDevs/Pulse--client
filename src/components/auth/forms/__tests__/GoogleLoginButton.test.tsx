@@ -53,6 +53,17 @@ describe('GoogleLoginButton', () => {
 
         fireEvent.click(screen.getByRole('button'))
 
-        expect(redirectToGoogleAuth).toHaveBeenCalledWith(undefined, versions)
+        expect(redirectToGoogleAuth).toHaveBeenCalledWith(undefined, versions, false)
+    })
+
+    it('passes the reminder opt-in on', () => {
+        render(<GoogleLoginButton
+            legalVersions={versions}
+            acceptReminderEmails
+        />)
+
+        fireEvent.click(screen.getByRole('button'))
+
+        expect(redirectToGoogleAuth).toHaveBeenCalledWith(undefined, versions, true)
     })
 })

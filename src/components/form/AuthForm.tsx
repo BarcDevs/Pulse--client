@@ -26,6 +26,7 @@ type AuthFormProps = {
     isLoading?: boolean
     error?: ReactNode
     onAcceptTermsChange?: (accepted: boolean) => void
+    onAcceptRemindersChange?: (accepted: boolean) => void
 }
 
 export const AuthForm = ({
@@ -33,7 +34,8 @@ export const AuthForm = ({
     onSuccessAction,
     isLoading = false,
     error,
-    onAcceptTermsChange
+    onAcceptTermsChange,
+    onAcceptRemindersChange
 }: AuthFormProps) => {
     const t = useTranslations()
     const { form, handleSubmit } = useAuthForm({
@@ -44,9 +46,17 @@ export const AuthForm = ({
     const config = authFormConfigs[formType]
     const acceptTerms = form.watch('acceptTerms' as never) as unknown
 
+    const acceptReminders = form.watch(
+        'acceptReminderEmails' as never
+    ) as unknown
+
     useEffect(() => {
         onAcceptTermsChange?.(acceptTerms === true)
     }, [acceptTerms, onAcceptTermsChange])
+
+    useEffect(() => {
+        onAcceptRemindersChange?.(acceptReminders === true)
+    }, [acceptReminders, onAcceptRemindersChange])
 
     return (
         <Form {...form}>

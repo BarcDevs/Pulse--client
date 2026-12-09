@@ -85,6 +85,32 @@ export const upgradeGuest = async (
     return res.data.data
 }
 
+export type AcceptTermsPayload = LegalVersionsType & {
+    acceptTerms: true
+    acceptReminderEmails?: boolean
+}
+
+// For a signed-in user the server flags with needsTermsAcceptance. The CSRF
+// token lives in memory only, so after a reload fetch a fresh one first
+export const acceptTerms = async (
+    payload: AcceptTermsPayload
+): Promise<AuthResponse> => {
+    if (!getCsrfToken())
+        setCsrfToken((await refresh())._csrf)
+    const res = await api.post<Response<AuthResponse>>(
+        ENDPOINTS.auth.acceptTerms,
+        payload
+    )
+    return res.data.data
+}
+
+// Public: the token from the reminder email is the proof
+export const unsubscribeReminders = async (
+    token: string
+): Promise<void> => {
+    await api.post(ENDPOINTS.auth.unsubscribeReminders, { token })
+}
+
 export const getMe = async ():
     Promise<AuthResponse> => {
     const res = await api.get<Response<AuthResponse>>(ENDPOINTS.auth.me)
