@@ -2087,5 +2087,12 @@
       "limitReached": "You have used the free check-ins. Create an account to continue.",
       "error": "Something went wrong. Please try again."
     }
+  },
+  "changelog": {
+    "whatsNew": {
+      "title": "What's new in Pulse",
+      "version": "Version {version}",
+      "close": "Got it"
+    }
   }
 }

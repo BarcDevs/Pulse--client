@@ -2,6 +2,8 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 import bundleAnalyzer from '@next/bundle-analyzer'
 
+import packageJson from './package.json' with { type: 'json' }
+
 const withNextIntl = createNextIntlPlugin('./src/lib/language/request.ts')
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -32,6 +34,11 @@ const SECURITY_HEADERS = [
 const nextConfig = {
     output: 'standalone',
     poweredByHeader: false,
+    // Build version, sent with the what's new request so the server never
+    // shows an entry for a client that is not live yet
+    env: {
+        APP_VERSION: packageJson.version
+    },
     images: {
         unoptimized: true
     },

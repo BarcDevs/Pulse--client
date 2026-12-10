@@ -45,7 +45,9 @@ Any link can carry `?ref=<source>`, `utm_source` and `utm_campaign`, each option
 
 Two more funnel steps are reported with `useRecordReferralEvent` (`POST /referral/events`, once per page load (the server keeps the first time), failures ignored): `saveDialog` when `SaveProgressDialog` opens and `dashboard` when `DashboardPageContent` mounts. The server keeps the first time and ignores users with no referral.
 
-**User Profiles**
+**What's new popup**
+After each release with changes users can see, a small popup (`WhatsNewDialog`, mounted in the root layout) lists them once. `useWhatsNew` calls `GET /changelog/unseen?clientVersion=<build>` once per session, after the terms popup is done; the build version comes from `package.json` through `next.config.mjs` (`env.APP_VERSION`, read in `config.appVersion`), so the server never shows an entry for a client that is not live yet. Several missed versions show together, newest first (at most 5). Closing posts the newest shown version to `POST /changelog/seen`; a failed save only means the popup shows again next visit. Each item comes in Hebrew and English and the popup shows the app's language. New accounts never see entries published before they signed up. The entries are written in the server repo (`src/constants/changelogEntries.ts`), after this repo's `feat` commit bumps the version.
+
 Profiles capture bio, location, timezone, and emerging personalization through health interests and activity preferences. These support improved recommendations and community connection.
 
 **Insights**

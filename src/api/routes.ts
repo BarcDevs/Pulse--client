@@ -75,6 +75,10 @@ export const ENDPOINTS = {
     launchFunnel: {
         open: '/launch-funnel/open'
     },
+    changelog: {
+        unseen: '/changelog/unseen',
+        seen: '/changelog/seen'
+    },
     referral: {
         base: '/referral',
         events: '/referral/events'
