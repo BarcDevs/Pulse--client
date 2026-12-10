@@ -11,5 +11,7 @@ export const DEFAULT_ACTIVITIES = [
     'hobbies',
     'outdoors',
     'mindfulness',
-    'self-care'
+    'self-care',
+    'meditation',
+    'swimming'
 ] as const

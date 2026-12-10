@@ -44,6 +44,9 @@ const nextConfig = {
     },
     experimental: {
         agentUpgrade: 'security',
+        // The /api proxy gives up after 30 s by default, and continuing a chat
+        // in another language can take up to 45 s
+        proxyTimeout: 60_000,
         optimizePackageImports: ['radix-ui']
     },
     async headers() {

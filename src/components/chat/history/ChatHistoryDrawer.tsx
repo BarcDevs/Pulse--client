@@ -6,13 +6,11 @@ import { useTranslations } from 'next-intl'
 
 import {
     ArrowLeft,
-    ArrowRight,
-    Plus
+    ArrowRight
 } from 'lucide-react'
 
 import type { ChatConversation } from '@/types/chat'
 
-import { Button } from '@/components/shared/buttons/Button'
 import { IconButton } from '@/components/shared/buttons/IconButton'
 import {
     Sheet,
@@ -22,6 +20,7 @@ import {
 
 import { chatLocales } from '@/locales/chatLocales'
 
+import { ChatHistoryHeader } from './ChatHistoryHeader'
 import { ChatHistoryList } from './ChatHistoryList'
 
 type ChatHistoryDrawerProps = {
@@ -31,6 +30,7 @@ type ChatHistoryDrawerProps = {
     onNewChatAction: () => void
     onOpenChatAction: (id: string) => void
     onDeleteChatAction: (id: string) => Promise<void>
+    onRenameChatAction: (id: string, title: string) => Promise<void>
 }
 
 const EDGE_TAB_STYLES = 'top-1/2 h-14 w-7 -translate-y-1/2 rounded-s-xl rounded-e-none border-e-0 shadow-md'
@@ -42,7 +42,8 @@ export const ChatHistoryDrawer = ({
     activeConversationId,
     onNewChatAction,
     onOpenChatAction,
-    onDeleteChatAction
+    onDeleteChatAction,
+    onRenameChatAction
 }: ChatHistoryDrawerProps) => {
     const t = useTranslations()
     const [isOpen, setIsOpen] = useState(false)
@@ -85,18 +86,12 @@ export const ChatHistoryDrawer = ({
                     </IconButton>
                     <div className={'flex h-full flex-col'}>
                         {conversations.length > 0 && (
-                            <div className={'border-b border-border p-4'}>
-                                <Button
-                                    className={'w-full'}
-                                    onClick={() => {
-                                        onNewChatAction()
-                                        setIsOpen(false)
-                                    }}
-                                >
-                                    <Plus className={'size-3.5'}/>
-                                    {t(chatLocales.sidebar.newChat)}
-                                </Button>
-                            </div>
+                            <ChatHistoryHeader
+                                onNewChatAction={() => {
+                                    onNewChatAction()
+                                    setIsOpen(false)
+                                }}
+                            />
                         )}
                         <ChatHistoryList
                             conversations={conversations}
@@ -111,6 +106,7 @@ export const ChatHistoryDrawer = ({
                                 setIsOpen(false)
                             }}
                             onDeleteChatAction={onDeleteChatAction}
+                            onRenameChatAction={onRenameChatAction}
                         />
                     </div>
                 </SheetContent>

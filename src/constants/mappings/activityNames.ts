@@ -18,6 +18,7 @@ const activityNames: Record<string, ActivityNames> = {
     'mindfulness': { en: 'Mindfulness',          he: 'מיינדפולנס' },
     'meditation':  { en: 'Meditation',           he: 'מדיטציה' },
     'yoga':        { en: 'Yoga',                 he: 'יוגה' },
+    'swimming':    { en: 'Swimming',             he: 'שחייה' },
     'self-care':   { en: 'Self Care',            he: 'טיפוח עצמי' },
     'medical':     { en: 'Medical Appointment',  he: 'פגישה עם רופא' }
 }

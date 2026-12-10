@@ -5,6 +5,13 @@ import { useTranslations } from 'next-intl'
 import { X } from 'lucide-react'
 
 import { IconButton } from '@/components/shared/buttons/IconButton'
+import {
+    Attachment,
+    AttachmentActions,
+    AttachmentContent,
+    AttachmentGroup,
+    AttachmentTitle
+} from '@/components/ui/attachment'
 
 import { chatLocales } from '@/locales/chatLocales'
 
@@ -20,29 +27,34 @@ export const AttachmentList = ({
     const t = useTranslations()
 
     return (
-        <ul className={'mb-3 flex flex-wrap gap-2'}>
+        <AttachmentGroup className={'mb-3 flex-wrap gap-2'}>
             {files.map((file, index) => (
-                <li
+                <Attachment
                     key={`${file.name}-${file.size}-${index}`}
-                    className={'flex items-center gap-1 rounded-full border border-border bg-card py-1 ps-3 pe-1 text-xs text-foreground'}
+                    size={'xs'}
+                    className={'min-w-0'}
                 >
-                    <span className={'max-w-40 truncate'}>
-                        {file.name}
-                    </span>
-                    <IconButton
-                        type={'button'}
-                        size={'xs'}
-                        round
-                        aria-label={t(
-                            chatLocales.attach.remove,
-                            { name: file.name }
-                        )}
-                        onClick={() => onRemove(index)}
-                    >
-                        <X className={'size-3'}/>
-                    </IconButton>
-                </li>
+                    <AttachmentContent>
+                        <AttachmentTitle className={'max-w-40'}>
+                            {file.name}
+                        </AttachmentTitle>
+                    </AttachmentContent>
+                    <AttachmentActions className={'pe-1'}>
+                        <IconButton
+                            type={'button'}
+                            size={'xs'}
+                            round
+                            aria-label={t(
+                                chatLocales.attach.remove,
+                                { name: file.name }
+                            )}
+                            onClick={() => onRemove(index)}
+                        >
+                            <X className={'size-3'}/>
+                        </IconButton>
+                    </AttachmentActions>
+                </Attachment>
             ))}
-        </ul>
+        </AttachmentGroup>
     )
 }

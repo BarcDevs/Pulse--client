@@ -4,6 +4,7 @@ export const chatLocales = {
     pageSubtitle: 'chat.pageSubtitle',
     badge: 'chat.badge',
     suggestedForYou: 'chat.suggestedForYou',
+    scrollToLatest: 'chat.scrollToLatest',
     characterCount: 'chat.characterCount',
     limitReached: 'chat.limitReached',
     welcome: {
@@ -29,6 +30,13 @@ export const chatLocales = {
         suggestions: 'chat.messages.suggestions',
         aiResponse2: 'chat.messages.aiResponse2'
     },
+    languageNotice: {
+        text: 'chat.languageNotice.text',
+        continue: 'chat.languageNotice.continue'
+    },
+    summary: {
+        title: 'chat.summary.title'
+    },
     sidebar: {
         newChat: 'chat.sidebar.newChat',
         historyTitle: 'chat.sidebar.historyTitle',
@@ -39,6 +47,10 @@ export const chatLocales = {
         deleteDescription: 'chat.sidebar.deleteDescription',
         deleteConfirm: 'chat.sidebar.deleteConfirm',
         deleteCancel: 'chat.sidebar.deleteCancel',
+        renameChat: 'chat.sidebar.renameChat',
+        renameTitle: 'chat.sidebar.renameTitle',
+        renameConfirm: 'chat.sidebar.renameConfirm',
+        renameCancel: 'chat.sidebar.renameCancel',
         closeHistory: 'chat.sidebar.closeHistory',
         historyEmptyTitle: 'chat.sidebar.historyEmptyTitle',
         historyEmptyText: 'chat.sidebar.historyEmptyText',

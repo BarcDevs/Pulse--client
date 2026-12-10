@@ -2,6 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 
+import { ChatBubble } from '@/components/shared/chat/ChatBubble'
+import { ChatMessageShell } from '@/components/shared/chat/ChatMessageShell'
+
 import { chatLocales } from '@/locales/chatLocales'
 
 import { MessageAvatar } from './MessageAvatar'
@@ -12,15 +15,15 @@ export const TypingIndicator = () => {
     const t = useTranslations()
 
     return (
-        <div
+        <ChatMessageShell
+            speaker={'assistant'}
+            avatar={<MessageAvatar role={'assistant'}/>}
             role={'status'}
             aria-label={t(chatLocales.messages.typing)}
-            className={'flex flex-row-reverse gap-3'}
         >
-            <MessageAvatar role={'assistant'}/>
-
-            <div
-                className={'flex items-center gap-1 rounded-2xl bg-surface-card px-4 py-3 shadow-sm'}
+            <ChatBubble
+                speaker={'assistant'}
+                className={'flex min-h-9 items-center gap-1 rounded-2xl rounded-se-2xl'}
             >
                 {DOT_DELAYS_MS.map((delay) => (
                     <span
@@ -30,7 +33,7 @@ export const TypingIndicator = () => {
                         style={{ animationDelay: `${delay}ms` }}
                     />
                 ))}
-            </div>
-        </div>
+            </ChatBubble>
+        </ChatMessageShell>
     )
 }

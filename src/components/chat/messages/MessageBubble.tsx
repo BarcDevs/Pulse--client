@@ -4,6 +4,9 @@ import { useTranslations } from 'next-intl'
 
 import { Info } from 'lucide-react'
 
+import { ChatBubble } from '@/components/shared/chat/ChatBubble'
+import { MessageFooter } from '@/components/ui/message'
+
 import { cn } from '@/lib/utils'
 
 import { chatLocales } from '@/locales/chatLocales'
@@ -30,15 +33,12 @@ export const MessageBubble = ({
     const t = useTranslations()
 
     return (
-        <div
-            className={cn(
-                'max-w-[80%] rounded-[14px] px-4 py-3',
-                role === 'user'
-                    ? 'rounded-ss-[4px] bg-primary text-white'
-                    : 'rounded-se-[4px] bg-surface-card text-foreground shadow-sm'
-            )}
-        >
-            <p className={'whitespace-pre-wrap text-sm leading-relaxed'}>
+        <ChatBubble speaker={role}>
+            {/* The text keeps its own direction, whatever the interface language is */}
+            <p
+                dir={'auto'}
+                className={'whitespace-pre-wrap'}
+            >
                 {content}
             </p>
 
@@ -59,9 +59,9 @@ export const MessageBubble = ({
                 </p>
             )}
 
-            <p
+            <MessageFooter
                 className={cn(
-                    'mt-2 text-xs uppercase tracking-wide',
+                    'mt-2 block px-0 font-normal uppercase tracking-wide',
                     role === 'user'
                         ? 'text-white/70'
                         : 'text-muted-foreground'
@@ -72,7 +72,7 @@ export const MessageBubble = ({
                     : t(chatLocales.messages.youLabel)}
                 {' • '}
                 {timestamp}
-            </p>
-        </div>
+            </MessageFooter>
+        </ChatBubble>
     )
 }
