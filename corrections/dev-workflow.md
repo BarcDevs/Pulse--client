@@ -22,3 +22,11 @@ a lesson in this topic — not routinely.
 **Lesson:** skip the post-change graphify step when the session runs in the cloud; mention it only if asked. Do not list it as an open item.
 
 **Source:** user: "גרפיפיי זה עניין לוקאלי זה לא אמור להתבצע על הענן".
+
+## 10/12/2026 — Merge and cherry-pick in my own worktree, not a shared one
+
+**Correct fact:** When I bring a feature into development, I do the merge, cherry-pick and conflict work in a new worktree of my own (a new branch from origin/development). I never do it in a worktree that already holds development or belongs to another session (such as pulse--client.wt/chat-panel-flag). After the checks pass, the only thing done in the worktree that holds development is a --ff-only.
+
+**Lesson:** I started a merge and a cherry-pick inside chat-panel-flag, which holds development and could belong to another session, and left it in conflict until Bar asked "למה אתה לא בוורקטרי נפרד?". Conflicts in a shared worktree block whoever works there.
+
+**Source:** Bar, 2026-12-10, in chat
