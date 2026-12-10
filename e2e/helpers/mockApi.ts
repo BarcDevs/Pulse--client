@@ -38,6 +38,14 @@ export const mockApiFallback = async (page: Page) => {
             body: ok(null)
         })
     )
+    // A list endpoint the root layout reads on every page: null would crash it
+    await page.route('**/api/*/changelog/unseen**', (route) =>
+        route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: ok([])
+        })
+    )
 }
 
 export const mockAuth = async (page: Page) => {

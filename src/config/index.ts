@@ -6,6 +6,7 @@ type Config = {
     serverApiVersion: string
     loginDuration: number
     isDev: boolean
+    appVersion: string
 
     communityDraftTtl: number
     communityDraftTtlMinutes: number
@@ -30,6 +31,7 @@ const config: Config = {
     appDomain: process.env.NEXT_PUBLIC_APP_DOMAIN || 'https://pulse.app',
     serverApiVersion: requiredEnv(process.env.NEXT_PUBLIC_SERVER_API_VERSION),
     isDev: process.env.NODE_ENV === 'development',
+    appVersion: process.env.APP_VERSION || '0.0.0',
     loginDuration: 7 * dayInMs,
     communityDraftTtlMinutes: 5,
     get communityDraftTtl() {
