@@ -105,3 +105,5 @@ Releases, deploys and tooling that only runs on the owner's machine.
 | 30/11/2026 | A held release needs a manual Deploy re-run; `ship-ok` alone does not deploy |
 | 30/11/2026 | graphify is local-only; do not run `graphify update` in cloud sessions |
 | 10/12/2026 | Merge and cherry-pick in my own worktree, not a shared one |
+| 10/12/2026 | Add the ship-ok label yourself in interactive sessions without asking |
+| 10/12/2026 | Asked Bar for ship-ok instead of adding it myself |
