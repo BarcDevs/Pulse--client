@@ -1,9 +1,12 @@
 'use client'
 
+import {
+    type ReactNode,
+    useEffect
+} from 'react'
+
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-
-import type { ReactNode } from 'react'
 
 import { AuthFormType } from '@/types/forms'
 import { SetState } from '@/types/react'
@@ -22,13 +25,17 @@ type AuthFormProps = {
     onSuccessAction: SetState<any>
     isLoading?: boolean
     error?: ReactNode
+    onAcceptTermsChange?: (accepted: boolean) => void
+    onAcceptRemindersChange?: (accepted: boolean) => void
 }
 
 export const AuthForm = ({
     formType,
     onSuccessAction,
     isLoading = false,
-    error
+    error,
+    onAcceptTermsChange,
+    onAcceptRemindersChange
 }: AuthFormProps) => {
     const t = useTranslations()
     const { form, handleSubmit } = useAuthForm({
@@ -37,6 +44,19 @@ export const AuthForm = ({
     })
 
     const config = authFormConfigs[formType]
+    const acceptTerms = form.watch('acceptTerms' as never) as unknown
+
+    const acceptReminders = form.watch(
+        'acceptReminderEmails' as never
+    ) as unknown
+
+    useEffect(() => {
+        onAcceptTermsChange?.(acceptTerms === true)
+    }, [acceptTerms, onAcceptTermsChange])
+
+    useEffect(() => {
+        onAcceptRemindersChange?.(acceptReminders === true)
+    }, [acceptReminders, onAcceptRemindersChange])
 
     return (
         <Form {...form}>

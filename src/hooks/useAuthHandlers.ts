@@ -18,13 +18,13 @@ import { ROUTES } from '@/constants/routes'
 
 import { useAuth } from '@/context/AuthContext'
 
+import type { SignupPayload } from '@/api/auth'
 import {
     login,
     logout,
     signup
 } from '@/api/auth'
 import type { LoginSchema } from '@/validations/forms/loginSchema'
-import type { SignupSchema } from '@/validations/forms/signupSchema'
 
 export const useAuthHandlers = () => {
     const {
@@ -89,10 +89,7 @@ export const useAuthHandlers = () => {
     }
 
     const handleSignup = async (
-        userData: Omit<
-            SignupSchema,
-            'confirmPassword' | 'acceptTerms'
-        >
+        userData: SignupPayload
     ): Promise<string | null> => {
         setIsLoading(true)
         try {

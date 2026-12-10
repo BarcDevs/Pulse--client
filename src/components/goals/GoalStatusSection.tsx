@@ -6,6 +6,7 @@ import { ChevronDown, PlusCircle } from 'lucide-react'
 
 import { Goal, GoalStatus } from '@/types/goals'
 
+import { TileButton } from '@/components/shared/buttons/TileButton'
 import { FoldablePanel } from '@/components/shared/content/FoldablePanel'
 import {
     AccordionItem,
@@ -71,20 +72,25 @@ export const GoalStatusSection = ({
                         />
                     ))}
                     {isActive && (
-                        <div
+                        <TileButton
+                            type={'button'}
+                            outlined
                             onClick={onCreateAction}
-                            className={'border-2 border-dashed border-outline-variant bg-transparent p-6 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:bg-white/50 transition-colors group'}
+                            className={'border-2 border-dashed border-outline-variant bg-transparent font-normal justify-center hover:bg-white/50 transition-colors group'}
                         >
-                            <div className={'w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-4 group-hover:scale-110 transition-transform'}>
-                                <PlusCircle className={'w-6 h-6 text-outline'} />
-                            </div>
-                            <p className={'font-headline font-bold text-on-surface-variant'}>
+                            <span className={'w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-4 group-hover:scale-110 transition-transform'}>
+                                <PlusCircle
+                                    aria-hidden={'true'}
+                                    className={'w-6 h-6 text-outline'}
+                                />
+                            </span>
+                            <span className={'font-headline font-bold text-on-surface-variant'}>
                                 {t(goalsLocales.overview.addGoalPlaceholder)}
-                            </p>
-                            <p className={'text-xs text-outline mt-1'}>
+                            </span>
+                            <span className={'text-xs text-outline mt-1'}>
                                 {t(goalsLocales.overview.addGoalSubtitle)}
-                            </p>
-                        </div>
+                            </span>
+                        </TileButton>
                     )}
                 </div>
             </FoldablePanel>

@@ -43,7 +43,25 @@
       "loginText": "Already have an account?",
       "loginLink": "Sign in",
       "passwordDescription": "At least 8 characters, with an uppercase letter, a lowercase letter and a number",
-      "acceptTerms": "By signing up, I accept the <terms>Terms of Service</terms>"
+      "acceptTerms": "I accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>, and I consent to processing of my recovery data, including health information, also by AI providers",
+      "acceptReminderEmails": "I agree to receive reminder emails from Pulse, such as a check-in reminder. I can unsubscribe at any time with the link in the email"
+    },
+    "termsGate": {
+      "title": "Accept the terms and privacy policy",
+      "description": "To keep using Pulse you need to accept the terms and the privacy policy, even if you accepted them before.",
+      "accept": "Accept and continue",
+      "accepting": "Saving...",
+      "logout": "Log out",
+      "failed": "We could not save your acceptance. Please try again."
+    },
+    "unsubscribe": {
+      "title": "Unsubscribe from reminder emails",
+      "description": "Pressing the button stops Pulse reminder emails to this address. You can agree to receive them again at any time.",
+      "button": "Unsubscribe from reminders",
+      "removing": "Unsubscribing...",
+      "done": "You are unsubscribed. We will not send you reminder emails any more.",
+      "failed": "The link is not valid or has expired. You can reach us through support.",
+      "missing": "The unsubscribe link is missing. Use the link in the email."
     },
     "forgotPassword": {
       "title": "Reset your password",
@@ -1099,7 +1117,8 @@
         },
         "legal": {
           "privacyPolicy": "Privacy Policy",
-          "termsOfService": "Terms of Service"
+          "termsOfService": "Terms of Service",
+          "accessibility": "Accessibility Statement"
         },
         "support": {
           "helpCenter": "Help Center",
@@ -1512,10 +1531,27 @@
       }
     }
   },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "menu": {
+      "open": "Accessibility menu",
+      "title": "Accessibility adjustments",
+      "textSize": "Text size",
+      "increaseText": "Increase text size",
+      "decreaseText": "Decrease text size",
+      "highContrast": "High contrast",
+      "grayscale": "Grayscale",
+      "highlightLinks": "Highlight links",
+      "stopAnimations": "Stop animations",
+      "reset": "Reset adjustments",
+      "statement": "Accessibility statement"
+    }
+  },
   "legal": {
     "tabs": {
       "privacy": "Privacy",
-      "terms": "Terms"
+      "terms": "Terms",
+      "accessibility": "Accessibility"
     },
     "common": {
       "backLabel": "Back",
@@ -1548,6 +1584,32 @@
           ]
         },
         {
+          "title": "Who is responsible for your data",
+          "body": [
+            "Pulse is operated by Bar, who is also responsible for privacy protection. For privacy questions, write to {supportEmail}.",
+            {
+              "list": [
+                {
+                  "label": "Consent",
+                  "text": "We process your information on the basis of your consent, which you give when you sign up."
+                },
+                {
+                  "label": "Is providing data mandatory?",
+                  "text": "There is no legal duty to provide data. An email address and password are required to create an account, and without them the service cannot be used. The recovery information you enter is given voluntarily."
+                },
+                {
+                  "label": "Sensitive data",
+                  "text": "Data about mood, pain and thoughts is sensitive information about your health. We process it only to provide the service and we limit access to it."
+                },
+                {
+                  "label": "Transfer outside Israel",
+                  "text": "Data is stored on AWS servers in Europe. Texts for insights and forum search may be processed by AI providers (AWS Bedrock and Google) that operate outside Israel."
+                }
+              ]
+            }
+          ]
+        },
+        {
           "title": "Information we collect",
           "body": [
             "We collect a few categories of information to provide Pulse:",
@@ -1567,6 +1629,21 @@
                   "Recovery data",
                   "Mood, pain, energy, activities, reflections, goals",
                   "Track your recovery and personalize your experience"
+                ],
+                [
+                  "Community content",
+                  "Posts and replies you write, profile picture and bio",
+                  "Running the forum and showing your content to community members"
+                ],
+                [
+                  "AI-generated insights",
+                  "Summaries and notes created from your recent check-ins",
+                  "Show you personal insights"
+                ],
+                [
+                  "Guest account",
+                  "Check-ins saved in a temporary account",
+                  "Let you try Pulse before signing up"
                 ],
                 [
                   "Technical data",
@@ -1616,6 +1693,10 @@
                 [
                   "Install prompt (local storage)",
                   "Remembers that you dismissed the install Pulse prompt so it does not keep reappearing"
+                ],
+                [
+                  "Accessibility settings (local storage)",
+                  "Remember the adjustments you chose in the accessibility menu, such as text size and contrast"
                 ]
               ]
             },
@@ -1723,8 +1804,24 @@
                   "text": "Request deletion of your account and associated personal information. Your posts are deleted with it. Replies you left on other people's posts stay, shown as \"Deleted user\" without your name or picture, but the text you wrote is kept as written."
                 },
                 {
+                  "label": "Correction and objection",
+                  "text": "Ask us to correct wrong information, or object to a particular use of your data."
+                },
+                {
+                  "label": "Withdraw consent",
+                  "text": "You can withdraw consent at any time by deleting your account or contacting us. Withdrawing does not affect processing done before."
+                },
+                {
+                  "label": "Record of acceptance",
+                  "text": "When you accept the Terms of Service and the Privacy Policy we keep the time of acceptance and the dates of the versions you accepted. If we update them, we may ask you to accept again."
+                },
+                {
+                  "label": "Reminder emails",
+                  "text": "Reminder emails, such as a check-in reminder, are sent only to people who agreed in a separate box that is not ticked in advance. Every such email has an unsubscribe link, and it takes effect at once. You can agree again at any time."
+                },
+                {
                   "label": "Questions",
-                  "text": "<contact>Contact us</contact> anytime if you have questions about your privacy."
+                  "text": "<contact>Contact us</contact> anytime if you have questions about your privacy. We reply within 30 days."
                 }
               ]
             }
@@ -1748,6 +1845,106 @@
           "title": "Updates to this policy",
           "body": [
             "We may update this Privacy Policy from time to time. If we make significant changes, we will notify you through the app or by email when appropriate. The latest version will always be available on this page."
+          ]
+        }
+      ]
+    },
+    "accessibility": {
+      "kicker": "Accessibility statement",
+      "title": "Pulse is for everyone.",
+      "subtitle": "We work so that every person, including people with disabilities, can use the service independently and with dignity.",
+      "sections": [
+        {
+          "title": "Our commitment",
+          "body": [
+            "Pulse supports people through recovery. Not everyone who uses it is at their best, so we treat accessibility as part of the service itself, not an add-on.",
+            {
+              "callout": "Having trouble using Pulse? Write or call us and we will deal with it. Details are under \"Accessibility coordinator\"."
+            }
+          ]
+        },
+        {
+          "title": "The standard we aim for",
+          "body": [
+            "We work to meet Israeli Standard 5568, based on WCAG 2.0 level AA, and the Equal Rights for Persons with Disabilities (Accessibility Adjustments for Service) Regulations, 2013.",
+            "Conformance is checked mainly through internal reviews and automated tools. A full external accessibility audit has not yet been done."
+          ]
+        },
+        {
+          "title": "Adjustments made",
+          "body": [
+            {
+              "list": [
+                {
+                  "label": "Accessibility menu",
+                  "text": "An accessibility button is available on every page. It lets you enlarge text, turn on high contrast or grayscale, highlight links and stop animations."
+                },
+                {
+                  "label": "Keyboard navigation",
+                  "text": "You can move between all controls with the Tab key and activate them with Enter or Space. A \"Skip to main content\" link appears at the start of each page, and a visible focus outline shows where you are."
+                },
+                {
+                  "label": "Hebrew and right-to-left",
+                  "text": "The site declares its language and direction so screen readers read it correctly."
+                },
+                {
+                  "label": "Alternative text",
+                  "text": "Meaningful images have alternative text. Decorative images are marked so screen readers skip them."
+                },
+                {
+                  "label": "Color contrast",
+                  "text": "Text and button colors are chosen for a contrast ratio of at least 4.5:1."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Known limitations",
+          "body": [
+            "We keep improving the site. Accessibility may be partial in these places:",
+            {
+              "list": [
+                {
+                  "text": "Charts on the progress and insights pages. Rely on the written summary next to them."
+                },
+                {
+                  "text": "Content written by users in the forum, such as posts, replies and profile pictures, whose accessibility we do not control."
+                },
+                {
+                  "text": "The PDF versions of the privacy policy and terms. The same content is available on the site pages in an accessible format."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Accessibility coordinator",
+          "body": [
+            "For questions, reports and requests for an adjustment, contact the accessibility coordinator:",
+            {
+              "list": [
+                {
+                  "label": "Name",
+                  "text": "{coordinatorName}"
+                },
+                {
+                  "label": "Phone",
+                  "text": "{coordinatorPhone}"
+                },
+                {
+                  "label": "Email",
+                  "text": "{supportEmail}"
+                }
+              ]
+            },
+            "Please include the page address, the problem and the assistive technology you use. We will reply as soon as we can and work to fix the problem."
+          ]
+        },
+        {
+          "title": "Updates to this statement",
+          "body": [
+            "This statement was last updated on the date shown at the top of the page. We will update it when the site's accessibility changes."
           ]
         }
       ]

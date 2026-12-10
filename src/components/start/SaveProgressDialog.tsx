@@ -20,6 +20,7 @@ import { useRecordReferralEvent } from '@/hooks/useRecordReferralEvent'
 
 import { isConflictError } from '@/utils/error'
 
+import { LEGAL_VERSIONS } from '@/constants/legal'
 import {
     authQueryKeys,
     checkInQueryKeys
@@ -53,6 +54,8 @@ export const SaveProgressDialog = ({
     const router = useRouter()
     const queryClient = useQueryClient()
     const [error, setError] = useState<SaveErrorKind | null>(null)
+    const [termsAccepted, setTermsAccepted] = useState(false)
+    const [remindersAccepted, setRemindersAccepted] = useState(false)
     const [isOpen, setOptimisticOpen] = useOptimistic(open)
     const isUpgradingRef = useRef(false)
     const descriptionKey = isAutoPrompt
@@ -78,7 +81,11 @@ export const SaveProgressDialog = ({
                 queryKey: checkInQueryKeys.all
             })
             try {
-                const { user } = await upgradeGuest(data)
+                const { user } = await upgradeGuest({
+                    ...data,
+                    acceptTerms: true,
+                    ...LEGAL_VERSIONS
+                })
                 queryClient.setQueryData(authQueryKeys.getMe, user)
                 onOpenChangeAction(false)
                 router.push(ROUTES.DASHBOARD)
@@ -117,8 +124,13 @@ export const SaveProgressDialog = ({
                 formType={'upgradeGuest'}
                 onSuccessAction={handleUpgrade}
                 error={error && <SaveErrorMessage kind={error}/>}
+                onAcceptTermsChange={setTermsAccepted}
+                onAcceptRemindersChange={setRemindersAccepted}
             />
-            <GoogleSignupButton/>
+            <GoogleSignupButton
+                disabled={!termsAccepted}
+                acceptReminderEmails={remindersAccepted}
+            />
             <TextButton
                 type={'button'}
                 tone={'muted'}

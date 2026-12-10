@@ -155,6 +155,7 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
+        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)
@@ -168,6 +169,7 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
+        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page.getByText('This email already has an account')).toBeVisible()
@@ -182,6 +184,7 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
+        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
         await page.getByRole('link', { name: 'Log in' }).click()
 
@@ -199,6 +202,7 @@ test.describe('Guest mode', () => {
         await page.goto('/start')
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
+        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('guest-google').click()
 
         await expect(page).toHaveURL(/\/auth\/google/)
@@ -242,6 +246,7 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
+        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)

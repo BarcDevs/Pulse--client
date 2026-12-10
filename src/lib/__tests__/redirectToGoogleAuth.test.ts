@@ -50,6 +50,30 @@ describe('redirectToGoogleAuth', () => {
             .toBe('/community/post/123')
     })
 
+    it('sends both legal versions as separate params', async () => {
+        await redirectToGoogleAuth(null, {
+            termsVersion: '2026-04-28',
+            privacyVersion: '2026-12-09'
+        })
+
+        const { searchParams } = redirectedTo()
+        expect(searchParams.get('terms')).toBe('2026-04-28')
+        expect(searchParams.get('privacy')).toBe('2026-12-09')
+    })
+
+    it('adds reminders=true only when the opt-in is ticked', async () => {
+        const versions = {
+            termsVersion: '2026-04-28',
+            privacyVersion: '2026-12-09'
+        }
+
+        await redirectToGoogleAuth(null, versions, true)
+        expect(redirectedTo().searchParams.get('reminders')).toBe('true')
+
+        await redirectToGoogleAuth(null, versions)
+        expect(redirectedTo().searchParams.has('reminders')).toBe(false)
+    })
+
     it('sends no redirect when none is given', async () => {
         await redirectToGoogleAuth()
 

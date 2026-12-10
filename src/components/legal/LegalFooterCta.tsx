@@ -10,7 +10,7 @@ import { appSettings } from '@/config/appSettings'
 import { legalLocales } from '@/locales/legalLocales'
 
 type LegalFooterCtaProps = {
-    pdfHref: string
+    pdfHref?: string
 }
 
 export const LegalFooterCta = ({ pdfHref }: LegalFooterCtaProps) => {
@@ -40,17 +40,19 @@ export const LegalFooterCta = ({ pdfHref }: LegalFooterCtaProps) => {
                         </a>
                     </Button>
                 )}
-                <Button
-                    asChild
-                    variant={'secondary'}
-                >
-                    <a
-                        href={pdfHref}
-                        download
+                {pdfHref && (
+                    <Button
+                        asChild
+                        variant={'secondary'}
                     >
-                        {t(legalLocales.common.footerCta.downloadPdf)}
-                    </a>
-                </Button>
+                        <a
+                            href={pdfHref}
+                            download
+                        >
+                            {t(legalLocales.common.footerCta.downloadPdf)}
+                        </a>
+                    </Button>
+                )}
             </div>
         </div>
     )

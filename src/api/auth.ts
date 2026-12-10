@@ -1,4 +1,5 @@
 import type { AuthResponse } from '@/types/auth'
+import type { LegalVersionsType } from '@/types/legal'
 import type { Response } from '@/types/responses'
 import type { Role } from '@/types/user'
 
@@ -34,9 +35,12 @@ export const login = async (
     return res.data.data
 }
 
-export const signup = async (userData: Omit<
-    SignupSchema, 'confirmPassword' | 'acceptTerms'
->): Promise<AuthResponse> => {
+export type SignupPayload = Omit<SignupSchema, 'confirmPassword'>
+    & LegalVersionsType
+
+export const signup = async (
+    userData: SignupPayload
+): Promise<AuthResponse> => {
     const res = await api.post<Response<AuthResponse>>(
         ENDPOINTS.auth.signup,
         userData
@@ -60,8 +64,12 @@ export const createGuest = async ():
 // ask the idempotent guest endpoint for a fresh one first. A 201 there means
 // the guest cookie was gone and a new, empty guest was made, so stop instead
 // of upgrading the wrong account
+export type UpgradeGuestPayload = UpgradeGuestSchema & {
+    acceptTerms: true
+} & LegalVersionsType
+
 export const upgradeGuest = async (
-    credentials: UpgradeGuestSchema
+    credentials: UpgradeGuestPayload
 ): Promise<AuthResponse> => {
     if (!getCsrfToken()) {
         const guest = await api.post<Response<AuthResponse>>(
@@ -75,6 +83,32 @@ export const upgradeGuest = async (
         credentials
     )
     return res.data.data
+}
+
+export type AcceptTermsPayload = LegalVersionsType & {
+    acceptTerms: true
+    acceptReminderEmails?: boolean
+}
+
+// For a signed-in user the server flags with needsTermsAcceptance. The CSRF
+// token lives in memory only, so after a reload fetch a fresh one first
+export const acceptTerms = async (
+    payload: AcceptTermsPayload
+): Promise<AuthResponse> => {
+    if (!getCsrfToken())
+        setCsrfToken((await refresh())._csrf)
+    const res = await api.post<Response<AuthResponse>>(
+        ENDPOINTS.auth.acceptTerms,
+        payload
+    )
+    return res.data.data
+}
+
+// Public: the token from the reminder email is the proof
+export const unsubscribeReminders = async (
+    token: string
+): Promise<void> => {
+    await api.post(ENDPOINTS.auth.unsubscribeReminders, { token })
 }
 
 export const getMe = async ():

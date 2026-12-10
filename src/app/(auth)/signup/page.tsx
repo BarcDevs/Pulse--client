@@ -12,6 +12,7 @@ import { AuthForm } from '@/components/form/AuthForm'
 import { useGetMe } from '@/hooks/queries/useGetMe'
 import { useAuthHandlers } from '@/hooks/useAuthHandlers'
 
+import { LEGAL_VERSIONS } from '@/constants/legal'
 import { ROUTES } from '@/constants/routes'
 
 import { authLocales } from '@/locales/authLocales'
@@ -23,6 +24,8 @@ const SignupPage = () => {
     const router = useRouter()
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [termsAccepted, setTermsAccepted] = useState(false)
+    const [remindersAccepted, setRemindersAccepted] = useState(false)
 
     const { user } = useGetMe()
 
@@ -35,12 +38,14 @@ const SignupPage = () => {
     ) => {
         setIsLoading(true)
         setError(null)
-        // The terms tick only gates the form, the server is not told
         const err = await handleSignup({
             firstName: userData.firstName,
             lastName: userData.lastName,
             email: userData.email,
-            password: userData.password
+            password: userData.password,
+            acceptTerms: userData.acceptTerms,
+            acceptReminderEmails: userData.acceptReminderEmails,
+            ...LEGAL_VERSIONS
         })
         setError(err)
         setIsLoading(false)
@@ -58,9 +63,15 @@ const SignupPage = () => {
                 onSuccessAction={handleSignupSuccess}
                 isLoading={isLoading}
                 error={error}
+                onAcceptTermsChange={setTermsAccepted}
+                onAcceptRemindersChange={setRemindersAccepted}
             />
 
-            <GoogleLoginButton/>
+            <GoogleLoginButton
+                legalVersions={LEGAL_VERSIONS}
+                acceptReminderEmails={remindersAccepted}
+                disabled={!termsAccepted}
+            />
         </AuthCard>
     )
 }

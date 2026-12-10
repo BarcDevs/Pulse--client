@@ -23,11 +23,13 @@ import {
 
 import { api } from '@/api'
 import {
+    acceptTerms,
     getMe,
     login,
     logout,
     refresh,
-    signup
+    signup,
+    unsubscribeReminders
 } from '@/api/auth'
 import { ENDPOINTS } from '@/api/routes'
 
@@ -105,7 +107,11 @@ describe(
                             firstName: 'John',
                             lastName: 'Doe',
                             email: 'john@example.com',
-                            password: 'Test@1234'
+                            password: 'Test@1234',
+                            acceptTerms: true,
+                            termsVersion: '2026-04-28',
+                            privacyVersion: '2026-12-09',
+                            acceptReminderEmails: false
                         }
                         vi.mocked(api.post)
                             .mockResolvedValueOnce({
@@ -121,6 +127,50 @@ describe(
                                 ENDPOINTS.auth.signup,
                                 userData
                             )
+                    })
+            })
+
+        // ==================== accept terms and unsubscribe ====================
+        describe(
+            'acceptTerms and unsubscribeReminders',
+            () => {
+                it(
+                    'should POST both versions to /auth/accept-terms',
+                    async () => {
+                        setCsrfToken('token')
+                        const payload = {
+                            acceptTerms: true as const,
+                            termsVersion: '2026-04-28',
+                            privacyVersion: '2026-12-09',
+                            acceptReminderEmails: true
+                        }
+                        vi.mocked(api.post)
+                            .mockResolvedValueOnce({
+                                data: {
+                                    message: 'ok',
+                                    data: { user: {} }
+                                }
+                            })
+
+                        await acceptTerms(payload)
+
+                        expect(api.post).toHaveBeenCalledWith(
+                            ENDPOINTS.auth.acceptTerms,
+                            payload
+                        )
+                    })
+
+                it(
+                    'should POST the token to /auth/reminders/unsubscribe',
+                    async () => {
+                        vi.mocked(api.post).mockResolvedValueOnce({})
+
+                        await unsubscribeReminders('abc')
+
+                        expect(api.post).toHaveBeenCalledWith(
+                            ENDPOINTS.auth.unsubscribeReminders,
+                            { token: 'abc' }
+                        )
                     })
             })
 
