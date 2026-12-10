@@ -13,6 +13,8 @@ export type ChatMessage = {
     suggestions?: string[] | null
     // true when the fallback model wrote this reply because the main one failed
     fallbackUsed?: boolean
+    // true on the opening message of a chat that continues an older one
+    isSummary?: boolean
     // Client only: the seq of the last socket event folded into this message
     lastSeq?: number
 }
@@ -21,6 +23,8 @@ export type ChatConversation = {
     id: string
     title: string
     updatedAt: string
+    // The language the chat started in; replies stay in it
+    locale?: ChatLocale
 }
 
 export type ChatPage<T> = {

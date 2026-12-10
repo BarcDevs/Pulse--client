@@ -52,6 +52,31 @@ export const fetchChatMessages = async (
     return data.data
 }
 
+export const renameChatConversation = async (
+    conversationId: string,
+    title: string
+): Promise<ChatConversation> => {
+    const { data } = await api.patch<Response<ChatConversation>>(
+        ENDPOINTS.chat.conversation(conversationId),
+        { title }
+    )
+
+    return data.data
+}
+
+// Opens a new chat in the given language, starting from a summary of this one
+export const continueChatConversation = async (
+    conversationId: string,
+    locale: ChatLocale
+): Promise<ChatConversation> => {
+    const { data } = await api.post<Response<ChatConversation>>(
+        ENDPOINTS.chat.continueConversation(conversationId),
+        { locale }
+    )
+
+    return data.data
+}
+
 export const deleteChatConversation = async (
     conversationId: string
 ): Promise<void> => {

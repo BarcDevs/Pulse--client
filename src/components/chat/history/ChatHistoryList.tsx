@@ -9,13 +9,22 @@ import { Plus } from 'lucide-react'
 import type { ChatConversation } from '@/types/chat'
 
 import { Button } from '@/components/shared/buttons/Button'
+import { ChatEmpty } from '@/components/shared/chat/ChatEmpty'
 import { ConfirmationDialog } from '@/components/shared/ConfirmationDialog'
+import {
+    SidebarContent,
+    SidebarGroup,
+    SidebarGroupLabel,
+    SidebarMenu,
+    SidebarMenuItem
+} from '@/components/ui/sidebar'
 
 import { formatChatDate } from '@/lib/chat/formatChatDate'
 
 import { chatLocales } from '@/locales/chatLocales'
 
 import { ChatHistoryItem } from './ChatHistoryItem'
+import { RenameChatDialog } from './RenameChatDialog'
 
 type ChatHistoryListProps = {
     conversations: ChatConversation[]
@@ -24,6 +33,7 @@ type ChatHistoryListProps = {
     onNewChatAction: () => void
     onOpenChatAction: (id: string) => void
     onDeleteChatAction: (id: string) => Promise<void>
+    onRenameChatAction: (id: string, title: string) => Promise<void>
 }
 
 // The history shown in the desktop panel and in the phone/tablet drawer
@@ -33,47 +43,61 @@ export const ChatHistoryList = ({
     activeConversationId,
     onNewChatAction,
     onOpenChatAction,
-    onDeleteChatAction
+    onDeleteChatAction,
+    onRenameChatAction
 }: ChatHistoryListProps) => {
     const t = useTranslations()
     const locale = useLocale()
     const isEmpty = !isLoading && conversations.length === 0
     const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
+    const [renaming, setRenaming] = useState<ChatConversation | null>(null)
 
     return (
-        <div className={'flex-1 overflow-y-auto px-2.5 py-3.5'}>
-            <p className={'label-uppercase px-2 pb-2 text-muted-foreground'}>
-                {t(chatLocales.sidebar.historyTitle)}
-            </p>
-            {isEmpty && (
-                <div className={'flex flex-col items-center gap-3 px-2 py-6 text-center'}>
-                    <p className={'text-sm font-medium text-foreground'}>
-                        {t(chatLocales.sidebar.historyEmptyTitle)}
-                    </p>
-                    <p className={'text-xs text-muted-foreground'}>
-                        {t(chatLocales.sidebar.historyEmptyText)}
-                    </p>
-                    <Button
-                        variant={'secondary'}
-                        size={'sm'}
-                        onClick={onNewChatAction}
+        <SidebarContent className={'px-2.5 py-3.5'}>
+            <SidebarGroup className={'p-0'}>
+                <SidebarGroupLabel className={'label-uppercase h-auto px-2 pb-2 text-muted-foreground'}>
+                    {t(chatLocales.sidebar.historyTitle)}
+                </SidebarGroupLabel>
+                {isEmpty && (
+                    <ChatEmpty
+                        size={'compact'}
+                        title={t(chatLocales.sidebar.historyEmptyTitle)}
+                        text={t(chatLocales.sidebar.historyEmptyText)}
                     >
-                        <Plus className={'size-3.5'}/>
-                        {t(chatLocales.sidebar.newChat)}
-                    </Button>
-                </div>
-            )}
-            {conversations.map((conversation) => (
-                <ChatHistoryItem
-                    key={conversation.id}
-                    title={conversation.title || t(chatLocales.sidebar.untitled)}
-                    date={formatChatDate(conversation.updatedAt, locale)}
-                    isActive={conversation.id === activeConversationId}
-                    deleteLabel={t(chatLocales.sidebar.deleteChat)}
-                    onOpenAction={() => onOpenChatAction(conversation.id)}
-                    onDeleteAction={() => setPendingDeleteId(conversation.id)}
+                        <Button
+                            variant={'secondary'}
+                            size={'sm'}
+                            onClick={onNewChatAction}
+                        >
+                            <Plus className={'size-3.5'}/>
+                            {t(chatLocales.sidebar.newChat)}
+                        </Button>
+                    </ChatEmpty>
+                )}
+                <SidebarMenu className={'gap-0.5'}>
+                    {conversations.map((conversation) => (
+                        <SidebarMenuItem key={conversation.id}>
+                            <ChatHistoryItem
+                                title={conversation.title || t(chatLocales.sidebar.untitled)}
+                                date={formatChatDate(conversation.updatedAt, locale)}
+                                isActive={conversation.id === activeConversationId}
+                                deleteLabel={t(chatLocales.sidebar.deleteChat)}
+                                onOpenAction={() => onOpenChatAction(conversation.id)}
+                                onDeleteAction={() => setPendingDeleteId(conversation.id)}
+                                renameLabel={t(chatLocales.sidebar.renameChat)}
+                                onRenameAction={() => setRenaming(conversation)}
+                            />
+                        </SidebarMenuItem>
+                    ))}
+                </SidebarMenu>
+            </SidebarGroup>
+            {renaming && (
+                <RenameChatDialog
+                    initialTitle={renaming.title}
+                    onCloseAction={() => setRenaming(null)}
+                    onRenameAction={(title) => onRenameChatAction(renaming.id, title)}
                 />
-            ))}
+            )}
             <ConfirmationDialog
                 open={pendingDeleteId !== null}
                 onOpenChangeAction={(isOpen) => {
@@ -89,6 +113,6 @@ export const ChatHistoryList = ({
                         await onDeleteChatAction(pendingDeleteId)
                 }}
             />
-        </div>
+        </SidebarContent>
     )
 }

@@ -102,6 +102,7 @@
     "pageSubtitle": "A space to reflect, ask questions, and feel supported",
     "badge": "Private and supportive",
     "suggestedForYou": "Suggested for you",
+    "scrollToLatest": "Scroll to latest message",
     "characterCount": "{count} / {max}",
     "limitReached": "the longest message you can send",
     "welcome": {
@@ -131,11 +132,22 @@
       ],
       "aiResponse2": "Let's begin with a grounding exercise. It can help bring your attention back to the present moment and create a sense of stability."
     },
+    "languageNotice": {
+      "text": "Spark replies in the language this chat started in.",
+      "continue": "Continue in English"
+    },
+    "summary": {
+      "title": "Continued from your previous chat"
+    },
     "sidebar": {
       "newChat": "New chat",
       "historyTitle": "Chat history",
       "untitled": "New chat",
       "openHistory": "Open chat history",
+      "renameChat": "Rename chat",
+      "renameTitle": "Rename this chat",
+      "renameConfirm": "Save",
+      "renameCancel": "Cancel",
       "deleteChat": "Delete chat",
       "deleteTitle": "Delete this chat?",
       "deleteDescription": "The conversation and all its messages will be deleted for good. This can't be undone.",
@@ -178,6 +190,8 @@
       "allLabel": "All activities",
       "default": {
         "meditation": "Meditation",
+        "yoga": "Yoga",
+        "swimming": "Swimming",
         "exercise": "Exercise",
         "social time": "Social time",
         "reading": "Reading",
@@ -1713,7 +1727,7 @@
                 },
                 {
                   "label": "Support chat",
-                  "text": "To write replies in the chat, your messages are sent to an AI provider. So the assistant knows how you have been doing, a short summary of your last 7 days of check-ins is sent with them: how many check-ins you made, your average mood and pain, your latest check-in, and your most common activities. Your three most recent notes are added only if you chose to share notes with AI, which you can change at any time in Settings, under <appPreferences>App Preferences</appPreferences>. To show the right crisis hotline numbers, your profile location is also sent to the AI provider, which reads only the country from it. We use your profile location for this and nothing else."
+                  "text": "To write replies in the chat, your messages are sent to an AI provider. So the assistant knows how you have been doing, a short summary of your last 7 days of check-ins is sent with them: how many check-ins you made, your average mood and pain, your latest check-in, and your most common activities. Your three most recent notes are added only if you chose to share notes with AI, which you can change at any time in Settings, under <appPreferences>App Preferences</appPreferences>. Your first name is sent, so replies can address you in the right grammatical form. To show the right crisis hotline numbers, your profile location is also sent to the AI provider, which reads only the country from it. We use your profile location for this and nothing else."
                 }
               ]
             }

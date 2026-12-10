@@ -1,18 +1,24 @@
 'use client'
 
+import { ReactNode } from 'react'
+
+import { useTranslations } from 'next-intl'
+
 import {
-    ReactNode,
-    useEffect,
-    useRef
-} from 'react'
+    MessageScroller,
+    MessageScrollerContent,
+    MessageScrollerItem,
+    MessageScrollerProvider,
+    MessageScrollerViewport
+} from '@/components/ui/message-scroller'
 
-import { cn } from '@/lib/utils'
+import { chatLocales } from '@/locales/chatLocales'
 
-import { MessageAvatar } from './MessageAvatar'
-import { MessageBubble } from './MessageBubble'
+import { ChatMessageRow } from './ChatMessageRow'
+import { ChatSummary } from './ChatSummary'
+import { ScrollToLatestButton } from './ScrollToLatestButton'
+import { ScrollToSentMessage } from './ScrollToSentMessage'
 import { TypingIndicator } from './TypingIndicator'
-
-const PINNED_DISTANCE_PX = 80
 
 type Message = {
     id: string
@@ -21,6 +27,7 @@ type Message = {
     timestamp: string
     suggestions?: string[]
     fallbackUsed?: boolean
+    isSummary?: boolean
 }
 
 type ChatMessagesProps = {
@@ -36,69 +43,57 @@ export const ChatMessages = ({
     emptyState,
     onSuggestionSelect
 }: ChatMessagesProps) => {
-    const listRef = useRef<HTMLDivElement>(null)
-    const isPinnedRef = useRef(true)
+    const t = useTranslations()
 
-    const lastMessage = messages.at(-1)
-    const lastContent = lastMessage?.content
-    const isOwnMessageLast = lastMessage?.role === 'user'
-
-    const handleScroll = () => {
-        const list = listRef.current
-
-        if (list)
-            isPinnedRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < PINNED_DISTANCE_PX
-    }
-
-    // Stay at the newest message until the reader scrolls up; sending always jumps back down
-    useEffect(() => {
-        const list = listRef.current
-
-        if (!list || (!isPinnedRef.current && !isOwnMessageLast))
-            return
-
-        isPinnedRef.current = true
-        list.scrollTop = list.scrollHeight
-    }, [messages.length, lastContent, isTyping, isOwnMessageLast])
+    if (messages.length === 0 && !isTyping)
+        return (
+            <div className={'flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6'}>
+                {emptyState}
+            </div>
+        )
 
     return (
-    <div
-        ref={listRef}
-        onScroll={handleScroll}
-        className={'flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6'}
-    >
-        {messages.length === 0 && !isTyping && emptyState}
-        <div className={'mx-auto w-full max-w-3xl space-y-6'}>
-            {messages.map((message, index) => (
-                <div
-                    key={message.id}
-                    className={cn(
-                        'flex gap-3',
-                        // The user's bubble sits at the start side of the language, Spark's at the end
-                        message.role === 'user'
-                            ? 'flex-row'
-                            : 'flex-row-reverse'
-                    )}
+        <MessageScrollerProvider autoScroll>
+            <ScrollToSentMessage
+                messageId={messages.findLast((message) => message.role === 'user')?.id}
+            />
+            <MessageScroller className={'flex-1'}>
+                <MessageScrollerViewport
+                    aria-label={t(chatLocales.pageTitle)}
+                    className={'p-4 md:p-6'}
                 >
-                    <MessageAvatar role={message.role}/>
+                    <MessageScrollerContent className={'mx-auto w-full max-w-3xl gap-6'}>
+                        {messages.map((message, index) => (
+                            <MessageScrollerItem
+                                key={message.id}
+                                messageId={message.id}
+                            >
+                                {message.isSummary ? (
+                                    <ChatSummary content={message.content}/>
+                                ) : (
+                                    <ChatMessageRow
+                                        role={message.role}
+                                        content={message.content}
+                                        timestamp={message.timestamp}
+                                        fallbackUsed={message.fallbackUsed}
+                                        suggestions={index === messages.length - 1
+                                            ? message.suggestions
+                                            : undefined}
+                                        onSuggestionSelect={onSuggestionSelect}
+                                    />
+                                )}
+                            </MessageScrollerItem>
+                        ))}
 
-                    <MessageBubble
-                        role={message.role}
-                        content={message.content}
-                        timestamp={message.timestamp}
-                        fallbackUsed={message.fallbackUsed}
-                        suggestions={index === messages.length - 1
-                            ? message.suggestions
-                            : undefined}
-                        onSuggestionSelect={onSuggestionSelect}
-                    />
-                </div>
-            ))}
-
-            {isTyping
-                && <TypingIndicator/>
-            }
-        </div>
-    </div>
+                        {isTyping && (
+                            <MessageScrollerItem messageId={'typing'}>
+                                <TypingIndicator/>
+                            </MessageScrollerItem>
+                        )}
+                    </MessageScrollerContent>
+                </MessageScrollerViewport>
+                <ScrollToLatestButton/>
+            </MessageScroller>
+        </MessageScrollerProvider>
     )
 }

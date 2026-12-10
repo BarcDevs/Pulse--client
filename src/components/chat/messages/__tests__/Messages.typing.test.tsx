@@ -23,9 +23,6 @@ vi.mock('@/context/AuthContext', () => ({
 
 import { ChatMessages } from '../Messages'
 
-// jsdom has no layout, so it does not implement scrollIntoView
-Element.prototype.scrollIntoView = vi.fn()
-
 const messages = [
     {
         id: '1',
@@ -50,6 +47,49 @@ describe('ChatMessages typing indicator', () => {
         render(<ChatMessages messages={messages}/>)
 
         expect(screen.queryByRole('status')).toBeNull()
+    })
+
+    it('puts the user at the start side and Spark at the end side', () => {
+        render(
+            <ChatMessages
+                messages={[
+                    ...messages,
+                    {
+                        id: '2',
+                        role: 'assistant' as const,
+                        content: 'hi there',
+                        timestamp: '10:01'
+                    }
+                ]}
+            />
+        )
+
+        const alignOf = (text: string) => screen
+            .getByText(text)
+            .closest('[data-slot="message"]')
+            ?.getAttribute('data-align')
+
+        expect(alignOf('hello')).toBe('start')
+        expect(alignOf('hi there')).toBe('end')
+    })
+
+    it('passes the fallback note through to the bubble', () => {
+        render(
+            <ChatMessages
+                messages={[
+                    {
+                        id: 'f',
+                        role: 'assistant' as const,
+                        content: 'from the fallback',
+                        timestamp: '10:00',
+                        fallbackUsed: true
+                    }
+                ]}
+            />
+        )
+
+        expect(screen.getByRole('note').textContent)
+            .toContain(chatLocales.messages.fallbackNote)
     })
 
     it('shows quick-reply chips only under the last message', () => {

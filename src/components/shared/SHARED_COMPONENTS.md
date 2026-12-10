@@ -31,6 +31,7 @@ has nothing that fits.
 | `bars/` | Progress bars (e.g. `GoalProgressBar`) |
 | `brand/` | Logo/brand marks (`Logo`) |
 | `charts/` | Chart cards, legends, tooltips, tabs, skeletons; `TrendChart` pieces (gradients, series layers, dots, no-data areas, bridge lines) |
+| `chat/` | Wrappers over the AI Elements chat primitives: `ChatMessageShell` (`ui/message`: user at the start side, Spark at the end) and `ChatBubble` (`ui/bubble`: the two bubble looks). Only these import those primitives for rows and bubbles. `ChatEmpty` (`ui/empty`): sizes `welcome` (new chat) and `compact` (empty history) |
 | `content/` | Small content-display atoms (e.g. `GuidelineItem`) |
 | `error/` | Full error-page building blocks (illustrations, recovery/crisis cards, debug/health cards) + `network/`, `notFound/` subfolders |
 | `footer/` | Footer sections (brand/legal/links/social) |
