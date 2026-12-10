@@ -25,8 +25,8 @@ export const WhatsNewEntry = ({
                 {t(changelogLocales.whatsNew.version, { version: entry.version })}
             </h3>
             <ul className={'grid list-disc gap-1.5 ps-5 text-sm'}>
-                {entry.items.map((item) => (
-                    <li key={item.en}>
+                {entry.items.map((item, index) => (
+                    <li key={index}>
                         {isHebrew ? item.he : item.en}
                     </li>
                 ))}
