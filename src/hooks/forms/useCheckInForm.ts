@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { useForm, useWatch } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 
@@ -71,21 +71,6 @@ export const useCheckInForm = ({
                 }
     })
 
-    const selectedActivities = useWatch({
-        control: form.control,
-        name: 'activities'
-    })
-
-    const suggestedActivities = useMemo(
-        () => topActivities.filter(
-            activity =>
-                !selectedActivities?.includes(
-                    activity
-                )
-        ),
-        [topActivities, selectedActivities]
-    )
-
     const handleAddActivity = (
         activity: string
     ) => {
@@ -106,7 +91,7 @@ export const useCheckInForm = ({
     return {
         form,
         isTodayCheckInExists,
-        suggestedActivities,
+        suggestedActivities: topActivities,
         handleAddActivity
     }
 }

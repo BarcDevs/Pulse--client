@@ -11,9 +11,9 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { Button } from '@/components/shared/buttons/Button'
 
-import { useDeleteChatConversation } from '@/hooks/mutations/useDeleteChatConversation'
 import { useChatConversations } from '@/hooks/queries/useChatConversations'
 import { useChat } from '@/hooks/useChat'
+import { useChatHistoryActions } from '@/hooks/useChatHistoryActions'
 
 import { addChatAttachments } from '@/lib/chat/attachments'
 import { toDisplayMessages } from '@/lib/chat/toDisplayMessages'
@@ -31,6 +31,8 @@ import { ChatHistoryDrawer } from './history/ChatHistoryDrawer'
 import { ChatInput } from './inputs/Input'
 import { ChatWelcome } from './messages/ChatWelcome'
 import { ChatMessages } from './messages/Messages'
+import { ChatInputAlert } from './ChatInputAlert'
+import { ChatLanguageNotice } from './ChatLanguageNotice'
 import { ChatPanel } from './ChatPanel'
 
 export const ChatPageContent = () => {
@@ -48,7 +50,6 @@ export const ChatPageContent = () => {
     } = useChat()
     const { user } = useAuth()
     const queryClient = useQueryClient()
-    const deleteConversation = useDeleteChatConversation()
     const {
         conversations,
         isLoading: isLoadingConversations
@@ -94,13 +95,10 @@ export const ChatPageContent = () => {
         startNewChat()
     }
 
-    const handleDeleteChat = async (id: string) => {
-        await deleteConversation.mutateAsync(id)
-
-        // The chat on screen was the one deleted: start a fresh one
-        if (id === conversationId)
-            handleNewChat()
-    }
+    const historyActions = useChatHistoryActions({
+        conversationId,
+        onActiveDeletedAction: handleNewChat
+    })
 
     const handleOpenChat = (id: string) => {
         setInputValue('')
@@ -133,16 +131,15 @@ export const ChatPageContent = () => {
 
                 {/* The messages scroll above; this block never moves */}
                 <div className={'shrink-0 bg-surface-card'}>
-                {(hasError || attachmentsInvalid)
-                    && <p
-                        role={'alert'}
-                        className={'px-4 pb-2 text-center text-sm text-destructive'}
-                    >
-                        {t(hasError
-                            ? chatLocales.errors.generic
-                            : chatLocales.errors.attachmentInvalid)}
-                    </p>
-                }
+                <ChatInputAlert
+                    hasError={hasError}
+                    attachmentsInvalid={attachmentsInvalid}
+                />
+
+                <ChatLanguageNotice
+                    conversation={conversations.find(({ id }) => id === conversationId)}
+                    onContinuedAction={handleOpenChat}
+                />
 
                 <ChatInput
                     value={inputValue}
@@ -165,7 +162,8 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
-                onDeleteChatAction={handleDeleteChat}
+                onDeleteChatAction={historyActions.deleteChat}
+                onRenameChatAction={historyActions.renameChat}
             />
 
             <ChatPanel
@@ -174,7 +172,8 @@ export const ChatPageContent = () => {
                 activeConversationId={conversationId}
                 onNewChatAction={handleNewChat}
                 onOpenChatAction={handleOpenChat}
-                onDeleteChatAction={handleDeleteChat}
+                onDeleteChatAction={historyActions.deleteChat}
+                onRenameChatAction={historyActions.renameChat}
             />
         </div>
     )

@@ -29,7 +29,7 @@ export const ChatInput = ({
     onSendAction
 }: ChatInputProps) => {
     const handleKeyDown = (
-        e: KeyboardEvent<HTMLInputElement>
+        e: KeyboardEvent<HTMLTextAreaElement>
     ) => {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault()

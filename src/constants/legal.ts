@@ -1,6 +1,6 @@
 import { LegalCalloutTone } from '@/types/legal'
 
-export const PRIVACY_UPDATED_DATE = '2026-11-24'
+export const PRIVACY_UPDATED_DATE = '2026-12-03'
 export const TERMS_UPDATED_DATE = '2026-04-28'
 
 export const PRIVACY_CALLOUT_TONES: LegalCalloutTone[] = ['info']
