@@ -41,7 +41,15 @@ export const GuestResultPage = () => {
     } = useGuestResultCheckIn(isGuest && !isUpgrading)
     const hasInsights = !!checkIn?.insights?.length
     const hasNoCheckIn = checkIn === null && !isFetching
-    const openSave = () => setIsSaveOpen(true)
+    const [isAutoPrompt, setIsAutoPrompt] = useState(false)
+    const openSave = () => {
+        setIsAutoPrompt(false)
+        setIsSaveOpen(true)
+    }
+    const openAutoPrompt = () => {
+        setIsAutoPrompt(true)
+        setIsSaveOpen(true)
+    }
 
     useEffect(() => {
         if (isLoading) return
@@ -53,7 +61,7 @@ export const GuestResultPage = () => {
     useEffect(() => {
         if (!hasInsights || isUpgrading) return
         const timer = setTimeout(
-            openSave,
+            openAutoPrompt,
             timings.GUEST_SAVE_PROMPT_DELAY
         )
         return () => clearTimeout(timer)
@@ -88,6 +96,7 @@ export const GuestResultPage = () => {
             />
             <SaveProgressDialog
                 open={isSaveOpen}
+                isAutoPrompt={isAutoPrompt}
                 onOpenChangeAction={setIsSaveOpen}
                 onUpgradingChangeAction={setIsUpgrading}
             />
