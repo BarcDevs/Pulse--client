@@ -37,14 +37,13 @@ export const CheckboxInput = <T extends FieldValues>({
                 />
             </FormControl>
             {config.label && (
-                <FormLabel
-                    htmlFor={config.label}
-                    className={'block leading-snug'}
-                >
-                    <RichText
-                        text={t.raw(config.label) as string}
-                        openInNewTab
-                    />
+                <FormLabel htmlFor={config.label}>
+                    <span className={'leading-snug'}>
+                        <RichText
+                            text={t.raw(config.label) as string}
+                            openInNewTab
+                        />
+                    </span>
                 </FormLabel>
             )}
             {config.description && (
