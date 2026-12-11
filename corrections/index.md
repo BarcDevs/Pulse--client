@@ -67,6 +67,7 @@ How to act on bug reports and where to log — state the fix before broad edits,
 | 25/09/2026 | Swapped "Claude routines" for a session cron and never said where scheduled output lands |
 | 26/09/2026 | Opened a PR from a feature branch into `development` (direct push is the rule), pushed without tags, and read files via Bash instead of Read/Grep |
 | 29/09/2026 | Opened feature → `development` PRs again (#25, #26) from a server session; never read this repo's corrections index before client git work |
+| 11/12/2026 | Pushed a `claude/*` branch on a stop-hook prompt without asking; only `development` and `main` go to the remote |
 | 23/09/2026 | Built new MCP wiring instead of checking `disabledMcpjsonServers` / a working sibling project's settings |
 | 28/09/2026 | Blanket-killed every Node process on the machine (`taskkill /IM node.exe`) to free one busy directory instead of targeting the one PID |
 | 30/09/2026 | Wrapped `Switch` in an extra `<div dir="ltr">` instead of passing `dir` on the component itself, which it already supports |
