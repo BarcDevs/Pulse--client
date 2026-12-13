@@ -62,8 +62,8 @@ describe('createPostFormSchema — post mode', () => {
         expect(schema.safeParse({ ...validPost, body: '<p>Short</p>' }).success).toBe(false)
     })
 
-    it('rejects body longer than 8000 chars', () => {
-        expect(schema.safeParse({ ...validPost, body: 'A'.repeat(8001) }).success).toBe(false)
+    it('rejects body longer than 10000 chars', () => {
+        expect(schema.safeParse({ ...validPost, body: 'A'.repeat(10001) }).success).toBe(false)
     })
 
     it('accepts body with HTML that strips to valid length', () => {
@@ -77,8 +77,8 @@ describe('createPostFormSchema — post mode', () => {
         const body = (length: number) =>
             `<p><strong>אבגד</strong>&nbsp;</p><p>${'א'.repeat(length - 5)}</p>`
 
-        expect(schema.safeParse({ ...validPost, body: body(8000) }).success).toBe(true)
-        expect(schema.safeParse({ ...validPost, body: body(8001) }).success).toBe(false)
+        expect(schema.safeParse({ ...validPost, body: body(10000) }).success).toBe(true)
+        expect(schema.safeParse({ ...validPost, body: body(10001) }).success).toBe(false)
     })
 
     it('sends normal spaces instead of the ones the editor writes', () => {
@@ -138,8 +138,8 @@ describe('createPostFormSchema — reply mode', () => {
         expect(schema.safeParse({ body: 'Hi there!' }).success).toBe(true)
     })
 
-    it('rejects body longer than 8000 chars in reply mode', () => {
-        expect(schema.safeParse({ body: 'A'.repeat(8001) }).success).toBe(false)
+    it('rejects body longer than 10000 chars in reply mode', () => {
+        expect(schema.safeParse({ body: 'A'.repeat(10001) }).success).toBe(false)
     })
 
     it('does not validate category against allowed list in reply mode', () => {
