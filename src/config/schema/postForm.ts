@@ -5,7 +5,7 @@ export default {
     },
     body: {
         minLength: 20,
-        maxLength: 300
+        maxLength: 8000
     },
     tags: {
         min: 1,

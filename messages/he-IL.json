@@ -325,6 +325,8 @@
       "titlePlaceholder": "כותרת קצרה וברורה לפוסט",
       "category": "קטגוריה",
       "categoryPlaceholder": "בחירת קטגוריה",
+      "charactersLeft": "נשארו {count, number} תווים",
+      "charactersOver": "חרגת ב-{count, number} תווים",
       "bodyPlaceholderReply": "אפשר לכתוב תגובה...",
       "bodyPlaceholderPost": "שתף את הסיפור שלך, שאל שאלה, או הצע עידוד…",
       "tags": "תגיות",
