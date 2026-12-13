@@ -60,7 +60,6 @@ export const ENDPOINTS = {
         ) => `${postPath(postId)}/replies/${encodeSegment(replyId)}/like`,
         recommendations: '/forum/recommendations',
         tags: '/forum/tags',
-        tagsUnknown: '/forum/tags/unknown',
         postCategories: '/forum/posts/categories'
     },
     chat: {
