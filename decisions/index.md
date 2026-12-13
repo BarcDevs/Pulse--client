@@ -108,3 +108,10 @@ Auto-recorded decisions.
 |---|---|
 | 02/11/2026 | Guest onboarding: server-side guest account, email+password at save step |
 | 02/11/2026 | Guest accounts live about a week, not 30 days |
+
+## Security — [[decisions/security]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 13/12/2026 | Server asks Launch Mailer before storing a launch code |
