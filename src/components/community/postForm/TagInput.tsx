@@ -9,8 +9,8 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import { X } from 'lucide-react'
 
+import { TagSuggestions } from '@/components/community/postForm/TagSuggestions'
 import { Badge } from '@/components/shared/badges/Badge'
-import { ChipButton } from '@/components/shared/buttons/ChipButton'
 import { IconButton } from '@/components/shared/buttons/IconButton'
 
 import { useForumTags } from '@/hooks/queries/useForumTags'
@@ -19,7 +19,6 @@ import { getTagName } from '@/utils/tag'
 
 import config from '@/config/schema/postForm'
 
-import { reportUnknownTag } from '@/api/forum'
 import { communityLocales } from '@/locales/communityLocales'
 
 type TagInputProps = {
@@ -64,17 +63,14 @@ export const TagInput = ({
             || value.includes(normalized)
             || value.length >= config.tags.max
         ) return
-        const match = availableTags.find(t =>
+        // A tag that is not on the list is added too; the server counts it on publish
+        const tagSlug = availableTags.find(t =>
             t.slug === normalized
             || t.label?.[lang]?.toLowerCase() === normalized
             || t.label?.en?.toLowerCase() === normalized
-        )
-        if (!match) {
-            reportUnknownTag(normalized)
-            return
-        }
-        if (value.includes(match.slug)) return
-        onChangeAction([...value, match.slug])
+        )?.slug ?? normalized
+        if (value.includes(tagSlug)) return
+        onChangeAction([...value, tagSlug])
         setInput('')
     }
 
@@ -144,22 +140,12 @@ export const TagInput = ({
                 </p>
             )}
             {showSuggestions && (
-                <div>
-                    <p className={'text-xs text-muted-foreground mb-1.5'}>
-                        {suggestionsLabel}
-                    </p>
-                    <div className={'flex flex-wrap gap-1.5'}>
-                        {suggestions.map(tag => (
-                            <ChipButton
-                                key={tag.id}
-                                type={'button'}
-                                onClick={() => addTag(tag.slug)}
-                            >
-                                {`+ ${getTagName(tag, lang)}`}
-                            </ChipButton>
-                        ))}
-                    </div>
-                </div>
+                <TagSuggestions
+                    label={suggestionsLabel}
+                    tags={suggestions}
+                    lang={lang}
+                    onSelectAction={addTag}
+                />
             )}
         </div>
     )

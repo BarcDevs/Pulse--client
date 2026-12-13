@@ -107,6 +107,8 @@ export const communityLocales = {
         tagsPlaceholderMore: 'community.postForm.tagsPlaceholderMore',
         tagsHint: 'community.postForm.tagsHint',
         privacyNote: 'community.postForm.privacyNote',
+        charactersLeft: 'community.postForm.charactersLeft',
+        charactersOver: 'community.postForm.charactersOver',
         anonymous: 'community.postForm.anonymous',
         anonymousHint: 'community.postForm.anonymousHint',
         tagSuggestions: 'community.postForm.tagSuggestions',

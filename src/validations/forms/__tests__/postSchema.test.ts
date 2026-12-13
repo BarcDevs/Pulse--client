@@ -179,11 +179,11 @@ describe(
             })
 
         it(
-            'should reject body longer than 300 characters',
+            'should reject body longer than 10000 characters',
             () => {
                 const result = postSchema.safeParse({
                     ...validPost,
-                    body: 'A'.repeat(301)
+                    body: 'A'.repeat(10001)
                 })
                 expect(result.success).toBe(false)
                 if (!result.success) {

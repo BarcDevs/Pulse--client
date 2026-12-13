@@ -325,6 +325,8 @@
       "titlePlaceholder": "Give your post a clear title",
       "category": "Category",
       "categoryPlaceholder": "Choose a category",
+      "charactersLeft": "{count, number} characters left",
+      "charactersOver": "{count, number} characters over the limit",
       "bodyPlaceholderReply": "Write your reply here...",
       "bodyPlaceholderPost": "Share what's on your mind, ask a question, or offer support to others...",
       "tags": "Tags",
