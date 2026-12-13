@@ -33,7 +33,8 @@ export const authLocales = {
     },
     termsGate: {
         title: 'auth.termsGate.title',
-        description: 'auth.termsGate.description',
+        updatedDescription: 'auth.termsGate.updatedDescription',
+        newAccountDescription: 'auth.termsGate.newAccountDescription',
         accept: 'auth.termsGate.accept',
         accepting: 'auth.termsGate.accepting',
         logout: 'auth.termsGate.logout',

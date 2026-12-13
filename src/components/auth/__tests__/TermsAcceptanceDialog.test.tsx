@@ -91,6 +91,21 @@ describe('TermsAcceptanceDialog', () => {
         expect(screen.queryByTestId('terms-gate-accept')).toBeNull()
     })
 
+    it.each([
+        ['2026-09-01T00:00:00Z', 'updatedDescription'],
+        ['2026-12-12T00:00:00Z', 'newAccountDescription']
+    ])('explains why, for an account created at %s', (createdAt, key) => {
+        mockUser = {
+            id: 'u1',
+            needsTermsAcceptance: true,
+            createdAt
+        }
+
+        render(<TermsAcceptanceDialog/>)
+
+        expect(screen.getByText(`auth.termsGate.${key}`)).toBeTruthy()
+    })
+
     it('blocks the accept button until the terms box is ticked', () => {
         render(<TermsAcceptanceDialog/>)
 
