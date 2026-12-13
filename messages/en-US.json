@@ -48,7 +48,8 @@
     },
     "termsGate": {
       "title": "Accept the terms and privacy policy",
-      "description": "To keep using Pulse you need to accept the terms and the privacy policy, even if you accepted them before.",
+      "updatedDescription": "We updated the terms and the privacy policy, so you need to accept them again to keep using Pulse.",
+      "newAccountDescription": "Before you continue, you need to accept the terms and the privacy policy.",
       "accept": "Accept and continue",
       "accepting": "Saving...",
       "logout": "Log out",

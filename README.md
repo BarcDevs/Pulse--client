@@ -37,7 +37,7 @@ A space for patients to share experiences, ask questions, and connect with other
 
 ### Launch Mailer funnel
 
-Launch emails link to `/?utm_source=launch&utm_campaign=<slug>&lm=<token>`. On landing, on any page, `LaunchOpenTracker` (`useRecordLaunchOpen`) sends `POST /launch-funnel/open` with `{ token }` once per visit (flag in `sessionStorage`); a token that does not match `[A-Za-z0-9_-]{16,128}` is not sent, and failures are ignored. The server sets the `launch_token` httpOnly cookie and records the registration itself on signup, so the client never sends `lm` at signup.
+Launch emails link to `/?utm_source=launch&utm_campaign=<slug>&lm=<token>`. On landing, on any page, `LaunchOpenTracker` (`useRecordLaunchOpen`) sends `POST /launch-funnel/open` with `{ token }` once per visit (flag in `sessionStorage`); a token that does not match `[A-Za-z0-9_-]{16,128}` is not sent, and failures are ignored. The server sets the `launch_token` httpOnly cookie and records the registration itself on signup, so the client never sends `lm` at signup. The server stores a code only after the Launch Mailer confirms it issued it, so a made-up `lm` is accepted by `/open` (204) but recorded nowhere.
 
 ### Referral links
 

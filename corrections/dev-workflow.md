@@ -30,3 +30,17 @@ a lesson in this topic — not routinely.
 **Lesson:** I started a merge and a cherry-pick inside chat-panel-flag, which holds development and could belong to another session, and left it in conflict until Bar asked "למה אתה לא בוורקטרי נפרד?". Conflicts in a shared worktree block whoever works there.
 
 **Source:** Bar, 2026-12-10, in chat
+
+## 10/12/2026 — Add the ship-ok label yourself in interactive sessions without asking
+
+**Correct fact:** The assistant keeps skipping the ship-ok rule. In an interactive session, add the ship-ok label on GitHub yourself when a PR is held only by the ship rules, then merge once CI is green. Do not ask the user first.
+
+**Source:** user, auto-recorded: "The user answered: 'השרת ב-PR 172 נעצר בכללי השחרור (מיגרציה חדשה שרק מוסיפה טבלה ועמודה, ונתיבים חדשים). תוסיף את התווית ship-ok ב-GitHub, ואז אמזג אחרי שה-CI ירוק?'='יש חוק: אתה כל הזמן מדלג עליו, ש"
+
+## 10/12/2026 — Asked Bar for ship-ok instead of adding it myself
+
+**Correct fact:** In an interactive session where Bar approved the deploy, Claude adds ship-ok to a held PR itself once Integration and Typecheck/Lint/Unit are green, per the 09/12/2026 decision. It does not ask Bar to add it.
+
+**Lesson:** Bar, 10/12/2026: "יש חוק: אתה כל הזמן מדלג עליו, שבסשן אינטראקטיבי אתה יכול להוסיף צ'יפ אוקיי לבד. אתה לא צריך לשאול אותי כל הזמן." Lesson: read decisions/dev-workflow.md before treating a held release as waiting on the owner.
+
+**Source:** user, auto-recorded: "recorded by the session"
