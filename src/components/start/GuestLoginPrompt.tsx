@@ -5,15 +5,15 @@ import { ROUTES } from '@/constants/routes'
 
 import { startLocales } from '@/locales/startLocales'
 
-export const GuestModeNotice = () => {
+export const GuestLoginPrompt = () => {
     const t = useTranslations()
 
     return (
         <p
-            className={'bg-muted px-5 py-2 text-center text-sm text-muted-foreground md:px-12'}
-            data-testid={'guest-mode-notice'}
+            className={'text-center text-xs text-muted-foreground'}
+            data-testid={'guest-login-prompt'}
         >
-            {t.rich(startLocales.guest.notice, {
+            {t.rich(startLocales.loginPrompt, {
                 link: (chunks) => (
                     <Link
                         href={ROUTES.LOGIN}

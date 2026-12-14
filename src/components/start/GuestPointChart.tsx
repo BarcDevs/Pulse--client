@@ -4,10 +4,13 @@ import { checkInFormSchema } from '@/config/schema/checkInForm'
 
 import { startLocales } from '@/locales/startLocales'
 
+import { GuestSampleWeek } from './GuestSampleWeek'
+
 type GuestPointChartProps = {
     name: string
     value: number
     color: string
+    isLowerBetter?: boolean
 }
 
 const { min, max } = checkInFormSchema.moodScore
@@ -18,7 +21,8 @@ const getTop = (score: number) => `${(max - score) / (max - min) * 100}%`
 export const GuestPointChart = ({
     name,
     value,
-    color
+    color,
+    isLowerBetter
 }: GuestPointChartProps) => {
     const t = useTranslations()
     const top = getTop(value)
@@ -49,12 +53,9 @@ export const GuestPointChart = ({
                     </div>
                 ))}
                 <div className={'absolute inset-y-0 start-6.5 end-0'}>
-                    <div
-                        className={'absolute inset-x-16.5 end-0 h-0 border-t-2 border-dashed [mask-image:linear-gradient(to_right,#000,transparent)] rtl:[mask-image:linear-gradient(to_left,#000,transparent)]'}
-                        style={{
-                            top,
-                            borderColor: `color-mix(in srgb, ${color} 45%, transparent)`
-                        }}
+                    <GuestSampleWeek
+                        value={value}
+                        isLowerBetter={isLowerBetter}
                     />
                     <div
                         className={'absolute start-0 flex -translate-y-1/2 items-center gap-5.5'}
@@ -69,7 +70,7 @@ export const GuestPointChart = ({
                                 boxShadow: `0 0 0 3px var(--card), 0 0 0 11px color-mix(in srgb, ${color} 20%, transparent), 0 0 0 21px color-mix(in srgb, ${color} 8%, transparent)`
                             }}
                         />
-                        <b className={'ms-1.5 text-[22px] font-bold text-foreground'}>
+                        <b className={'ms-1.5 rounded-md bg-card px-1.5 text-[22px] font-bold text-foreground'}>
                             {value}
                         </b>
                     </div>
@@ -79,7 +80,7 @@ export const GuestPointChart = ({
                 <span className={'font-semibold text-foreground'}>
                     {t(startLocales.result.today)}
                 </span>
-                <span>{t(startLocales.result.firstPoint)}</span>
+                <span>{t(startLocales.result.sampleWeek)}</span>
             </div>
         </section>
     )

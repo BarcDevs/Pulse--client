@@ -7,9 +7,9 @@ export const startLocales = {
     errorTitle: 'start.errorTitle',
     retry: 'start.retry',
     footNote: 'start.footNote',
+    loginPrompt: 'start.loginPrompt',
     guest: {
-        badge: 'start.guest.badge',
-        notice: 'start.guest.notice'
+        badge: 'start.guest.badge'
     },
     journal: {
         label: 'start.journal.label',
@@ -20,8 +20,8 @@ export const startLocales = {
         title: 'start.result.title',
         eyebrow: 'start.result.eyebrow',
         today: 'start.result.today',
-        firstPoint: 'start.result.firstPoint',
-        saveNote: 'start.result.saveNote',
+        sampleWeek: 'start.result.sampleWeek',
+        savePrompt: 'start.result.savePrompt',
         insightPending: 'start.result.insightPending',
         insightEmpty: 'start.result.insightEmpty',
         saveButton: 'start.result.saveButton'
@@ -29,7 +29,6 @@ export const startLocales = {
     save: {
         title: 'start.save.title',
         description: 'start.save.description',
-        promptDescription: 'start.save.promptDescription',
         submit: 'start.save.submit',
         later: 'start.save.later',
         emailTaken: 'start.save.emailTaken',

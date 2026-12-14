@@ -2067,17 +2067,17 @@
     }
   },
   "start": {
-    "title": "How are you feeling right now?",
-    "subtitle": "Takes under a minute. No sign-up needed.",
-    "submitButton": "See my results",
+    "title": "A one-minute check-in",
+    "subtitle": "Mark 2 scores and get an instant reflection on how you are doing",
+    "submitButton": "Show my chart",
     "starting": "Getting things ready...",
     "startError": "We could not start your check-in. Please try again.",
     "errorTitle": "We couldn't get started",
     "retry": "Try again",
     "footNote": "No account needed. You can save this later.",
+    "loginPrompt": "Already have an account? <link>Log in</link>",
     "guest": {
-      "badge": "Guest mode",
-      "notice": "You are using Pulse as a guest. <link>Log in</link> if you already have an account."
+      "badge": "Guest mode"
     },
     "journal": {
       "label": "One sentence about today",
@@ -2088,16 +2088,15 @@
       "title": "Here is your first look",
       "eyebrow": "First insight",
       "today": "Today",
-      "firstPoint": "Starting point",
-      "saveNote": "To come back to this from any device",
+      "sampleWeek": "In grey: a sample week",
+      "savePrompt": "Want to see your real line build up here tomorrow?",
       "insightPending": "Reading your check-in...",
       "insightEmpty": "Your insight will show up here soon.",
-      "saveButton": "Save my progress"
+      "saveButton": "Save my tracking"
     },
     "save": {
       "title": "Want to keep this?",
       "description": "Add an email and a password to save your progress and get a reminder for tomorrow's check-in.",
-      "promptDescription": "To keep this data for tomorrow and build a trend for you, you need an account.",
       "submit": "Save my progress",
       "later": "Not now",
       "emailTaken": "This email already has an account. <link>Log in</link> instead.",

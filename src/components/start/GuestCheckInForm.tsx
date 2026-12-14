@@ -26,6 +26,7 @@ import { startLocales } from '@/locales/startLocales'
 import type { CheckInSchema } from '@/validations/forms/checkInSchema'
 
 import { GuestJournalField } from './GuestJournalField'
+import { GuestLoginPrompt } from './GuestLoginPrompt'
 import { GuestSlider } from './GuestSlider'
 
 const GUEST_INITIAL_SCORE = 5
@@ -123,6 +124,7 @@ export const GuestCheckInForm = ({
             <p className={'text-center text-xs text-muted-foreground'}>
                 {t(startLocales.footNote)}
             </p>
+            <GuestLoginPrompt/>
         </form>
     )
 }
