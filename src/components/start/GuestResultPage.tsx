@@ -8,15 +8,9 @@ import {
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
-import { Bookmark } from 'lucide-react'
-
-import { Button } from '@/components/shared/buttons/Button'
-
 import { useGuestResultCheckIn } from '@/hooks/queries/useGuestResultCheckIn'
 
 import { ROUTES } from '@/constants/routes'
-
-import { timings } from '@/config/timings'
 
 import { useAuth } from '@/context/AuthContext'
 
@@ -39,17 +33,8 @@ export const GuestResultPage = () => {
         data: checkIn,
         isFetching
     } = useGuestResultCheckIn(isGuest && !isUpgrading)
-    const hasInsights = !!checkIn?.insights?.length
     const hasNoCheckIn = checkIn === null && !isFetching
-    const [isAutoPrompt, setIsAutoPrompt] = useState(false)
-    const openSave = () => {
-        setIsAutoPrompt(false)
-        setIsSaveOpen(true)
-    }
-    const openAutoPrompt = () => {
-        setIsAutoPrompt(true)
-        setIsSaveOpen(true)
-    }
+    const openSave = () => setIsSaveOpen(true)
 
     useEffect(() => {
         if (isLoading) return
@@ -58,31 +43,11 @@ export const GuestResultPage = () => {
         else if (hasNoCheckIn) router.replace(ROUTES.START)
     }, [user, isLoading, hasNoCheckIn, router])
 
-    useEffect(() => {
-        if (!hasInsights || isUpgrading) return
-        const timer = setTimeout(
-            openAutoPrompt,
-            timings.GUEST_SAVE_PROMPT_DELAY
-        )
-        return () => clearTimeout(timer)
-    }, [hasInsights, isUpgrading])
-
     if (!isGuest) return null
 
     return (
         <div className={'flex min-h-screen flex-col bg-surface-page'}>
-            <GuestHeader>
-                <Button
-                    size={'sm'}
-                    onClick={openSave}
-                    disabled={isUpgrading}
-                    className={'hidden md:inline-flex'}
-                    data-testid={'guest-save-open'}
-                >
-                    <Bookmark className={'size-4.5'}/>
-                    {t(startLocales.result.saveButton)}
-                </Button>
-            </GuestHeader>
+            <GuestHeader/>
             <main className={'mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6 md:gap-5 md:py-8'}>
                 <h1 className={'sr-only'}>
                     {t(startLocales.result.title)}
@@ -96,7 +61,6 @@ export const GuestResultPage = () => {
             />
             <SaveProgressDialog
                 open={isSaveOpen}
-                isAutoPrompt={isAutoPrompt}
                 onOpenChangeAction={setIsSaveOpen}
                 onUpgradingChangeAction={setIsUpgrading}
             />
