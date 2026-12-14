@@ -48,14 +48,25 @@ export const getMsUntilMidnight = (): number => {
     return midnight.getTime() - now.getTime()
 }
 
+const CLOCK_SKEW_TOLERANCE_MS = 5 * 60 * 1000
+
+/**
+ * A date slightly ahead of the device clock is a server timestamp
+ * seen by a slow clock, so it counts as now.
+ */
 export const toRelative = (
     date: Date,
     locale?: Locale
-): string =>
-    formatDistance(date, new Date(), {
+): string => {
+    const now = new Date()
+    const aheadMs = new Date(date).getTime() - now.getTime()
+    const isSkew = aheadMs > 0 && aheadMs <= CLOCK_SKEW_TOLERANCE_MS
+
+    return formatDistance(isSkew ? now : date, now, {
         addSuffix: true,
         locale
     })
+}
 
 /**
  * Converts a number to a short string representation with K, M, or B suffix.
