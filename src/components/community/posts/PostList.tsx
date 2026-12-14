@@ -17,6 +17,7 @@ import { ErrorDisplay } from '@/components/shared/ErrorDisplay'
 
 import { useForumPosts } from '@/hooks/queries/useForumPosts'
 import { useInfiniteScrollSentinel } from '@/hooks/ui/useInfiniteScrollSentinel'
+import { useUnlistedPosts } from '@/hooks/useUnlistedPosts'
 
 import { communityLocales } from '@/locales/communityLocales'
 
@@ -92,11 +93,7 @@ export const PostList = ({
         [data]
     )
 
-    const handleFilterChange = (
-        filter: FilterType
-    ) => {
-        setActiveFilter(filter)
-    }
+    const unlistedPosts = useUnlistedPosts(prependPosts, allPosts)
 
     const emptyMessage = (
         tag || category
@@ -109,7 +106,7 @@ export const PostList = ({
             <PostListFilterBar
                 activeFilter={activeFilter}
                 category={category}
-                onFilterChangeAction={handleFilterChange}
+                onFilterChangeAction={setActiveFilter}
                 onCategoryChangeAction={setCategory}
             />
 
@@ -123,7 +120,7 @@ export const PostList = ({
             )}
 
             <div className={'divide-y divide-border'}>
-                {prependPosts?.map((post) => (
+                {unlistedPosts?.map((post) => (
                     <PostItem
                         key={post.id}
                         post={post}
