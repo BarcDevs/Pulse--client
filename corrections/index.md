@@ -34,6 +34,7 @@ Terminology and wording rules for `messages/he-IL.json` — established Hebrew t
 | 02/11/2026 | Hebrew copy must read naturally, not as a translation |
 | 02/11/2026 | Hebrew UI copy addresses one user in singular, never plural |
 | 02/11/2026 | Hebrew UI copy addresses one user in the singular |
+| 14/12/2026 | "עדכון יומי" is also check-in: replace by meaning |
 
 ## Verification Process — [[corrections/verification-process]]
 Guessing at a spec instead of checking the actual rules/examples first.
