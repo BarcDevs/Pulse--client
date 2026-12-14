@@ -128,6 +128,9 @@ export const useForumPostMutations = ({
             queryClient.invalidateQueries({
                 queryKey: forumQueryKeys.posts
             })
+            queryClient.invalidateQueries({
+                queryKey: forumQueryKeys.tags
+            })
         }
     })
 

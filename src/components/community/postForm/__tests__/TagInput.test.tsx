@@ -65,7 +65,7 @@ describe('TagInput Enter', () => {
     })
 
     it('adds a tag that is not on the list', () => {
-        expect(pressEnter('Tennis Elbow')).toHaveBeenCalledWith(['tennis elbow'])
+        expect(pressEnter('Tennis Elbow')).toHaveBeenCalledWith(['Tennis Elbow'])
     })
 
     it('adds what was typed, not a suggestion it is part of', () => {

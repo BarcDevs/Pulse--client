@@ -44,10 +44,13 @@ export const TagInput = ({
         filter: 'popular',
         limit: 20
     })
-    const availableTags = data ?? []
+    const popularTags = data ?? []
+    // Typing searches every tag, so one a user created is found before it is popular
+    const { data: allData } = useForumTags()
+    const availableTags = allData ?? popularTags
 
     const query = input.toLowerCase().trim()
-    const suggestions = availableTags
+    const suggestions = (query ? availableTags : popularTags)
         .filter(tag =>
             (!query || tag.slug.includes(query) 
                 || tag.label?.[lang]?.toLowerCase()
@@ -60,15 +63,15 @@ export const TagInput = ({
         const normalized = slug.toLowerCase().trim()
         if (
             !normalized
-            || value.includes(normalized)
+            || value.some(tag => tag.toLowerCase() === normalized)
             || value.length >= config.tags.max
         ) return
-        // A tag that is not on the list is added too; the server counts it on publish
+        // A tag that is not on the list is added too; the server creates it on publish
         const tagSlug = availableTags.find(t =>
             t.slug === normalized
             || t.label?.[lang]?.toLowerCase() === normalized
             || t.label?.en?.toLowerCase() === normalized
-        )?.slug ?? normalized
+        )?.slug ?? slug.trim()
         if (value.includes(tagSlug)) return
         onChangeAction([...value, tagSlug])
         setInput('')
