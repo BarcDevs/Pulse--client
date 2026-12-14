@@ -70,6 +70,14 @@ describe(
             })
 
         it(
+            'should show a date slightly ahead of the device clock as past',
+            () => {
+                const date = new Date('2025-01-15T12:00:02Z')
+                expect(toRelative(date))
+                    .toBe('less than a minute ago')
+            })
+
+        it(
             'should handle dates several months ago',
             () => {
                 const date = new Date('2024-10-15T12:00:00Z')

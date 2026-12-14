@@ -107,3 +107,10 @@ Releases, deploys and tooling that only runs on the owner's machine.
 | 10/12/2026 | Merge and cherry-pick in my own worktree, not a shared one |
 | 10/12/2026 | Add the ship-ok label yourself in interactive sessions without asking |
 | 10/12/2026 | Asked Bar for ship-ok instead of adding it myself |
+
+## Deployment — [[corrections/deployment]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 14/12/2026 | Blocked migration: hand over the script immediately |
