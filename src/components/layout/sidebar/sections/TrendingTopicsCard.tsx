@@ -35,6 +35,9 @@ export const TrendingTopicsCard = ({
     const topicsList = tagsData ?? []
     const isEmpty = isLoading && topicsList.length === 0
 
+    // no tag has a post yet, so there is nothing to show under the title
+    if (!isLoading && !isError && topicsList.length === 0) return null
+
     return (
         <div className={'rounded-2xl bg-surface-card p-5'}>
             <h3 className={'mb-4 font-semibold text-foreground'}>
