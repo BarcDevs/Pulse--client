@@ -115,3 +115,10 @@ Auto-recorded decisions.
 | Date | Entry |
 |---|---|
 | 13/12/2026 | Server asks Launch Mailer before storing a launch code |
+
+## Analytics — [[decisions/analytics]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 14/12/2026 | Referral dashboard hides test and check sources |
