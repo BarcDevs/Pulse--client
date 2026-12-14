@@ -19,3 +19,11 @@
 **Why over alternatives:** A single point on an empty chart gives no reason to save; showing what tomorrow adds should raise signup from the guest screen.
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 14/12/2026 — Guest save dialog never opens by itself
+
+**Decision:** The 5.5s auto popup on the guest result screen is removed; the save dialog opens only from the save button or the guest check-in cap. The button reads "שמור את המעקב", without "in one tap". The saveDialog funnel step now means the guest asked to save.
+
+**Why over alternatives:** The timer covered the chart before an older user could read it, and "one tap" was untrue because terms must be accepted first.
+
+**Source:** user, auto-recorded: "recorded by the session"

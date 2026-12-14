@@ -123,3 +123,4 @@ Auto-recorded decisions.
 |---|---|
 | 14/12/2026 | Referral dashboard hides test and check sources |
 | 14/12/2026 | Guest screens: no banner, sample week behind today's point |
+| 14/12/2026 | Guest save dialog never opens by itself |
