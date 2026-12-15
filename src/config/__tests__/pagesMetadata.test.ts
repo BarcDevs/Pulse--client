@@ -1,28 +1,44 @@
-import { describe, expect, it } from 'vitest'
-
-import { createPageMetadata } from '@/config/pagesMetadata'
+import {
+    afterEach,
+    describe,
+    expect,
+    it,
+    vi
+} from 'vitest'
 
 const SITE_ORIGIN = 'https://pulserehab.app'
 
-describe('createPageMetadata', () => {
-    it('points the canonical url at the live domain', () => {
-        const metadata = createPageMetadata({
-            title: 'Community',
-            description: 'Community',
-            path: '/community'
-        })
-
-        expect(metadata.alternates?.canonical).toBe(`${SITE_ORIGIN}/community`)
+const canonicalFor = async (path: string) => {
+    vi.resetModules()
+    const { createPageMetadata } = await import('@/config/pagesMetadata')
+    const metadata = createPageMetadata({
+        title: 'Page',
+        description: 'Page',
+        path
     })
 
-    it('does not double the slash for the home page', () => {
-        const metadata = createPageMetadata({
-            title: 'Home',
-            description: 'Home',
-            path: '/'
-        })
+    return {
+        canonical: metadata.alternates?.canonical,
+        ogUrl: metadata.openGraph?.url
+    }
+}
 
-        expect(metadata.alternates?.canonical).toBe(`${SITE_ORIGIN}/`)
-        expect(metadata.openGraph?.url).toBe(`${SITE_ORIGIN}/`)
+describe('createPageMetadata', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs()
+    })
+
+    it.each([
+        ['', '/', `${SITE_ORIGIN}/`],
+        ['', '/community', `${SITE_ORIGIN}/community`],
+        [`${SITE_ORIGIN}/`, '/', `${SITE_ORIGIN}/`],
+        [`${SITE_ORIGIN}/`, '/community', `${SITE_ORIGIN}/community`]
+    ])('with hostname "%s", %s has canonical %s and no double slash', async (hostname, path, expected) => {
+        vi.stubEnv('NEXT_PUBLIC_HOSTNAME', hostname)
+
+        const { canonical, ogUrl } = await canonicalFor(path)
+
+        expect(canonical).toBe(expected)
+        expect(ogUrl).toBe(expected)
     })
 })

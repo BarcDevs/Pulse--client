@@ -5,6 +5,10 @@ import {
     vi
 } from 'vitest'
 
+vi.hoisted(() => {
+    process.env.NEXT_PUBLIC_HOSTNAME = ''
+})
+
 import { render } from '@testing-library/react'
 
 vi.mock('@/components/landing/LandingPageContent', () => ({
@@ -12,6 +16,8 @@ vi.mock('@/components/landing/LandingPageContent', () => ({
 }))
 
 import { SCHEMA_KEY, SCHEMA_TYPE } from '@/constants/structuredData'
+
+import { getAppMetadata } from '@/config/appMetadata'
 
 import Home from '@/app/page'
 
@@ -39,6 +45,12 @@ describe('home page JSON-LD', () => {
 
         expect(organization.url).toBe('https://pulserehab.app')
         expect(organization.logo).toBe('https://pulserehab.app/icon-512.png')
+    })
+
+    it('shares its domain with the Open Graph image base', () => {
+        const organization = nodeOfType(SCHEMA_TYPE.organization)!
+
+        expect(new URL(String(getAppMetadata().metadataBase)).origin).toBe(organization.url)
     })
 
     it('describes the website and links it to the organization', () => {
