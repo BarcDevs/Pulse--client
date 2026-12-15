@@ -25,6 +25,11 @@ const SECURITY_HEADERS = [
     // (or that opens it) can't reach it through window.opener. Google
     // sign-in is a full-page redirect, not a popup, so nothing relies on it
     { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+    // With COOP, isolates the page's process from cross-origin documents.
+    // credentialless, not require-corp: cross-origin images (Google avatars)
+    // still load, just without cookies, and none of them need any. Browsers
+    // that don't know credentialless (Safari) ignore the header
+    { key: 'Cross-Origin-Embedder-Policy', value: 'credentialless' },
     { key: 'X-Frame-Options', value: 'DENY' },
     { key: 'X-Content-Type-Options', value: 'nosniff' },
     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
