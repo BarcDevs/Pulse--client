@@ -14,10 +14,17 @@ const withBundleAnalyzer = bundleAnalyzer({
 // src/proxy.ts sets it (see src/lib/security/buildContentSecurityPolicy.ts).
 // X-Frame-Options covers browsers that ignore the policy's frame-ancestors
 const SECURITY_HEADERS = [
+    // Two years with preload, the values the HSTS preload list requires.
+    // The preload token alone changes nothing: the domain joins the list
+    // only once it is submitted at hstspreload.org
     {
         key: 'Strict-Transport-Security',
-        value: 'max-age=31536000; includeSubDomains'
+        value: 'max-age=63072000; includeSubDomains; preload'
     },
+    // Puts the page in its own browsing context group, so a page it opens
+    // (or that opens it) can't reach it through window.opener. Google
+    // sign-in is a full-page redirect, not a popup, so nothing relies on it
+    { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
     { key: 'X-Frame-Options', value: 'DENY' },
     { key: 'X-Content-Type-Options', value: 'nosniff' },
     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
