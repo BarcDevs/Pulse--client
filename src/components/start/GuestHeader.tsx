@@ -3,6 +3,8 @@ import { useTranslations } from 'next-intl'
 
 import { Badge } from '@/components/shared/badges/Badge'
 
+import { HEADER_LOGO_SRC } from '@/constants/brandAssets'
+
 import { appSettings } from '@/config/appSettings'
 
 import { startLocales } from '@/locales/startLocales'
@@ -14,7 +16,7 @@ export const GuestHeader = () => {
         <header className={'flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-5 md:h-16 md:px-12'}>
             <div className={'flex items-center gap-2'}>
                 <Image
-                    src={'/logos/PulseLogoNoCaption.webp'}
+                    src={HEADER_LOGO_SRC}
                     alt={''}
                     width={30}
                     height={30}
