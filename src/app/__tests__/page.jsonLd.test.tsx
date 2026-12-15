@@ -34,6 +34,13 @@ describe('home page JSON-LD', () => {
             .toEqual([SCHEMA_KEY.id, SCHEMA_KEY.type, 'email', 'logo', 'name', 'url'].sort())
     })
 
+    it('puts the organization on the live domain', () => {
+        const organization = nodeOfType(SCHEMA_TYPE.organization)!
+
+        expect(organization.url).toBe('https://pulserehab.app')
+        expect(organization.logo).toBe('https://pulserehab.app/icon-512.png')
+    })
+
     it('describes the website and links it to the organization', () => {
         const organization = nodeOfType(SCHEMA_TYPE.organization)!
         const webSite = nodeOfType(SCHEMA_TYPE.webSite)!
