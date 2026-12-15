@@ -250,6 +250,13 @@ AI data flow: the client makes no direct AI calls. `src/api/insight.ts` `fetchTo
 - Not tested: live CSPT exploitation; what Sentry actually stores for a real event; where `author.image`
   values come from.
 
+## Greadme follow-up (15/12/2026)
+Greadme's security checks are Lighthouse's Trust & Safety audits, and they failed on findings, not on missing headers. Fixed on `claude/greadme-critical-fixes-kkzby4`:
+- **CSP:** `script-src` adds `'unsafe-inline'` and `https:` as old-browser fallbacks (modern browsers ignore both once a nonce and `strict-dynamic` are present).
+- **HSTS:** `max-age=63072000; includeSubDomains; preload`. Joining the preload list itself is a manual submission at hstspreload.org and is hard to undo.
+- **COOP:** `Cross-Origin-Opener-Policy: same-origin` (Google sign-in is a redirect, not a popup). No COEP: `require-corp` would block Google avatars.
+- **Trusted Types:** `require-trusted-types-for 'script'` in `Content-Security-Policy-Report-Only`, reporting to Sentry. Enforce it in the main policy once the reports are clean; until then Lighthouse still flags it.
+
 ## Owner responses & recommendations
 None yet. Add one `### <ID>` section per finding as decisions come in (see the skill's "After the report").
 
