@@ -5,6 +5,7 @@ import Link from 'next/link'
 
 import { cn } from '@/lib/utils'
 
+import { HEADER_LOGO_SRC } from '@/constants/brandAssets'
 import { ROUTES } from '@/constants/routes'
 
 import { appSettings } from '@/config/appSettings'
@@ -29,7 +30,7 @@ export const Logo = ({
         >
             <div className={'flex size-10 items-center justify-center rounded-xl'}>
                 <Image
-                    src={'/logos/PulseLogoNoCaption.webp'}
+                    src={HEADER_LOGO_SRC}
                     alt={''}
                     width={40}
                     height={40}

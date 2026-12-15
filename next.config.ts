@@ -19,6 +19,17 @@ const withBundleAnalyzer = bundleAnalyzer({
 // HSTS max-age is in seconds
 const HSTS_MAX_AGE_SECONDS = (2 * yearInMs) / secondInMs
 
+// Files in public/logos and public/assets keep their names, so browsers
+// may keep them a year. Never replace one in place: give the new version a
+// new file name, or visitors keep seeing the old one
+const STATIC_ASSET_MAX_AGE_SECONDS = yearInMs / secondInMs
+const STATIC_ASSET_HEADERS = [
+    {
+        key: 'Cache-Control',
+        value: `public, max-age=${STATIC_ASSET_MAX_AGE_SECONDS}`
+    }
+]
+
 // The Content-Security-Policy is not here: it carries a per-request nonce, so
 // src/proxy.ts sets it (see src/lib/security/buildContentSecurityPolicy.ts).
 // X-Frame-Options covers browsers that ignore the policy's frame-ancestors
@@ -62,6 +73,13 @@ const nextConfig: NextConfig = {
     images: {
         unoptimized: true
     },
+    compiler: {
+        // Drops the Sentry SDK's debug logging from the bundle. It only runs
+        // with Sentry.init({ debug: true }), which this app never sets
+        define: {
+            __SENTRY_DEBUG__: false
+        }
+    },
     experimental: {
         agentUpgrade: 'security',
         // The /api proxy gives up after 30 s by default, and continuing a chat
@@ -76,7 +94,9 @@ const nextConfig: NextConfig = {
                 // server's helmet(), and two policies on one response conflict
                 source: '/((?!api/).*)',
                 headers: SECURITY_HEADERS
-            }
+            },
+            { source: '/logos/:path*', headers: STATIC_ASSET_HEADERS },
+            { source: '/assets/:path*', headers: STATIC_ASSET_HEADERS }
         ]
     },
     async rewrites() {

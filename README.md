@@ -269,6 +269,8 @@ Production runs on **AWS EC2+Docker** at https://pulserehab.app, on a separate i
 
 Can also be triggered manually: `gh workflow run deploy.yml --ref main`.
 
+**Static files** — `public/logos/` and `public/assets/` are sent with `Cache-Control: public, max-age=31536000` (`next.config.ts`), so browsers keep them a year. Never replace one of those files in place: give the new version a new file name, or returning visitors keep the old one. Other `public/` files (favicon, `sw.js`) keep Next's default `max-age=0`.
+
 Also mirrored to **Vercel** at https://pulse-rehab.vercel.app (automatic builds from `main`) for preview/staging convenience — not the production origin.
 
 ---
