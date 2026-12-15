@@ -28,7 +28,7 @@ export const getAppMetadata = (): Metadata => ({
         description: APP_DESCRIPTION,
         images: [
             {
-                url: '/assets/Pulse-OG-Image.png',
+                url: '/assets/Pulse-OG-image.png',
                 width: 1200,
                 height: 634,
                 alt: `${appSettings.brandName} - Your Recovery Companion`,

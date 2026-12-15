@@ -27,4 +27,9 @@ describe('page security headers', () => {
     it('isolates the browsing context with a same-origin COOP', async () => {
         expect(await pageHeader('Cross-Origin-Opener-Policy')).toBe('same-origin')
     })
+
+    // credentialless, not require-corp: require-corp blocks Google avatars
+    it('isolates embedded resources with COEP credentialless', async () => {
+        expect(await pageHeader('Cross-Origin-Embedder-Policy')).toBe('credentialless')
+    })
 })
