@@ -33,7 +33,7 @@ const variantStyles: Record<ButtonVariant, { uiVariant: UiButtonProps['variant']
     },
     onGradient: {
         uiVariant: 'default',
-        className: 'bg-white text-primary-gradient-start hover:bg-white/90'
+        className: 'bg-white text-primary-gradient-end hover:bg-white/90'
     }
 }
 

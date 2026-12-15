@@ -30,12 +30,15 @@ const directive = (policy: string, name: string) =>
         .split(' ') ?? []
 
 describe('buildContentSecurityPolicy', () => {
-    it('allows scripts only by nonce and never unsafe-inline', () => {
+    it('allows scripts by nonce, with old-browser fallbacks that the nonce cancels', () => {
         const scripts = directive(build(), 'script-src')
 
         expect(scripts).toContain("'nonce-abc123'")
         expect(scripts).toContain("'strict-dynamic'")
-        expect(scripts).not.toContain("'unsafe-inline'")
+        // Ignored by every browser that supports nonces and strict-dynamic,
+        // so they are safe only next to both
+        expect(scripts).toContain("'unsafe-inline'")
+        expect(scripts).toContain('https:')
         expect(scripts).not.toContain("'unsafe-eval'")
     })
 

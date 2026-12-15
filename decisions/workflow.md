@@ -49,3 +49,15 @@ When you relay an approval yourself: quote the user's words verbatim, name the a
 **Why over alternatives:** keeping both gave no extra protection for a release the owner had already cleared with `ship-ok`, and it blocked releases the ship rules let through.
 
 **How to apply:** the deploy job keeps `environment: aws-production`: the deploy role's IAM trust policy accepts tokens only from that environment, so removing the line would break the deploy. Keep the environment's branch policy (`main` only). The job guard against fork PRs in `deploy.yml` is a separate control and stays. A held release is cleared with `ship-ok` (or by removing `needs-review`) and then needs a manual Deploy re-run, as recorded in `corrections/dev-workflow.md` (30/11/2026).
+
+---
+
+## 15/12/2026 — Every fix ships with a regression test
+
+**Problem:** the Greadme fixes (#129, #130) shipped with tests for only some of the changes: the headers in `next.config`, the button contrast, the heading order, the page's JSON-LD and the OG image path had none, so a later edit could undo any of them silently. Nothing in `CLAUDE.md` or `CORE_RULES.md` asked for regression tests.
+
+**Decision (owner):** "צריך הכל." Every fix comes with a regression test that fails before the fix and passes after it, recorded as a rule in `CLAUDE.md` ("Regression Tests").
+
+**Why over alternatives:** a rule only in chat or agent memory does not reach the next session; `CLAUDE.md` is loaded every session.
+
+**How to apply:** write the test with the fix, prove it fails with the fix reverted, and say in the commit and PR when a fix cannot be tested here.

@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 import { buildContentSecurityPolicy } from '@/lib/security/buildContentSecurityPolicy'
+import { buildTrustedTypesReportOnlyPolicy } from '@/lib/security/buildTrustedTypesReportOnlyPolicy'
 
 import appConfig, { isDev } from '@/config'
 
 import { localeMiddleware } from '@/middleware/locale'
 
 const CSP_HEADER = 'Content-Security-Policy'
+const CSP_REPORT_ONLY_HEADER = 'Content-Security-Policy-Report-Only'
 const NONCE_HEADER = 'x-nonce'
 
 export const proxy = (
@@ -29,6 +31,10 @@ export const proxy = (
         NextResponse.next({ request: { headers: requestHeaders } })
     )
     next.headers.set(CSP_HEADER, policy)
+    next.headers.set(
+        CSP_REPORT_ONLY_HEADER,
+        buildTrustedTypesReportOnlyPolicy(appConfig.sentryDsn)
+    )
 
     return next
 }

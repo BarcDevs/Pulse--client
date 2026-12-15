@@ -21,9 +21,9 @@ export const StepItem = ({
                 <span className={'text-sm font-bold text-primary-foreground'}>{stepNumber}</span>
             </div>
             <div>
-                <h4 className={'mb-1.5 text-base font-bold text-foreground'}>
+                <h3 className={'mb-1.5 text-base font-bold text-foreground'}>
                     {t(titleKey)}
-                </h4>
+                </h3>
                 <p className={'text-sm leading-relaxed text-muted-foreground'}>
                     {t(descKey)}
                 </p>
