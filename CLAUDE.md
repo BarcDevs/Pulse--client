@@ -33,6 +33,9 @@ One routine watches this project. List/manage at https://claude.ai/code/routines
 **Surgical:** Touch only what you must. Don't improve adjacent code. Match existing style. Mention unrelated dead code — don't delete it. Remove only imports/vars YOUR changes made unused.
 **Goal-driven:** Define success criteria before starting. For multi-step tasks, state a plan: `1. [step] → verify: [check]`. Loop until verified.
 
+## Regression Tests (Bar, 15/12/2026)
+**Every fix ships with a regression test** in the same change: a test that fails without the fix and passes with it. Before committing, revert the fix locally, run the test and see it fail, then restore the fix. This covers config and headers (`next.config.ts`), styles that carry a requirement (contrast, heading order) and metadata (asset paths), not only logic. If a fix truly cannot be tested in this repo (live infrastructure, a third-party page), say so in the commit body and in the PR, with why. Decision record: `decisions/workflow.md`.
+
 ## Shared Checkouts & Other Sessions
 Another Claude session may be working in this repo, on the same branch or in a sibling worktree. Check `ListAgents` for a busy session before touching git state.
 **Before any merge, rebase, checkout, reset, stash, or branch/worktree deletion in a checkout another session may be using, message that session first and wait for its reply.** Never leave the shared tree mid-operation (unresolved merge, mid-rebase). Path-scoped commits (`git commit -- <paths>`) of files you changed are fine without asking. The user naming a session to coordinate with is not the same as it owning the work: confirm who actually owns a worktree before merging or pruning it.
