@@ -255,7 +255,8 @@ Greadme's security checks are Lighthouse's Trust & Safety audits, and they faile
 - **CSP:** `script-src` adds `'unsafe-inline'` and `https:` as old-browser fallbacks (modern browsers ignore both once a nonce and `strict-dynamic` are present).
 - **HSTS:** `max-age=63072000; includeSubDomains; preload`. Joining the preload list itself is a manual submission at hstspreload.org and is hard to undo.
 - **COOP:** `Cross-Origin-Opener-Policy: same-origin` (Google sign-in is a redirect, not a popup). No COEP: `require-corp` would block Google avatars.
-- **Trusted Types:** `require-trusted-types-for 'script'` in `Content-Security-Policy-Report-Only`, reporting to Sentry. Enforce it in the main policy once the reports are clean; until then Lighthouse still flags it.
+- **COEP:** `Cross-Origin-Embedder-Policy: credentialless` (follow-up PR). Cross-origin images load without cookies, so Google avatars keep working; Safari ignores the value.
+- **Trusted Types:** `require-trusted-types-for 'script'` in `Content-Security-Policy-Report-Only`, reporting to Sentry. Enforce it in the main policy once the reports are clean; until then Lighthouse still flags it. Enforcing needs a policy first: React itself sets `innerHTML = '<script></script>'` when it renders a `<script>` on the client (the landing page JSON-LD after a client navigation), and enforcement blocks that string.
 
 ## Owner responses & recommendations
 None yet. Add one `### <ID>` section per finding as decisions come in (see the skill's "After the report").
