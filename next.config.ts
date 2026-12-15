@@ -73,6 +73,13 @@ const nextConfig: NextConfig = {
     images: {
         unoptimized: true
     },
+    compiler: {
+        // Drops the Sentry SDK's debug logging from the bundle. It only runs
+        // with Sentry.init({ debug: true }), which this app never sets
+        define: {
+            __SENTRY_DEBUG__: false
+        }
+    },
     experimental: {
         agentUpgrade: 'security',
         // The /api proxy gives up after 30 s by default, and continuing a chat
