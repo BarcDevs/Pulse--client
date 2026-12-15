@@ -18,10 +18,10 @@ export const createPageMetadata = (
     input: PageMetadataInput
 ): Metadata => {
     const appMetadata = getAppMetadata()
-    const siteUrl = appMetadata.metadataBase!.toString()
-    const canonicalUrl = input.path
-        ? `${siteUrl}${input.path}`
-        : siteUrl
+    const canonicalUrl = new URL(
+        input.path ?? '/',
+        appMetadata.metadataBase!
+    ).toString()
 
     return {
         ...appMetadata,
