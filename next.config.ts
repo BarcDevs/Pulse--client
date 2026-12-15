@@ -1,14 +1,23 @@
+import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 import bundleAnalyzer from '@next/bundle-analyzer'
 
-import packageJson from './package.json' with { type: 'json' }
+import {
+    minuteInMs,
+    secondInMs,
+    yearInMs
+} from './src/constants/time'
+import packageJson from './package.json'
 
 const withNextIntl = createNextIntlPlugin('./src/lib/language/request.ts')
 
 const withBundleAnalyzer = bundleAnalyzer({
     enabled: process.env.ANALYZE === 'true'
 })
+
+// HSTS max-age is in seconds
+const HSTS_MAX_AGE_SECONDS = (2 * yearInMs) / secondInMs
 
 // The Content-Security-Policy is not here: it carries a per-request nonce, so
 // src/proxy.ts sets it (see src/lib/security/buildContentSecurityPolicy.ts).
@@ -19,7 +28,7 @@ const SECURITY_HEADERS = [
     // only once it is submitted at hstspreload.org
     {
         key: 'Strict-Transport-Security',
-        value: 'max-age=63072000; includeSubDomains; preload'
+        value: `max-age=${HSTS_MAX_AGE_SECONDS}; includeSubDomains; preload`
     },
     // Puts the page in its own browsing context group, so a page it opens
     // (or that opens it) can't reach it through window.opener. Google
@@ -42,8 +51,7 @@ const SECURITY_HEADERS = [
     }
 ]
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
     output: 'standalone',
     poweredByHeader: false,
     // Build version, sent with the what's new request so the server never
@@ -58,7 +66,7 @@ const nextConfig = {
         agentUpgrade: 'security',
         // The /api proxy gives up after 30 s by default, and continuing a chat
         // in another language can take up to 45 s
-        proxyTimeout: 60_000,
+        proxyTimeout: minuteInMs,
         optimizePackageImports: ['radix-ui']
     },
     async headers() {

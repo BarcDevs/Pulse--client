@@ -30,7 +30,6 @@ const config = [
             '.idea',
             'eslint.config.mjs',
             'postcss.config.mjs',
-            'next.config.ts',
             'next-env.d.ts',
             '**/*.yml',
             '**/*.yaml',
