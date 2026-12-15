@@ -46,7 +46,7 @@ Any link can carry `?ref=<source>`, `utm_source` and `utm_campaign`, each option
 Two more funnel steps are reported with `useRecordReferralEvent` (`POST /referral/events`, once per page load (the server keeps the first time), failures ignored): `saveDialog` when `SaveProgressDialog` opens and `dashboard` when `DashboardPageContent` mounts. The server keeps the first time and ignores users with no referral.
 
 **What's new popup**
-After each release with changes users can see, a small popup (`WhatsNewDialog`, mounted in the root layout) lists them once. `useWhatsNew` calls `GET /changelog/unseen?clientVersion=<build>` once per session, after the terms popup is done; the build version comes from `package.json` through `next.config.mjs` (`env.APP_VERSION`, read in `config.appVersion`), so the server never shows an entry for a client that is not live yet. Several missed versions show together, newest first (at most 5). Closing posts the newest shown version to `POST /changelog/seen`; a failed save only means the popup shows again next visit. Each item comes in Hebrew and English and the popup shows the app's language. New accounts never see entries published before they signed up. The entries are written in the server repo (`src/constants/changelogEntries.ts`), after this repo's `feat` commit bumps the version.
+After each release with changes users can see, a small popup (`WhatsNewDialog`, mounted in the root layout) lists them once. `useWhatsNew` calls `GET /changelog/unseen?clientVersion=<build>` once per session, after the terms popup is done; the build version comes from `package.json` through `next.config.ts` (`env.APP_VERSION`, read in `config.appVersion`), so the server never shows an entry for a client that is not live yet. Several missed versions show together, newest first (at most 5). Closing posts the newest shown version to `POST /changelog/seen`; a failed save only means the popup shows again next visit. Each item comes in Hebrew and English and the popup shows the app's language. New accounts never see entries published before they signed up. The entries are written in the server repo (`src/constants/changelogEntries.ts`), after this repo's `feat` commit bumps the version.
 
 Profiles capture bio, location, timezone, and emerging personalization through health interests and activity preferences. These support improved recommendations and community connection.
 
@@ -257,7 +257,7 @@ not meant for that.
 
 ## Deployment
 
-Production runs on **AWS EC2+Docker** at https://pulserehab.app, on a separate instance from the server (blast-radius isolation). The client is the sole public front door — `next.config.mjs` proxies `/api/:path*` to the server over a private VPC connection, so browsers only ever talk to one origin (no CORS).
+Production runs on **AWS EC2+Docker** at https://pulserehab.app, on a separate instance from the server (blast-radius isolation). The client is the sole public front door — `next.config.ts` proxies `/api/:path*` to the server over a private VPC connection, so browsers only ever talk to one origin (no CORS).
 
 **Ingress** — Cloudflare reaches the box only through a Cloudflare Tunnel (the `cloudflared` compose service on the app box, outbound-only, token in Secrets Manager `pulse/app/CLOUDFLARE_TUNNEL_TOKEN`; the deploy script no longer starts it). The app binds to `127.0.0.1:80` and the security group has no public HTTP/HTTPS ingress, so the origin can't be hit directly.
 
@@ -286,7 +286,7 @@ Every push to `development` auto-deploys a staging build, isolated from producti
 
 **Branch-scoped env vars** — `NEXT_PUBLIC_SERVER_URL` is overridden for `preview` + `development` branch only (`vercel env ls preview`), pointing at the staging server. All other preview branches fall back to the default value.
 
-**Backend URL variable** — the `/api` rewrite in `next.config.mjs` reads `SERVER_URL` first and falls back to `NEXT_PUBLIC_SERVER_URL` (kept so the Vercel preview override above keeps working). The EC2 Docker build passes only the non-public `SERVER_URL`, so the private backend address is never inlined into the browser bundle. Don't reintroduce a `NEXT_PUBLIC_` copy or read it from `src/config`.
+**Backend URL variable** — the `/api` rewrite in `next.config.ts` reads `SERVER_URL` first and falls back to `NEXT_PUBLIC_SERVER_URL` (kept so the Vercel preview override above keeps working). The EC2 Docker build passes only the non-public `SERVER_URL`, so the private backend address is never inlined into the browser bundle. Don't reintroduce a `NEXT_PUBLIC_` copy or read it from `src/config`.
 
 **Gotcha:** `NEXT_PUBLIC_*` vars are inlined into the JS bundle at build time. Adding/changing one does **not** affect already-deployed builds — trigger a rebuild:
 ```bash

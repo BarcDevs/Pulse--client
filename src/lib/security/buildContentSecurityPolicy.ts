@@ -28,7 +28,10 @@ type PolicyOptions = {
 /** Enforced Content-Security-Policy, built per request because scripts are
  * allowed by nonce. `strict-dynamic` lets a nonced script load the scripts it
  * needs, so no script host is allowlisted and inline scripts without the
- * nonce are blocked. Styles keep `unsafe-inline`: UI libraries write style
+ * nonce are blocked. `'unsafe-inline'` and `https:` are fallbacks for old
+ * browsers only: a browser that knows nonces ignores `'unsafe-inline'`, and one
+ * that knows `strict-dynamic` ignores `https:` (Google's strict CSP; without
+ * them Lighthouse's CSP check fails). Styles keep `unsafe-inline`: UI libraries write style
  * attributes and a runtime <style> tag (toasts), which a style nonce cannot
  * cover, and style injection is not script execution.
  * Image hosts come from `TRUSTED_IMAGE_HOSTS`; the Sentry origin and the
@@ -47,6 +50,8 @@ export const buildContentSecurityPolicy = ({
             "'self'",
             `'nonce-${nonce}'`,
             "'strict-dynamic'",
+            "'unsafe-inline'",
+            'https:',
             // React reconstructs server error stacks with eval in development
             ...(isDev ? ["'unsafe-eval'"] : [])
         ],

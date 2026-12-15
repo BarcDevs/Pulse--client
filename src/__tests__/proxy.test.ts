@@ -38,9 +38,11 @@ describe('proxy', () => {
         expect(policy).not.toContain("script-src 'self' 'unsafe-inline'")
     })
 
-    it('never uses the report-only header, so the policy is enforced', () => {
-        expect(run().headers.get('content-security-policy-report-only'))
-            .toBeNull()
+    it('uses the report-only header for Trusted Types alone, so the main policy stays enforced', () => {
+        const reportOnly = run().headers.get('content-security-policy-report-only')!
+
+        expect(reportOnly).toContain("require-trusted-types-for 'script'")
+        expect(reportOnly).not.toContain('script-src')
     })
 
     it('forwards the same nonce and policy to Next on the request', () => {

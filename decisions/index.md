@@ -21,6 +21,7 @@ How Claude sessions coordinate with each other.
 | 10/10/2026 | Scoped standing authorization: a relayed approval from an interactive, busy local session counts for local reversible git work only (verbatim rule) |
 | 21/10/2026 | The client Sentry watcher files issues and also reads user feedback; the shared fixer routine plans, waits for approval and fixes |
 | 01/12/2026 | The ship rules are the only deploy gate: no required reviewer on `aws-production` |
+| 15/12/2026 | Every fix ships with a regression test that fails without the fix (rule in `CLAUDE.md`) |
 
 ## Dashboard — [[decisions/dashboard]]
 What the dashboard cards show and when.

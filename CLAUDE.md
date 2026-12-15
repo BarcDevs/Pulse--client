@@ -4,7 +4,7 @@ Pulse — Recovery support platform. Next.js 16, React 19, TypeScript, TanStack 
 Server: `../pulse--server`.
 
 ## Production
-Live at https://pulserehab.app — AWS EC2+Docker, separate instance from the server. Client is the sole public front door (`next.config.mjs` proxies `/api/:path*` to the server over private VPC). Push to `main` passing CI auto-deploys via `.github/workflows/deploy.yml` (blue/green swap over SSM, see `scripts/deploy/ec2-redeploy.sh`). Vercel deploy still runs in parallel for preview/staging — not production.
+Live at https://pulserehab.app — AWS EC2+Docker, separate instance from the server. Client is the sole public front door (`next.config.ts` proxies `/api/:path*` to the server over private VPC). Push to `main` passing CI auto-deploys via `.github/workflows/deploy.yml` (blue/green swap over SSM, see `scripts/deploy/ec2-redeploy.sh`). Vercel deploy still runs in parallel for preview/staging — not production.
 
 ## MCP Servers
 `.mcp.json` (this repo only, not shared with sibling projects) has:
@@ -32,6 +32,9 @@ One routine watches this project. List/manage at https://claude.ai/code/routines
 **Simplicity:** Minimum code that solves the problem. No extra features, abstractions, flexibility, or impossible-scenario handling. 200 lines that could be 50 → rewrite.
 **Surgical:** Touch only what you must. Don't improve adjacent code. Match existing style. Mention unrelated dead code — don't delete it. Remove only imports/vars YOUR changes made unused.
 **Goal-driven:** Define success criteria before starting. For multi-step tasks, state a plan: `1. [step] → verify: [check]`. Loop until verified.
+
+## Regression Tests (Bar, 15/12/2026)
+**Every fix ships with a regression test** in the same change: a test that fails without the fix and passes with it. Before committing, revert the fix locally, run the test and see it fail, then restore the fix. This covers config and headers (`next.config.ts`), styles that carry a requirement (contrast, heading order) and metadata (asset paths), not only logic. If a fix truly cannot be tested in this repo (live infrastructure, a third-party page), say so in the commit body and in the PR, with why. Decision record: `decisions/workflow.md`.
 
 ## Shared Checkouts & Other Sessions
 Another Claude session may be working in this repo, on the same branch or in a sibling worktree. Check `ListAgents` for a busy session before touching git state.
