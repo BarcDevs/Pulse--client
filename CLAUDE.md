@@ -4,7 +4,7 @@ Pulse — Recovery support platform. Next.js 16, React 19, TypeScript, TanStack 
 Server: `../pulse--server`.
 
 ## Production
-Live at https://pulserehab.app — AWS EC2+Docker, separate instance from the server. Client is the sole public front door (`next.config.ts` proxies `/api/:path*` to the server over private VPC). Push to `main` passing CI auto-deploys via `.github/workflows/deploy.yml` (blue/green swap over SSM, see `scripts/deploy/ec2-redeploy.sh`). Vercel deploy still runs in parallel for preview/staging — not production.
+Live at https://pulserehab.app — AWS EC2+Docker, on the same instance as the server and chat (`t3.small`, verified 07/12/2026). Client is the sole public front door (`next.config.mjs` proxies `/api/:path*` to the server). Push to `main` passing CI auto-deploys via `.github/workflows/deploy.yml` (blue/green swap over SSM, see `scripts/deploy/ec2-redeploy.sh`). Vercel deploy still runs in parallel for preview/staging — not production.
 
 ## MCP Servers
 `.mcp.json` (this repo only, not shared with sibling projects) has:
@@ -67,16 +67,22 @@ Every non-blocking finding from a review agent (`review-agents`, `/code-review`,
 - The fixer routine (`prod-error-fixer`, step 5) already files its LOW/MEDIUM findings as `[review]` GitHub issues: such an issue is the record, do not duplicate it here.
 - A cleanup pass takes the `open` rows, fixes them, and flips each to `done` with the commit hash.
 
+## Codex as External Reviewer (standing, Bar 02/12/2026)
+Before any future non-trivial change (a plan, a refactor, a design choice; not typos or docs), run Codex through the CLI as an outside reviewer: `codex exec -m gpt-6-luna --sandbox read-only --skip-git-repo-check "<prompt>"`. Present the plan neutrally (no "I think X is right"), let it object, answer its points, debate for a few rounds, and bring Bar only the disagreements that remain. Codex runs read-only; it never edits. Model: `gpt-6-luna` (set in `~/.codex/config.toml`; `gpt-5.5` is not available on Bar's ChatGPT account, the catalog is `codex debug models`). Not set up as a hook yet: do it by hand until Bar asks otherwise.
+
 ## Docs Sync
 New feature added → update client README, server PRD, AND server README same time, every time.
 AI insight texts are short by design (about two sentences; the daily observation title is 5 words or fewer in Hebrew, 7 in English). Layouts must not assume long text. Limits live in the server's `TEXT_LIMITS` table (`src/constants/aiInsight/textLimits.ts`); the client README states this.
+
+## Deployment & Architecture Docs Sync (Bar, 07/12/2026)
+Any change to Pulse deployment or architecture (instances, instance type, containers, services, ports, networking, databases, queues, deploy flow, secrets layout) updates every place that describes it, in the same change, across all three repos (`pulse--client`, `pulse--server`, `pulse--chat`): each `CLAUDE.md`, `README.md`, `docs/` (deployment docs), the server PRD, and the `pulse-deploy` skill. Before finishing, grep all three repos for the old value and leave no stale copy. A fact read from a doc about live infrastructure is checked against AWS before it is relied on.
 
 ## Design Files
 `docs/design/` — design system, JSX screen specs and OTP emails from Claude Design (reference when building UI). Older sessions/skills may still say `.claude/design/`; same content. **The current design source of truth is the Claude Design canvas https://claude.ai/artifact/YQvB1tFHNgzK74MvfgomPY** (page "Pulse Prototype", screens via its sidebar, files under `project/`); the local copies can be older, so check the canvas first. Details in `docs/design/README.md`.
 Design-system elements with their own reusable look (buttons, badges; even one variant) get one base in `src/components/shared/<group>/` (look variants like primary/secondary/ghost are a variant style object on it) plus a separate component per distinct type (e.g. `TextButton`, `IconButton`), built from tokens. Every button uses a type, even with no `className` today. Primitives the design does not style stay a direct `ui/` import, no wrapper. Read `workflow/12-design-system-variants.md` before adding one.
 
 ## Code Style
-Rules in `CORE_RULES.md`. Follow them exactly.
+Rules in `CORE_RULES.md` and `CLEAN_CODE.md`. Non-negotiable — follow exactly.
 
 ### Quick Checklist
 Arrow functions | Single quotes | No semicolons | 4-space indent | Nested content on new lines
