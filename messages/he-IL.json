@@ -2110,5 +2110,42 @@
       "version": "גרסה {version}",
       "close": "הבנתי"
     }
+  },
+  "admin": {
+    "funnel": {
+      "title": "משפך הפניות",
+      "subtitle": "מי נכנס מכל קישור, ועד כמה הוא התקדם.",
+      "adminOnly": "העמוד הזה פתוח לאדמין בלבד.",
+      "empty": "אין עדיין נתונים בטווח הזה.",
+      "testNote": "מקורות שיש להם \"test\" או \"check\" בשם לא נספרים.",
+      "saveNote": "השלב \"ביקשו לשמור\" סופר רק אורחים שלחצו על שמירה, ולכן אי אפשר להשוות אותו למספרים הישנים.",
+      "steps": {
+        "visited": "נכנסו לקישור",
+        "guest": "פתחו סשן אורח",
+        "checkedIn": "צ'ק-אין ראשון",
+        "saveDialog": "ביקשו לשמור",
+        "signedUp": "נרשמו",
+        "dashboard": "הגיעו לדשבורד"
+      },
+      "extras": {
+        "noCheckIn": "נכנסו בלי צ'ק-אין",
+        "returnedD1": "חזרו ביום 1",
+        "returnedD7": "חזרו ביום 7",
+        "signedUpGoogle": "נרשמו עם Google",
+        "signedUpEmail": "נרשמו עם אימייל",
+        "emailVerified": "אימתו אימייל",
+        "medianHoursToSignup": "זמן חציוני עד הרשמה",
+        "hours": "{count} שעות"
+      },
+      "referrals": {
+        "title": "הפניות בודדות",
+        "entered": "נכנס",
+        "reached": "התקדם עד",
+        "checkIns": "צ'ק-אינים",
+        "signup": "הרשמה",
+        "google": "Google",
+        "email": "אימייל"
+      }
+    }
   }
 }

@@ -2110,5 +2110,42 @@
       "version": "Version {version}",
       "close": "Got it"
     }
+  },
+  "admin": {
+    "funnel": {
+      "title": "Referral funnel",
+      "subtitle": "Who came in through each link, and how far they got.",
+      "adminOnly": "This page is for admins only.",
+      "empty": "No data in this range yet.",
+      "testNote": "Sources with \"test\" or \"check\" in the name are not counted.",
+      "saveNote": "The \"Asked to save\" step counts only guests who tapped save, so it does not compare with the older numbers.",
+      "steps": {
+        "visited": "Opened the link",
+        "guest": "Started a guest session",
+        "checkedIn": "First check-in",
+        "saveDialog": "Asked to save",
+        "signedUp": "Signed up",
+        "dashboard": "Reached the dashboard"
+      },
+      "extras": {
+        "noCheckIn": "Entered without a check-in",
+        "returnedD1": "Returned on day 1",
+        "returnedD7": "Returned on day 7",
+        "signedUpGoogle": "Signed up with Google",
+        "signedUpEmail": "Signed up with email",
+        "emailVerified": "Verified email",
+        "medianHoursToSignup": "Median time to sign up",
+        "hours": "{count} hours"
+      },
+      "referrals": {
+        "title": "Individual referrals",
+        "entered": "Entered",
+        "reached": "Got as far as",
+        "checkIns": "Check-ins",
+        "signup": "Signup",
+        "google": "Google",
+        "email": "Email"
+      }
+    }
   }
 }

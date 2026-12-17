@@ -20,6 +20,7 @@ export const ROUTES = {
     RECOVERY_GOALS: '/recovery-goals',
     CONTACT_SUPPORT: '/contact-support',
     PROGRESS: '/progress',
+    ADMIN_FUNNEL: '/admin/funnel',
     STATUS: '/status',
     NETWORK_ERROR: '/network-error',
     LOGOUT: '/logout',
