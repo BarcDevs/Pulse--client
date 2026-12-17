@@ -202,7 +202,7 @@ describe(
                                 mockCreatePost
                                     .mockRejectedValueOnce(error)
 
-                                expect(
+                                await expect(
                                     submitForm(mockPost)
                                 ).rejects.toThrow('Network error')
                             })
@@ -215,7 +215,7 @@ describe(
                                 mockUpdatePost
                                     .mockRejectedValueOnce(error)
 
-                                expect(
+                                await expect(
                                     submitForm(
                                         mockPost,
                                         'invalid-id'
