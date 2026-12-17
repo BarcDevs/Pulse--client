@@ -1,3 +1,6 @@
+import type { FunnelSource } from '@/types/referralFunnel'
+import type { Response } from '@/types/responses'
+
 import type { Referral } from '@/utils/referralSource'
 
 import { api } from '@/api/index'
@@ -21,4 +24,11 @@ export const recordReferralEvent = async (
         ENDPOINTS.referral.events,
         { type }
     )
+}
+
+export const fetchReferralFunnel = async (): Promise<FunnelSource[]> => {
+    const res = await api.get<Response<FunnelSource[]>>(
+        ENDPOINTS.referral.funnel
+    )
+    return res.data.data
 }
