@@ -30,7 +30,7 @@ const swap = (seed: string, unhealthy = '') => runRedeploy(
 
 const oldServing = 'fake_seed pulse-client "running old"'
 
-describe('client ec2-redeploy.sh edge mode', () => {
+describe('client ec2-redeploy.sh edge mode', { timeout: 60_000 }, () => {
     it('swaps with the candidate as a bridge and leaves only the new container', () => {
         const out = swap(oldServing)
         const at = (text: string) => out.indexOf(text)

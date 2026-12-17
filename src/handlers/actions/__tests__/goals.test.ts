@@ -161,7 +161,7 @@ describe(
                                 const error = new Error('Network error')
                                 mockCreateGoal.mockRejectedValueOnce(error)
 
-                                expect(
+                                await expect(
                                     handleGoalSave(mockData as never)
                                 ).rejects.toThrow('Network error')
                             })
@@ -172,7 +172,7 @@ describe(
                                 const error = new Error('Goal not found')
                                 mockUpdateGoal.mockRejectedValueOnce(error)
 
-                                expect(
+                                await expect(
                                     handleGoalSave(mockData as never, mockGoal as never)
                                 ).rejects.toThrow('Goal not found')
                             })

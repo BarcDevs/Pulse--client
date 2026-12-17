@@ -82,7 +82,8 @@ export const ENDPOINTS = {
     },
     referral: {
         base: '/referral',
-        events: '/referral/events'
+        events: '/referral/events',
+        funnel: '/referral/funnel'
     },
 
     checkIn: {
