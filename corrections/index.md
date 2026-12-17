@@ -108,6 +108,7 @@ Releases, deploys and tooling that only runs on the owner's machine.
 | 10/12/2026 | Merge and cherry-pick in my own worktree, not a shared one |
 | 10/12/2026 | Add the ship-ok label yourself in interactive sessions without asking |
 | 10/12/2026 | Asked Bar for ship-ok instead of adding it myself |
+| 13/12/2026 | Add ship-ok without asking in interactive sessions |
 
 ## Deployment — [[corrections/deployment]]
 Auto-recorded corrections.
@@ -115,3 +116,34 @@ Auto-recorded corrections.
 | Date | Entry |
 |---|---|
 | 14/12/2026 | Blocked migration: hand over the script immediately |
+
+## Ai And Rag — [[corrections/ai-and-rag]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 03/12/2026 | RAG decision was Bedrock, not Titan specifically |
+| 03/12/2026 | RAG evaluation runs fully automatically, no manual review by Bar |
+| 09/12/2026 | Remove every leftover when a model or provider leaves prod |
+
+## Workflow — [[corrections/workflow]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Run only the tests related to the change |
+| 17/12/2026 | Collector drafts on Sonnet, Duet reviews on Opus |
+
+## Guest Mode — [[corrections/guest-mode]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Guest insights use the same pipeline as signed-in users |
+
+## Agent Models — [[corrections/agent-models]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 17/12/2026 | Collector writes drafts on Sonnet; Duet reviews them on Opus |

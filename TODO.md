@@ -146,6 +146,8 @@ Behavioral intelligence systems require medical/legal caution, behavioral tuning
 | ~~15~~ | ~~`messages/he-IL.json`~~ | ~~`progress.stats.streak.personalBest`~~ | ~~**[Bug]** Dash next to `{days}` number broke Hebrew bidi text ordering ("שיא אישי - 1 ימים" rendered reversed) — changed dash to colon~~ |
 | ~~16~~ | ~~`src/components/shared/charts/TrendChart.tsx`, `ChartTooltip.tsx`~~ | ~~—~~ | ~~**[Bug]** No-data days (leading/trailing, not between two real check-ins) weren't visually distinguished from real data — added grey `ReferenceArea` fill; also fixed tooltip leaking internal `_tail_`/`_bridge_` keys~~ |
 | ~~17~~ | ~~`src/hooks/queries/useCheckInChartData.ts`~~ | ~~—~~ | ~~**[Bug]** Chart data array was reversed for Hebrew locale, making dates run newest→oldest left-to-right inconsistently with English — removed reversal, chronological order (oldest→newest, left-to-right) is now locale-independent~~ |
+| 18 | `src/components/goals/`, `src/hooks/mutations/useGoalMutations.ts` | — | **[Feature]** Goal completion gets no feedback: when the last milestone is completed nothing happens. Add a small popup with confetti ("Congratulations, you finished the goal. What next?") with next steps (new goal, back to goals) and a share of the completed goal. Checked 06/12: no confetti or goal-completion UI exists in `src` or `package.json`, and no goal share; `ShareProgressModal`/`ShareProgressCard` exist only on the progress page (`src/components/progress/`), `GoalDetailHeader.tsx` has no share. Needs a design first (Bar's flow: approve, design, ticket) |
+| 19 | `src/components/progress/`, `src/components/checkIn/`, server | — | **[Feature, user suggestion from Facebook post, 13/12]** Track physical measurements over time: how long the user can stand / walk / sit / lie, positions, range of motion per exercise (degrees), muscle measurements. Show the trend so small gains (millimeters, a few degrees) are visible on days that feel like nothing moved. Needs product definition and a design first (which metrics, user-defined or fixed, check-in vs. separate screen) |
 
 ---
 
@@ -166,6 +168,7 @@ Behavioral intelligence systems require medical/legal caution, behavioral tuning
 |-------|--------------------------------------------------|-------|--------------------------------------------------------------------|
 | ~~1~~ | ~~`.claude/design/resources/design-canvas.jsx`~~ | ~~—~~ | ~~Apply Claude Design's style guide to components (low priority)~~ |
 | ~~2~~ | ~~`messages/he-IL.json`~~ | ~~`legal.terms`~~ | ~~**[Medium]** Terms of Service Hebrew copy is a placeholder (copied from English) — `legal.privacy` is already translated, `legal.terms` still needs real Hebrew translation~~ |
+| 3     | whole app                                        | —     | **[UX pass, 14/12]** Go through the app with the `ux-design` skill and verify that UX works as it should |
 
 ---
 

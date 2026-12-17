@@ -61,3 +61,45 @@ When you relay an approval yourself: quote the user's words verbatim, name the a
 **Why over alternatives:** a rule only in chat or agent memory does not reach the next session; `CLAUDE.md` is loaded every session.
 
 **How to apply:** write the test with the fix, prove it fails with the fix reverted, and say in the commit and PR when a fix cannot be tested here.
+
+## 07/12/2026 — Keep all Pulse docs in sync on deployment or architecture changes
+
+**Decision:** Add a rule to every CLAUDE.md that Pulse docs must always be up to date. Any change to Pulse deployment or architecture must be updated in every relevant place, so no out-of-sync information remains anywhere.
+
+**Source:** user, auto-recorded: "תוסיף כלל בכל ה-Claude MD להשאיר את כל הדוקס תמיד מעודכנים. אז כל שינוי בפריסה או בארכיטקטורה של פולס צריך להתעדכן בכל המקומות הרלוונטיים, ככה שלא יישאר שום מידע לא מסונכרן בשום מקום."
+
+## 09/12/2026 — Claude may add ship-ok in interactive sessions after green checks
+
+**Decision:** The ship-ok label exists to let the owner review changes that routines push on their own. When Bar works with Claude interactively on the change, Claude may add ship-ok to the PR, but only after the other checks (Integration, Typecheck/Lint/Unit) have finished green. Never for a routine-authored PR.
+
+**Why over alternatives:** Bar, 09/12/2026: ship-ok is meant for routines pushing fixes alone; in an interactive session Bar already sees the change, so it is not a separate review. Not green means not ship-ok.
+
+**Source:** user, auto-recorded: "recorded by the session"
+
+## 16/12/2026 — Restored fixer honors the existing local plans
+
+**Decision:** When the routines move to the new bot account, issues already in plan-ready, awaiting-answer or in-progress keep their existing plans: the fixer reads the local plan.json for those issue numbers and Bar approves again.
+
+**Rejected:** Re-planning them all in Duet (needs-plan); closing the old issues and letting the collector reopen what still happens.
+
+**Source:** user, auto-recorded: "recorded by the session"
+
+## 16/12/2026 — Duet adds approval labels only on Bar's word
+
+**Decision:** Claude Duet drafts the plan for an issue, Bar debates and approves it, Duet posts the artifact link on the issue and adds the labels after Bar tells it to, and the local fixer picks the plan up and executes it. This replaces "only Bar adds approved".
+
+**Why over alternatives:** That round in Duet is the whole point of using it; labels are added only on Bar's instruction, so Bar is not worried that Duet writes as BarcDevs.
+
+**Rejected:** Bar adding approved by hand only.
+
+**Source:** user, auto-recorded: "recorded by the session"
+
+## 16/12/2026 — Collector writes first draft plans, capped at 3 per run
+
+**Decision:** The local collector (on Opus) writes the first draft plan for new issues, at most 3 per run; issues beyond that are drafted on the next run. Bar reviews and approves in Claude Duet, and the fixer runs only the approved owner-authored plan.
+
+**Why over alternatives:** The diagnosis already sits with the collector; the cap protects the shared weekly quota after a bad deploy or the first run after downtime.
+
+**Rejected:** Planning from scratch in Duet; drafting with no cap.
+
+**Source:** user, auto-recorded: "recorded by the session"

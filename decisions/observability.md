@@ -74,3 +74,11 @@ The watcher used to add a dated entry here and commit it straight to `developmen
 **Why over alternatives:** a checkpoint in a tracked file would dirty a tree and force an amend each run, which the auto-mode classifier kept blocking on the server side. A wider fixed window only hides the gap problem and double-counts more.
 
 **How to apply:** if `monitor-sentry-checkpoint` is deleted, the next run falls back to the 8h window. The 24h cap means an outage longer than a day still loses the older part; widen the cap if that happens. The routine is `.claude/routines/sentry-error-monitor.md`.
+
+## 16/12/2026 — Close the Feedback Watch routine; the feedback form is no longer used
+
+**Decision:** Shut down the Feedback Watch routine entirely. Bar no longer uses the feedback form, so the watch is no longer relevant.
+
+**Why over alternatives:** Bar stopped using the feedback form.
+
+**Source:** user, auto-recorded: "כן, לא הייתי יכול לכתוב תגובות ולייבלים. כאילו, מבחינתי כן, השאלה אם הוא יכול פיזית לעשות את זה. והפידבק וואץ' אפשר לסגור אותו לגמרי, כי הוא כבר לא רלוונטי. כי אני כבר לא משתמש בטופס של הפידבק."
