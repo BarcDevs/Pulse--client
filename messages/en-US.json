@@ -1404,6 +1404,48 @@
       "sharedPost": "shared an update"
     }
   },
+  "report": {
+    "tab": {
+      "label": "Report a problem"
+    },
+    "dialog": {
+      "title": "Report a problem",
+      "description": "Tell us what went wrong. Mark the spot on the screenshot if it helps."
+    },
+    "tools": {
+      "label": "Screenshot tools",
+      "pen": "Draw",
+      "mark": "Mark an area",
+      "hide": "Hide personal info",
+      "undo": "Undo",
+      "clear": "Clear all"
+    },
+    "screenshot": {
+      "canvasLabel": "Screenshot of the page you were on. Drag on it to draw or mark.",
+      "toggle": "Attach the screenshot",
+      "toggleHint": "Boxes marked as personal info are painted black before it is sent.",
+      "unavailable": "A screenshot could not be taken. You can still send the report."
+    },
+    "details": {
+      "toggle": "Attach technical details",
+      "toggleHint": "Page, app version, browser and recent errors, with personal info removed."
+    },
+    "description": {
+      "label": "What happened?",
+      "placeholder": "Describe the problem and what you expected instead",
+      "required": "Please describe the problem",
+      "tooLong": "The description is too long"
+    },
+    "actions": {
+      "send": "Send report",
+      "sending": "Sending...",
+      "cancel": "Cancel"
+    },
+    "toast": {
+      "sent": "Thanks, the report was sent",
+      "failed": "The report could not be sent. Please try again"
+    }
+  },
   "pwa": {
     "install": {
       "title": "Pulse can be installed",
