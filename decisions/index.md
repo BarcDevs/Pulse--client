@@ -176,3 +176,10 @@ Auto-recorded decisions.
 | Date | Entry |
 |---|---|
 | 14/12/2026 | Users create forum tags; pending tags get needs-translation flag |
+
+## Dev Workflow — [[decisions/dev-workflow]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 17/12/2026 | Local dev server uses Docker Postgres, not Neon |
