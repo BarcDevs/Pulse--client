@@ -46,6 +46,10 @@ describe('createGuest and the referral cookie', () => {
         finish()
         await created
 
-        expect(api.post).toHaveBeenCalledWith(ENDPOINTS.auth.guest)
+        expect(api.post).toHaveBeenCalledWith(
+            ENDPOINTS.auth.guest,
+            undefined,
+            expect.anything()
+        )
     })
 })
