@@ -1,0 +1,148 @@
+import {
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi
+} from 'vitest'
+
+import {
+    QueryClient,
+    QueryClientProvider
+} from '@tanstack/react-query'
+import {
+    render,
+    screen,
+    waitFor
+} from '@testing-library/react'
+
+import type {
+    CheckIn,
+    CheckInStats
+} from '@/types/checkIn'
+
+import { CheckInPageContent } from '@/components/checkIn/CheckInPageContent'
+
+import { toDateStrInTimezone } from '@/lib/time'
+
+import {
+    fetchCheckIns,
+    fetchCheckInStats
+} from '@/api/checkIn'
+import { checkInLocales } from '@/locales/checkInLocales'
+
+vi.mock(
+    'next-intl',
+    () => ({
+        useTranslations: () => Object.assign(
+            (key: string) => key,
+            { raw: () => ({}) }
+        )
+    })
+)
+
+vi.mock(
+    '@/api/checkIn',
+    () => ({
+        fetchCheckIns: vi.fn(),
+        fetchCheckInStats: vi.fn()
+    })
+)
+
+vi.mock(
+    '@/context/AuthContext',
+    () => ({
+        useAuth: () => ({ setNetworkError: vi.fn() })
+    })
+)
+
+vi.mock(
+    '@/context/CheckInContext',
+    () => ({
+        useCheckIn: () => ({ submitCheckIn: vi.fn() })
+    })
+)
+
+vi.mock(
+    '@/hooks/queries/useProfile',
+    () => ({
+        useProfile: () => ({ profile: { timezone: 'UTC' } })
+    })
+)
+
+vi.mock(
+    '@/components/checkIn/sections/Quote',
+    () => ({
+        CheckInQuote: () => null
+    })
+)
+
+const todayCheckIn: CheckIn = {
+    id: 'check-in-1',
+    userId: 'user-1',
+    checkInDate: toDateStrInTimezone(new Date(), 'UTC'),
+    moodScore: 5,
+    painLevel: 3,
+    activities: [],
+    notes: 'felt calm',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+}
+
+const skeletonTestId = 'check-in-form-skeletons'
+
+const queryNotes = () =>
+    screen.queryByPlaceholderText(checkInLocales.journal.placeholder)
+
+const renderPage = (client: QueryClient) =>
+    render(
+        <QueryClientProvider client={client}>
+            <CheckInPageContent/>
+        </QueryClientProvider>
+    )
+
+describe('CheckInPageContent', () => {
+    let resolveCheckIns: (checkIns: CheckIn[]) => void
+    let client: QueryClient
+
+    beforeEach(() => {
+        client = new QueryClient({
+            defaultOptions: { queries: { retry: false } }
+        })
+        vi.mocked(fetchCheckIns).mockReturnValue(
+            new Promise<CheckIn[]>(resolve => {
+                resolveCheckIns = resolve
+            })
+        )
+        vi.mocked(fetchCheckInStats).mockReturnValue(
+            new Promise<CheckInStats>(() => {})
+        )
+    })
+
+    it('shows a skeleton and no form until the latest check-in loads', () => {
+        renderPage(client)
+
+        expect(screen.getByTestId(skeletonTestId)).toBeInTheDocument()
+        expect(queryNotes()).not.toBeInTheDocument()
+    })
+
+    it('prefills the form with the fetched check-in', async () => {
+        renderPage(client)
+        resolveCheckIns([todayCheckIn])
+
+        await waitFor(() => expect(queryNotes()).toHaveValue('felt calm'))
+        expect(screen.queryByTestId(skeletonTestId)).not.toBeInTheDocument()
+    })
+
+    it('mounts the form at once when the check-in is cached', async () => {
+        const first = renderPage(client)
+        resolveCheckIns([todayCheckIn])
+        await waitFor(() => expect(queryNotes()).toHaveValue('felt calm'))
+        first.unmount()
+
+        renderPage(client)
+
+        expect(queryNotes()).toHaveValue('felt calm')
+        expect(screen.queryByTestId(skeletonTestId)).not.toBeInTheDocument()
+    })
+})
