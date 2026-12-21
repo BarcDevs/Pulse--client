@@ -8,10 +8,15 @@ import { CheckInFormSkeletons } from './forms/CheckInFormSkeletons'
 import { CheckInQuote } from './sections/Quote'
 
 export const CheckInPageContent = () => {
-    const { latestCheckIn, isLoading } = useLatestCheckIn()
+    const {
+        latestCheckIn,
+        isLoading,
+        isFetchedAfterMount
+    } = useLatestCheckIn()
     const { data: stats } = useCheckInStats('weekly')
 
-    const checkInForm = isLoading
+    // A retry after a failed load must not unmount the form and drop typed input
+    const checkInForm = isLoading && !isFetchedAfterMount
         ? <CheckInFormSkeletons/>
         : (
             <CheckInForm

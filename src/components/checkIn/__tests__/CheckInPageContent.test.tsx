@@ -11,6 +11,8 @@ import {
     QueryClientProvider
 } from '@tanstack/react-query'
 import {
+    act,
+    fireEvent,
     render,
     screen,
     waitFor
@@ -24,6 +26,8 @@ import type {
 import { CheckInPageContent } from '@/components/checkIn/CheckInPageContent'
 
 import { toDateStrInTimezone } from '@/lib/time'
+
+import { checkInQueryKeys } from '@/constants/queryKeys'
 
 import {
     fetchCheckIns,
@@ -144,5 +148,21 @@ describe('CheckInPageContent', () => {
 
         expect(queryNotes()).toHaveValue('felt calm')
         expect(screen.queryByTestId(skeletonTestId)).not.toBeInTheDocument()
+    })
+
+    it('keeps typed notes when a failed load is retried', async () => {
+        vi.mocked(fetchCheckIns).mockRejectedValueOnce(new Error('offline'))
+        renderPage(client)
+        await waitFor(() => expect(queryNotes()).toBeInTheDocument())
+        fireEvent.change(queryNotes()!, { target: { value: 'typed' } })
+
+        await act(async () => {
+            void client.refetchQueries({ queryKey: checkInQueryKeys.all })
+            // Query notifies its observers on a timer
+            await new Promise(resolve => setTimeout(resolve, 0))
+        })
+
+        expect(screen.queryByTestId(skeletonTestId)).not.toBeInTheDocument()
+        expect(queryNotes()).toHaveValue('typed')
     })
 })
