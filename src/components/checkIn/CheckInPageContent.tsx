@@ -1,29 +1,34 @@
 'use client'
 
-import { useQueryClient } from '@tanstack/react-query'
-
-import type { CheckIn } from '@/types/checkIn'
-
 import { useCheckInStats } from '@/hooks/queries/useCheckInStats'
-
-import { checkInQueryKeys } from '@/constants/queryKeys'
+import { useLatestCheckIn } from '@/hooks/queries/useLatestCheckIn'
 
 import { CheckInForm } from './forms/CheckInForm'
+import { CheckInFormSkeletons } from './forms/CheckInFormSkeletons'
 import { CheckInQuote } from './sections/Quote'
 
 export const CheckInPageContent = () => {
-    const queryClient = useQueryClient()
-    const latestCheckIn =
-        queryClient.getQueryData<CheckIn[]>(checkInQueryKeys.all)?.[0] ?? null
+    const {
+        latestCheckIn,
+        isLoading,
+        isFetchedAfterMount
+    } = useLatestCheckIn()
     const { data: stats } = useCheckInStats('weekly')
 
-    return (
-        <div className={'space-y-6 p-6'}>
-            <CheckInQuote/>
+    // A retry after a failed load must not unmount the form and drop typed input
+    const checkInForm = isLoading && !isFetchedAfterMount
+        ? <CheckInFormSkeletons/>
+        : (
             <CheckInForm
                 latestCheckIn={latestCheckIn}
                 stats={stats ?? null}
             />
+        )
+
+    return (
+        <div className={'space-y-6 p-6'}>
+            <CheckInQuote/>
+            {checkInForm}
         </div>
     )
 }
