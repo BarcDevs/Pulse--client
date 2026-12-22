@@ -6,9 +6,11 @@ import { cn } from '@/lib/utils'
 
 type TileButtonAlign = 'center' | 'start'
 
+type TileButtonLook = 'filled' | 'outlined' | 'dashed'
+
 type TileButtonProps = Omit<ComponentProps<typeof Button>, 'variant' | 'size'> & {
     align?: TileButtonAlign
-    outlined?: boolean
+    look?: TileButtonLook
 }
 
 const alignStyles: Record<TileButtonAlign, string> = {
@@ -16,20 +18,36 @@ const alignStyles: Record<TileButtonAlign, string> = {
     start: 'items-start text-start'
 }
 
+const lookStyles: Record<TileButtonLook, {
+    variant: 'ghost' | 'secondary'
+    className: string
+}> = {
+    filled: {
+        variant: 'ghost',
+        className: 'bg-surface-section text-foreground hover:bg-muted'
+    },
+    outlined: {
+        variant: 'secondary',
+        className: 'border-border bg-card hover:bg-card'
+    },
+    dashed: {
+        variant: 'ghost',
+        className: 'border-2 border-dashed border-primary/50 bg-transparent text-primary shadow-none hover:bg-primary/5'
+    }
+}
+
 export const TileButton = ({
     align = 'center',
-    outlined = false,
+    look = 'filled',
     className,
     ...props
 }: TileButtonProps) => (
     <Button
-        variant={outlined ? 'secondary' : 'ghost'}
+        variant={lookStyles[look].variant}
         className={cn(
             'h-auto flex-col whitespace-normal rounded-xl p-6',
             alignStyles[align],
-            outlined
-                ? 'border-border bg-card hover:bg-card'
-                : 'bg-surface-section text-foreground hover:bg-muted',
+            lookStyles[look].className,
             className
         )}
         {...props}

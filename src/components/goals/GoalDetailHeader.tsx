@@ -11,6 +11,7 @@ import { Plus } from 'lucide-react'
 import { Goal, MilestoneStatus } from '@/types/goals'
 
 import { Button } from '@/components/shared/buttons/Button'
+import { TileButton } from '@/components/shared/buttons/TileButton'
 
 import { useGoalMilestones } from '@/hooks/context/useGoalMilestones'
 
@@ -19,7 +20,7 @@ import { formatByUserPreference } from '@/lib/time'
 import { goalsLocales } from '@/locales/goalsLocales'
 
 import { AddMilestoneModal } from './form/AddMilestoneModal'
-import { GoalProgressRing } from './GoalProgressRing'
+import { GoalProgressCard } from './GoalProgressCard'
 
 type GoalDetailHeaderProps = {
     goal: Goal
@@ -33,6 +34,7 @@ export const GoalDetailHeader = ({
     const dateFnsLocale = locale === 'he-IL' ? he : undefined
     const [addMilestoneOpen, setAddMilestoneOpen] = useState(false)
     const { milestones } = useGoalMilestones()
+    const openAddMilestone = () => setAddMilestoneOpen(true)
 
     const completedCount = milestones.filter(
         (m) => m.status === MilestoneStatus.COMPLETED
@@ -74,29 +76,26 @@ export const GoalDetailHeader = ({
                     </div>
                     <div className={'flex flex-col items-end gap-4'}>
                         <Button
-                            onClick={
-                                () => setAddMilestoneOpen(true)
-                            }
+                            onClick={openAddMilestone}
                             size={'sm'}
+                            className={'hidden md:inline-flex'}
                         >
                             <Plus className={'w-4 h-4 me-2'}/>
                             {t(goalsLocales.milestones.addButton)}
                         </Button>
-                        <div className={'bg-primary-foreground border border-outline/20 shadow-sm p-6 rounded-xl flex flex-col items-center justify-center shrink-0 min-w-45'}>
-                            <div className={'relative w-24 h-24 mb-3'}>
-                                <GoalProgressRing
-                                    percentage={percentage}
-                                    size={96}
+                        <div className={'flex w-full md:w-auto items-stretch gap-3'}>
+                            <GoalProgressCard percentage={percentage}/>
+                            <TileButton
+                                look={'dashed'}
+                                onClick={openAddMilestone}
+                                className={'flex-1 min-w-0 gap-2.5 text-[15px] font-bold md:hidden'}
+                            >
+                                <Plus
+                                    aria-hidden
+                                    className={'size-6.5'}
                                 />
-                                <div className={'absolute inset-0 flex items-center justify-center'}>
-                                    <span className={'font-bold text-xl font-headline text-on-surface'}>
-                                        {`${percentage}%`}
-                                    </span>
-                                </div>
-                            </div>
-                            <span className={'text-xs font-bold uppercase tracking-widest text-outline'}>
-                                {t(goalsLocales.detail.overallProgress)}
-                            </span>
+                                {t(goalsLocales.milestones.addButton)}
+                            </TileButton>
                         </div>
                     </div>
                 </div>
