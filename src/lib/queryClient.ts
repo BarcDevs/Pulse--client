@@ -32,9 +32,10 @@ const createQueryClient = () =>
                 refetchOnWindowFocus: false,
                 refetchOnReconnect: true
             },
+            // A write whose answer was lost may have been saved, so only the
+            // user decides to send it again
             mutations: {
-                retry: (failureCount: number) =>
-                    failureCount <= 1
+                retry: false
             },
             dehydrate: {
                 shouldDehydrateQuery: (query: any) =>

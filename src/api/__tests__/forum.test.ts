@@ -129,7 +129,8 @@ describe(
                         expect(api.post)
                             .toHaveBeenCalledWith(
                                 ENDPOINTS.forum.posts,
-                                { ...post }
+                                { ...post },
+                                expect.any(Object)
                             )
                     })
             })
@@ -266,7 +267,8 @@ describe(
                         expect(api.post)
                             .toHaveBeenCalledWith(
                                 ENDPOINTS.forum.replies('post-123'),
-                                { ...reply }
+                                { ...reply },
+                                expect.any(Object)
                             )
                     })
             })
