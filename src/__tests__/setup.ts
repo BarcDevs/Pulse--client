@@ -11,6 +11,11 @@ global.ResizeObserver = class ResizeObserver {
     disconnect () {}
 }
 
+// jsdom has no elementFromPoint; input-otp's password-manager badge timer calls it
+if (typeof document !== 'undefined' && !document.elementFromPoint) {
+    document.elementFromPoint = () => null
+}
+
 vi.mock(
     'next/navigation',
     () => ({

@@ -1,4 +1,5 @@
 import {
+    afterEach,
     beforeEach,
     describe,
     expect,
@@ -19,6 +20,7 @@ import {
 
 import { DeactivateSection } from '@/components/settings/sections/DeactivateSection'
 
+import { flushOtpTimers } from '@/__tests__/helpers/flushOtpTimers'
 import { requestDeleteAccountCode } from '@/api/users'
 import { settingsLocales } from '@/locales/settingsLocales'
 
@@ -54,6 +56,8 @@ const openDialog = () => {
 describe(
     'DeactivateSection',
     () => {
+        afterEach(flushOtpTimers)
+
         beforeEach(() => {
             vi.clearAllMocks()
         })
