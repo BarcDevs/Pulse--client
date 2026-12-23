@@ -192,16 +192,6 @@ export const fetchSavedPosts = async (
     return res.data.data
 }
 
-export const reportUnknownTag = (
-    tag: string
-): void => {
-    // TODO: AI tag normalization - tracks unknown tags until implemented (scaling)
-    api.post(
-        ENDPOINTS.forum.tagsUnknown,
-        { tagName: tag }
-    ).catch(() => {})
-}
-
 type FetchTagsParams = {
     filter?: 'popular'
     limit?: number

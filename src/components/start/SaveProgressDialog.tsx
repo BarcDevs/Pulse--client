@@ -38,7 +38,6 @@ import { SaveErrorMessage } from './SaveErrorMessage'
 type SaveProgressDialogProps = {
     open: boolean
     isLimitReached?: boolean
-    isAutoPrompt?: boolean
     onOpenChangeAction: (open: boolean) => void
     onUpgradingChangeAction?: (isUpgrading: boolean) => void
 }
@@ -46,7 +45,6 @@ type SaveProgressDialogProps = {
 export const SaveProgressDialog = ({
     open,
     isLimitReached = false,
-    isAutoPrompt = false,
     onOpenChangeAction,
     onUpgradingChangeAction
 }: SaveProgressDialogProps) => {
@@ -58,9 +56,6 @@ export const SaveProgressDialog = ({
     const [remindersAccepted, setRemindersAccepted] = useState(false)
     const [isOpen, setOptimisticOpen] = useOptimistic(open)
     const isUpgradingRef = useRef(false)
-    const descriptionKey = isAutoPrompt
-        ? startLocales.save.promptDescription
-        : startLocales.save.description
     useRecordReferralEvent('saveDialog', open)
 
     // The dialog closes at once. If the upgrade throws, React puts `open`
@@ -114,7 +109,7 @@ export const SaveProgressDialog = ({
             description={t(
                 isLimitReached
                     ? startLocales.save.limitReached
-                    : descriptionKey
+                    : startLocales.save.description
             )}
             isCentered={true}
             preventAutoFocus={true}

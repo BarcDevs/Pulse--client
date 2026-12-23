@@ -26,7 +26,7 @@ export const CheckboxInput = <T extends FieldValues>({
     const t = useTranslations()
 
     return (
-        <div className={'flex items-center space-x-2'}>
+        <div className={'flex items-start space-x-2'}>
             <FormControl>
                 <Checkbox
                     checked={field.value}
@@ -38,10 +38,12 @@ export const CheckboxInput = <T extends FieldValues>({
             </FormControl>
             {config.label && (
                 <FormLabel htmlFor={config.label}>
-                    <RichText
-                        text={t.raw(config.label) as string}
-                        openInNewTab
-                    />
+                    <span className={'leading-snug'}>
+                        <RichText
+                            text={t.raw(config.label) as string}
+                            openInNewTab
+                        />
+                    </span>
                 </FormLabel>
             )}
             {config.description && (

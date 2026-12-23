@@ -1,8 +1,12 @@
 import { LegalCalloutTone, LegalVersionsType } from '@/types/legal'
 
-export const PRIVACY_UPDATED_DATE = '2026-12-09'
+export const PRIVACY_UPDATED_DATE = '2026-12-13'
 export const TERMS_UPDATED_DATE = '2026-04-28'
 export const ACCESSIBILITY_UPDATED_DATE = '2026-12-09'
+
+// Consent is recorded since this release. An account made before it accepted
+// an older text, a newer account without a record never accepted any
+export const CONSENT_RECORDED_SINCE = '2026-12-10T14:00:00Z'
 
 // Sent with signup so the server records which text the user accepted
 export const LEGAL_VERSIONS: LegalVersionsType = {

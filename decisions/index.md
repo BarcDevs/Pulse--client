@@ -21,6 +21,12 @@ How Claude sessions coordinate with each other.
 | 10/10/2026 | Scoped standing authorization: a relayed approval from an interactive, busy local session counts for local reversible git work only (verbatim rule) |
 | 21/10/2026 | The client Sentry watcher files issues and also reads user feedback; the shared fixer routine plans, waits for approval and fixes |
 | 01/12/2026 | The ship rules are the only deploy gate: no required reviewer on `aws-production` |
+| 15/12/2026 | Every fix ships with a regression test that fails without the fix (rule in `CLAUDE.md`) |
+| 07/12/2026 | Keep all Pulse docs in sync on deployment or architecture changes |
+| 09/12/2026 | Claude may add ship-ok in interactive sessions after green checks |
+| 16/12/2026 | Restored fixer honors the existing local plans |
+| 16/12/2026 | Duet adds approval labels only on Bar's word |
+| 16/12/2026 | Collector writes first draft plans, capped at 3 per run |
 
 ## Dashboard — [[decisions/dashboard]]
 What the dashboard cards show and when.
@@ -42,6 +48,7 @@ Error tracking and performance-monitoring tooling decisions.
 | 02/10/2026 | Production client DSN moved from the `javascript-react` project to `pulse-client`, the one the watcher and docs name |
 | 30/09/2026 | Sentry watcher records move to `docs/sentry-errors/` (index + files) on a local `monitor/records` branch, shipped only with a fix |
 | 12/10/2026 | Sentry watcher gets a checkpoint in an untracked file (no gaps between runs) and searches production events only |
+| 16/12/2026 | Close the Feedback Watch routine; the feedback form is no longer used |
 
 ## Charts & RTL — [[decisions/charts-and-rtl]]
 Trend-chart ordering and no-data rendering rules.
@@ -108,3 +115,79 @@ Auto-recorded decisions.
 |---|---|
 | 02/11/2026 | Guest onboarding: server-side guest account, email+password at save step |
 | 02/11/2026 | Guest accounts live about a week, not 30 days |
+
+## Security — [[decisions/security]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 13/12/2026 | Server asks Launch Mailer before storing a launch code |
+
+## Ai And Rag — [[decisions/ai-and-rag]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 03/12/2026 | Pulse RAG embedding model chosen by benchmark, not pre-picked |
+| 03/12/2026 | Pulse RAG ingestion: periodic scan by the existing worker, not a task queue |
+| 03/12/2026 | RAG post ingest by periodic sweep, not job queue |
+| 03/12/2026 | Model risk flag per forum post, phrases as backup |
+| 03/12/2026 | Cohere embedding agreements accepted on the AWS account |
+| 09/12/2026 | Prod primary model: gpt-6.2-sol replaces gpt-6.1-sol |
+
+## Ai — [[decisions/ai]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 03/12/2026 | Embedding model: Cohere Multilingual v3, tie goes to cheaper |
+| 03/12/2026 | RAG similarity threshold picked by best top 5, 0.30 |
+| 06/12/2026 | Long posts are embedded in overlapping chunks |
+| 06/12/2026 | Chunks break at paragraphs, not mid-topic |
+
+## Verification Process — [[decisions/verification-process]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Run only unit tests affected by the change, not the full suite |
+
+## Guest Mode — [[decisions/guest-mode]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Guest English deferred; plan to carry language with check-in |
+| 06/12/2026 | Guest sees real personal support, not generic, on hard check-ins |
+| 01/12/2026 | Guest cleanup job never deletes guest or referral rows |
+
+## Analytics — [[decisions/analytics]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 14/12/2026 | Referral dashboard hides test and check sources |
+| 14/12/2026 | Guest screens: no banner, sample week behind today's point |
+| 14/12/2026 | Guest save dialog never opens by itself |
+
+## Community Tags — [[decisions/community-tags]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 14/12/2026 | Users create forum tags; pending tags get needs-translation flag |
+
+## Dev Workflow — [[decisions/dev-workflow]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 17/12/2026 | Local dev server uses Docker Postgres, not Neon |
+
+## Goals — [[decisions/goals]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 23/12/2026 | AI suggests a goal's steps, user edits and approves |
+| 23/12/2026 | Hebrew naming: goal is מטרה, milestone is יעד |

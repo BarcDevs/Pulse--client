@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 
 import {
@@ -10,6 +11,8 @@ import {
 
 import { Button } from '@/components/shared/buttons/Button'
 import { GuidelineItem } from '@/components/shared/content/GuidelineItem'
+
+import { ROUTES } from '@/constants/routes'
 
 import { appSettings } from '@/config/appSettings'
 
@@ -43,12 +46,14 @@ export const GuidelinesCard = () => {
                 />
             </div>
             <Button
+                asChild
                 variant={'secondary'}
                 size={'sm'}
                 className={'mt-4 w-full'}
             >
-                {/* todo: add real community guidelines */}
-                {t('community.guidelines.readGuidelines')}
+                <Link href={`${ROUTES.TERMS}#community`}>
+                    {t('community.guidelines.readGuidelines')}
+                </Link>
             </Button>
         </div>
     )

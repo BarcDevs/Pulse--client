@@ -4,12 +4,13 @@ export const startLocales = {
     submitButton: 'start.submitButton',
     starting: 'start.starting',
     startError: 'start.startError',
+    checkInRateLimited: 'start.checkInRateLimited',
     errorTitle: 'start.errorTitle',
     retry: 'start.retry',
     footNote: 'start.footNote',
+    loginPrompt: 'start.loginPrompt',
     guest: {
-        badge: 'start.guest.badge',
-        notice: 'start.guest.notice'
+        badge: 'start.guest.badge'
     },
     journal: {
         label: 'start.journal.label',
@@ -20,8 +21,8 @@ export const startLocales = {
         title: 'start.result.title',
         eyebrow: 'start.result.eyebrow',
         today: 'start.result.today',
-        firstPoint: 'start.result.firstPoint',
-        saveNote: 'start.result.saveNote',
+        sampleWeek: 'start.result.sampleWeek',
+        savePrompt: 'start.result.savePrompt',
         insightPending: 'start.result.insightPending',
         insightEmpty: 'start.result.insightEmpty',
         saveButton: 'start.result.saveButton'

@@ -11,6 +11,7 @@ import type { LayoutProps } from '@/types'
 import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { SkipLink } from '@/components/accessibility/SkipLink'
 import { TermsAcceptanceDialog } from '@/components/auth/TermsAcceptanceDialog'
+import { WhatsNewDialog } from '@/components/changelog/WhatsNewDialog'
 import { LaunchOpenTracker } from '@/components/launch/LaunchOpenTracker'
 import { AppShell } from '@/components/layout/AppShell'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
@@ -76,6 +77,7 @@ const RootLayout = async ({
                 <QueryProvider>
                     <AuthProvider>
                         <TermsAcceptanceDialog/>
+                        <WhatsNewDialog/>
                         <AppShell>
                             {children}
                         </AppShell>

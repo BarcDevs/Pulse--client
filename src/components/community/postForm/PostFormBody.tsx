@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 
 import { UseFormReturn } from 'react-hook-form'
 
+import { PostBodyCounter } from '@/components/community/postForm/PostBodyCounter'
 import {
     FormControl,
     FormField,
@@ -77,6 +78,7 @@ export const PostFormBody = ({
                             />
                         </div>
                     </FormControl>
+                    <PostBodyCounter value={field.value}/>
                     <FormMessage/>
                 </FormItem>
             )}

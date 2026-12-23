@@ -14,6 +14,7 @@ export const useLatestCheckIn = () => {
     const {
         data: response,
         isLoading,
+        isFetchedAfterMount,
         isError,
         error,
         refetch
@@ -32,6 +33,7 @@ export const useLatestCheckIn = () => {
         latestCheckIn,
         isTodayCheckInExists,
         isLoading,
+        isFetchedAfterMount,
         isError,
         error,
         refetch

@@ -20,7 +20,7 @@ export const TopicCards = () => {
                 {TOPIC_ITEMS.map((item) => (
                     <TileButton
                         key={item.id}
-                        outlined
+                        look={'outlined'}
                         align={'start'}
                         className={item.hoverClass}
                     >

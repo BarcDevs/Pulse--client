@@ -131,10 +131,10 @@ Button that looks and sits like a form field (select and date-picker triggers, t
 
 ### `TileButton`
 
-Whole-card clickable tile (profile settings tiles, support topic cards). Wraps `Button` (`ghost`, `secondary` when `outlined`) with `align` (`'center'` default, `'start'`) and `outlined`. The card content is the children; a per-item hover style may be passed in `className`.
+Whole-card clickable tile (profile settings tiles, support topic cards). Wraps `Button` with `align` (`'center'` default, `'start'`) and `look` (`'filled'` default, `'outlined'`, `'dashed'` for an add-new tile). The card content is the children; a per-item hover style may be passed in `className`.
 
 ```tsx
-<TileButton outlined align={'start'} onClick={onOpen}>{content}</TileButton>
+<TileButton look={'outlined'} align={'start'} onClick={onOpen}>{content}</TileButton>
 ```
 
 ## `badges/`

@@ -60,7 +60,6 @@ export const ENDPOINTS = {
         ) => `${postPath(postId)}/replies/${encodeSegment(replyId)}/like`,
         recommendations: '/forum/recommendations',
         tags: '/forum/tags',
-        tagsUnknown: '/forum/tags/unknown',
         postCategories: '/forum/posts/categories'
     },
     chat: {
@@ -77,9 +76,14 @@ export const ENDPOINTS = {
     launchFunnel: {
         open: '/launch-funnel/open'
     },
+    changelog: {
+        unseen: '/changelog/unseen',
+        seen: '/changelog/seen'
+    },
     referral: {
         base: '/referral',
-        events: '/referral/events'
+        events: '/referral/events',
+        funnel: '/referral/funnel'
     },
 
     checkIn: {

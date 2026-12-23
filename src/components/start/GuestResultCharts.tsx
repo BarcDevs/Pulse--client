@@ -31,6 +31,7 @@ export const GuestResultCharts = ({
                 name={t(checkInLocales.pain.label)}
                 value={checkIn.painLevel}
                 color={wellnessColors.pain.primary}
+                isLowerBetter
             />
         </div>
     )

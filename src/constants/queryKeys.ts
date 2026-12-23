@@ -3,6 +3,14 @@ export const authQueryKeys = {
     profile: ['auth', 'profile'] as const
 }
 
+export const referralQueryKeys = {
+    funnel: ['referral', 'funnel'] as const
+}
+
+export const changelogQueryKeys = {
+    unseen: ['changelog', 'unseen'] as const
+}
+
 export const checkInQueryKeys = {
     all: ['checkIn'] as const,
     stats: ['checkIn', 'stats'] as const,

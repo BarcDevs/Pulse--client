@@ -225,7 +225,7 @@ describe(
                                 mockCreateCheckIn
                                     .mockRejectedValueOnce(error)
 
-                                expect(
+                                await expect(
                                     handleCheckInSave(mockData)
                                 ).rejects.toThrow('Network error')
                             })
@@ -237,7 +237,7 @@ describe(
                                 mockPatchCheckIn
                                     .mockRejectedValueOnce(error)
 
-                                expect(
+                                await expect(
                                     handleCheckInSave(mockData, mockCheckIn)
                                 ).rejects.toThrow('CheckIn not found')
                             })

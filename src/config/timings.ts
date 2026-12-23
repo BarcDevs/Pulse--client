@@ -21,9 +21,6 @@ export const timings = {
     INSIGHTS_POLL_INTERVAL: 3 * secondInMs,
     INSIGHTS_POLL_TIMEOUT: 60 * secondInMs,
 
-    // Pause after the guest's insight shows, before the save prompt opens
-    GUEST_SAVE_PROMPT_DELAY: 5.5 * secondInMs,
-
     // Debounce and throttle delays
     DEBOUNCE_DELAY: 0.3 * secondInMs,
     THROTTLE_DELAY: 0.5 * secondInMs

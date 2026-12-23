@@ -62,3 +62,11 @@ The insight and observation text the server generates came out with "המצב ר
 **Lesson:** The guest-mode screens were written in the plural ("ראו את התוצאה שלי", "שלכם", "הוסיפו"). The user called it weird: one person uses the app, not a group. The button was a literal translation of "See my results"; the user's own brief called it "סיום".
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 14/12/2026 — "עדכון יומי" is also check-in: replace by meaning
+
+**Correct fact:** Every Hebrew wording for a check-in is צ'ק אין, including עדכון יומי and עדכונים, not only דיווח יומי. When a term changes, search all its wordings by meaning (match against the English "check-in"), not one exact string.
+
+**Lesson:** The 17/10/2026 reversal replaced only the exact phrase דיווח יומי, so about 20 older עדכון יומי strings stayed until Bar noticed.
+
+**Source:** user, auto-recorded: "recorded by the session"

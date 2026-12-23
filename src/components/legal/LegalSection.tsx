@@ -15,6 +15,7 @@ export const LegalSection = ({
 }: LegalSectionProps) => {
     return (
         <section
+            id={section.id}
             ref={registerSection}
             className={'mb-10 scroll-mt-20'}
         >

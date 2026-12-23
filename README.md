@@ -33,19 +33,21 @@ Users log mood (1-10), pain level (1-10), activities, and notes in a single dail
 Mood and pain charts display trends over time, making recovery visible and tangible.
 
 **Community Forum**
-A space for patients to share experiences, ask questions, and connect with others in recovery. Includes posts, replies, voting, and tag-based filtering. Opening a post detail page records a view with a fire-and-forget `POST /forum/posts/:postId/view` (`useRecordPostView`, once per mount per post, errors ignored); the server counts one view per profile per post per rolling 24 h and skips the author. It is a dedicated call because the detail page often seeds from the list cache and makes no `GET /forum/posts/:id`. The post list and the replies list load with keyset paging: the first request sends neither `cursor` nor `page`, and each next request sends `cursor` set to the id of the last item loaded; an empty page ends the list (in cursor mode a full page can be the last one). The `popular` filter stays on `page` numbers, because the server rejects `cursor` with `hot` and `popular`; `GET /forum/posts/saved` takes no cursor. If the server answers `404 Cursor not found` (the cursor item was deleted while scrolling) the list restarts from the first page instead of showing an error (`useResetOnLostCursor`).
+A space for patients to share experiences, ask questions, and connect with others in recovery. Includes posts, replies, voting, and tag-based filtering. Opening a post detail page records a view with a fire-and-forget `POST /forum/posts/:postId/view` (`useRecordPostView`, once per mount per post, errors ignored); the server counts one view per profile per post per rolling 24 h and skips the author. It is a dedicated call because the detail page often seeds from the list cache and makes no `GET /forum/posts/:id`. The post list and the replies list load with keyset paging: the first request sends neither `cursor` nor `page`, and each next request sends `cursor` set to the id of the last item loaded; an empty page ends the list (in cursor mode a full page can be the last one). The `popular` filter stays on `page` numbers, because the server rejects `cursor` with `hot` and `popular`; `GET /forum/posts/saved` takes no cursor. A tag typed in the post form that does not exist yet is created by the server on publish; the form suggests from all tags while typing and from the popular ones when the field is empty. If the server answers `404 Cursor not found` (the cursor item was deleted while scrolling) the list restarts from the first page instead of showing an error (`useResetOnLostCursor`).
 
 ### Launch Mailer funnel
 
-Launch emails link to `/?utm_source=launch&utm_campaign=<slug>&lm=<token>`. On landing, on any page, `LaunchOpenTracker` (`useRecordLaunchOpen`) sends `POST /launch-funnel/open` with `{ token }` once per visit (flag in `sessionStorage`); a token that does not match `[A-Za-z0-9_-]{16,128}` is not sent, and failures are ignored. The server sets the `launch_token` httpOnly cookie and records the registration itself on signup, so the client never sends `lm` at signup.
+Launch emails link to `/?utm_source=launch&utm_campaign=<slug>&lm=<token>`. On landing, on any page, `LaunchOpenTracker` (`useRecordLaunchOpen`) sends `POST /launch-funnel/open` with `{ token }` once per visit (flag in `sessionStorage`); a token that does not match `[A-Za-z0-9_-]{16,128}` is not sent, and failures are ignored. The server sets the `launch_token` httpOnly cookie and records the registration itself on signup, so the client never sends `lm` at signup. The server stores a code only after the Launch Mailer confirms it issued it, so a made-up `lm` is accepted by `/open` (204) but recorded nowhere.
 
 ### Referral links
 
-Any link can carry `?ref=<source>`, `utm_source` and `utm_campaign`, each optional and in any mix (e.g. `https://pulserehab.app/?ref=reddit-post1&utm_source=reddit`). On landing, on any page, `ReferralTracker` (`useRecordReferral`) sends `POST /referral` with the valid ones once per visit (flag in `sessionStorage`); each value is trimmed, lowercased and must match `[a-z0-9_.-]{1,60}`, an invalid one is left out, a link with none sends nothing, and failures are ignored. The server keeps them in the `referral_source` httpOnly cookie and stores them with the user id (`UserReferral`) when the first user is created: a guest, a signup or a Google sign-in. The client never sends them at signup. Admins read the counts from `GET /referral/stats`.
+Any link can carry `?ref=<source>`, `utm_source` and `utm_campaign`, each optional and in any mix (e.g. `https://pulserehab.app/?ref=reddit-post1&utm_source=reddit`). On landing, on any page, `ReferralTracker` (`useRecordReferral`) sends `POST /referral` with the valid ones once per visit (flag in `sessionStorage`); each value is trimmed, lowercased and must match `[a-z0-9_.-]{1,60}`, an invalid one is left out, a link with none sends nothing, and failures are ignored. The server keeps them in the `referral_source` httpOnly cookie and stores them with the user id (`UserReferral`) when the first user is created: a guest, a signup or a Google sign-in. The client never sends them at signup. Admins read the counts from `GET /referral/stats`. The admin-only page `/admin/funnel` (`FunnelPageContent`, reads `GET /referral/funnel`) shows the funnel per source: visits, guest sessions, first check-in, save dialog, signup and dashboard with the step-to-step percent, D1/D7 return, Google vs email signup, verified email, median time to signup and a per-referral list (shortened id, never an email). Non-admins see a notice and no request is sent.
 
 Two more funnel steps are reported with `useRecordReferralEvent` (`POST /referral/events`, once per page load (the server keeps the first time), failures ignored): `saveDialog` when `SaveProgressDialog` opens and `dashboard` when `DashboardPageContent` mounts. The server keeps the first time and ignores users with no referral.
 
-**User Profiles**
+**What's new popup**
+After each release with changes users can see, a small popup (`WhatsNewDialog`, mounted in the root layout) lists them once. `useWhatsNew` calls `GET /changelog/unseen?clientVersion=<build>` once per session, after the terms popup is done; the build version comes from `package.json` through `next.config.ts` (`env.APP_VERSION`, read in `config.appVersion`), so the server never shows an entry for a client that is not live yet. Several missed versions show together, newest first (at most 5). Closing posts the newest shown version to `POST /changelog/seen`; a failed save only means the popup shows again next visit. Each item comes in Hebrew and English and the popup shows the app's language. New accounts never see entries published before they signed up. The entries are written in the server repo (`src/constants/changelogEntries.ts`), after this repo's `feat` commit bumps the version.
+
 Profiles capture bio, location, timezone, and emerging personalization through health interests and activity preferences. These support improved recommendations and community connection.
 
 **Insights**
@@ -197,6 +199,7 @@ Pulse supports two authentication methods:
 - A guest is capped at 3 check-ins: `POST /check-in` answers 403 once the cap is reached, which also opens the save prompt
 - `POST /auth/guest/upgrade` with `{ email, password }` (CSRF header required) converts the same user row, so check-ins are kept, and re-issues the session cookies. The user lands on the dashboard like a fresh signup, with the email still unverified. 409 means the email is taken
 - `User.isGuest` tells the client which state it is in. Unconverted guests are deleted by the server once they are older than the token lifetime plus a day (8 days in production), so do not rely on a guest lasting longer
+- The result screen draws today's single point with a greyed, labelled sample week behind it (`GuestSampleWeek`, fixed offsets in `src/constants/guestChart.ts`, never user data) and one save button in a sticky bar. The save dialog never opens by itself: only that button, or the check-in cap, opens it. The check-in screen keeps the login link under the submit button
 - Code: `src/hooks/useGuestSession.ts`, `src/components/start/`, `createGuest` and `upgradeGuest` in `src/api/auth.ts`
 
 Both methods use the same session system:
@@ -254,7 +257,7 @@ not meant for that.
 
 ## Deployment
 
-Production runs on **AWS EC2+Docker** at https://pulserehab.app, on a separate instance from the server (blast-radius isolation). The client is the sole public front door — `next.config.mjs` proxies `/api/:path*` to the server over a private VPC connection, so browsers only ever talk to one origin (no CORS).
+Production runs on **AWS EC2+Docker** at https://pulserehab.app, on a separate instance from the server (blast-radius isolation). The client is the sole public front door — `next.config.ts` proxies `/api/:path*` to the server over a private VPC connection, so browsers only ever talk to one origin (no CORS).
 
 **Ingress** — Cloudflare reaches the box only through a Cloudflare Tunnel (the `cloudflared` compose service on the app box, outbound-only, token in Secrets Manager `pulse/app/CLOUDFLARE_TUNNEL_TOKEN`; the deploy script no longer starts it). The app binds to `127.0.0.1:80` and the security group has no public HTTP/HTTPS ingress, so the origin can't be hit directly.
 
@@ -265,6 +268,8 @@ Production runs on **AWS EC2+Docker** at https://pulserehab.app, on a separate i
 4. Verify the live site (`/` and `/api/status`) before the workflow reports success.
 
 Can also be triggered manually: `gh workflow run deploy.yml --ref main`.
+
+**Static files** — `public/logos/` and `public/assets/` are sent with `Cache-Control: public, max-age=31536000` (`next.config.ts`), so browsers keep them a year. Never replace one of those files in place: give the new version a new file name, or returning visitors keep the old one. Other `public/` files (favicon, `sw.js`) keep Next's default `max-age=0`.
 
 Also mirrored to **Vercel** at https://pulse-rehab.vercel.app (automatic builds from `main`) for preview/staging convenience — not the production origin.
 
@@ -283,7 +288,7 @@ Every push to `development` auto-deploys a staging build, isolated from producti
 
 **Branch-scoped env vars** — `NEXT_PUBLIC_SERVER_URL` is overridden for `preview` + `development` branch only (`vercel env ls preview`), pointing at the staging server. All other preview branches fall back to the default value.
 
-**Backend URL variable** — the `/api` rewrite in `next.config.mjs` reads `SERVER_URL` first and falls back to `NEXT_PUBLIC_SERVER_URL` (kept so the Vercel preview override above keeps working). The EC2 Docker build passes only the non-public `SERVER_URL`, so the private backend address is never inlined into the browser bundle. Don't reintroduce a `NEXT_PUBLIC_` copy or read it from `src/config`.
+**Backend URL variable** — the `/api` rewrite in `next.config.ts` reads `SERVER_URL` first and falls back to `NEXT_PUBLIC_SERVER_URL` (kept so the Vercel preview override above keeps working). The EC2 Docker build passes only the non-public `SERVER_URL`, so the private backend address is never inlined into the browser bundle. Don't reintroduce a `NEXT_PUBLIC_` copy or read it from `src/config`.
 
 **Gotcha:** `NEXT_PUBLIC_*` vars are inlined into the JS bundle at build time. Adding/changing one does **not** affect already-deployed builds — trigger a rebuild:
 ```bash

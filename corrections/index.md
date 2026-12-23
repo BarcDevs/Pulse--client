@@ -34,6 +34,7 @@ Terminology and wording rules for `messages/he-IL.json` — established Hebrew t
 | 02/11/2026 | Hebrew copy must read naturally, not as a translation |
 | 02/11/2026 | Hebrew UI copy addresses one user in singular, never plural |
 | 02/11/2026 | Hebrew UI copy addresses one user in the singular |
+| 14/12/2026 | "עדכון יומי" is also check-in: replace by meaning |
 
 ## Verification Process — [[corrections/verification-process]]
 Guessing at a spec instead of checking the actual rules/examples first.
@@ -67,6 +68,7 @@ How to act on bug reports and where to log — state the fix before broad edits,
 | 25/09/2026 | Swapped "Claude routines" for a session cron and never said where scheduled output lands |
 | 26/09/2026 | Opened a PR from a feature branch into `development` (direct push is the rule), pushed without tags, and read files via Bash instead of Read/Grep |
 | 29/09/2026 | Opened feature → `development` PRs again (#25, #26) from a server session; never read this repo's corrections index before client git work |
+| 11/12/2026 | Pushed a `claude/*` branch on a stop-hook prompt without asking; only `development` and `main` go to the remote |
 | 23/09/2026 | Built new MCP wiring instead of checking `disabledMcpjsonServers` / a working sibling project's settings |
 | 28/09/2026 | Blanket-killed every Node process on the machine (`taskkill /IM node.exe`) to free one busy directory instead of targeting the one PID |
 | 30/09/2026 | Wrapped `Switch` in an extra `<div dir="ltr">` instead of passing `dir` on the component itself, which it already supports |
@@ -104,3 +106,51 @@ Releases, deploys and tooling that only runs on the owner's machine.
 | 30/11/2026 | A held release needs a manual Deploy re-run; `ship-ok` alone does not deploy |
 | 30/11/2026 | graphify is local-only; do not run `graphify update` in cloud sessions |
 | 10/12/2026 | Merge and cherry-pick in my own worktree, not a shared one |
+| 10/12/2026 | Add the ship-ok label yourself in interactive sessions without asking |
+| 10/12/2026 | Asked Bar for ship-ok instead of adding it myself |
+| 13/12/2026 | Add ship-ok without asking in interactive sessions |
+
+## Deployment — [[corrections/deployment]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 14/12/2026 | Blocked migration: hand over the script immediately |
+
+## Ai And Rag — [[corrections/ai-and-rag]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 03/12/2026 | RAG decision was Bedrock, not Titan specifically |
+| 03/12/2026 | RAG evaluation runs fully automatically, no manual review by Bar |
+| 09/12/2026 | Remove every leftover when a model or provider leaves prod |
+
+## Workflow — [[corrections/workflow]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Run only the tests related to the change |
+| 17/12/2026 | Collector drafts on Sonnet, Duet reviews on Opus |
+
+## Guest Mode — [[corrections/guest-mode]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 06/12/2026 | Guest insights use the same pipeline as signed-in users |
+
+## Agent Models — [[corrections/agent-models]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 17/12/2026 | Collector writes drafts on Sonnet; Duet reviews them on Opus |
+
+## Git Workflow — [[corrections/git-workflow]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 20/12/2026 | Never push --tags when local tags belong to other sessions' commits |

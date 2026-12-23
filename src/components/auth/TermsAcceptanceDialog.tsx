@@ -12,7 +12,10 @@ import { TextButton } from '@/components/shared/buttons/TextButton'
 
 import { useLogout } from '@/hooks/mutations/useLogout'
 
-import { LEGAL_VERSIONS } from '@/constants/legal'
+import {
+    CONSENT_RECORDED_SINCE,
+    LEGAL_VERSIONS
+} from '@/constants/legal'
 import { ROUTES } from '@/constants/routes'
 
 import { useAuth } from '@/context/AuthContext'
@@ -42,6 +45,9 @@ export const TermsAcceptanceDialog = () => {
         && !user?.isGuest
         && !LEGAL_PATHS.some((path) => pathname.startsWith(path))
 
+    const isOlderAccount = Boolean(user)
+        && new Date(user!.createdAt) < new Date(CONSENT_RECORDED_SINCE)
+
     const handleAccept = async () => {
         setIsSaving(true)
         setFailed(false)
@@ -63,7 +69,9 @@ export const TermsAcceptanceDialog = () => {
             open={isOpen}
             onOpenChangeAction={() => undefined}
             title={t(authLocales.termsGate.title)}
-            description={t(authLocales.termsGate.description)}
+            description={t(isOlderAccount
+                ? authLocales.termsGate.updatedDescription
+                : authLocales.termsGate.newAccountDescription)}
             isCentered={true}
             className={'max-w-md'}
         >

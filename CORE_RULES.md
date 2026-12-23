@@ -1,12 +1,56 @@
 # Core Rules (Apply Everywhere)
 
+**Base clean-code rules:** every rule in `CLEAN_CODE.md` in the repo root is binding here (SOLID, DRY, error handling and fail fast, KISS and YAGNI, early return and nesting, one level of abstraction per function, command-query separation, immutability, Law of Demeter). Read it before writing code. This file only adds the stack-specific parts.
+
 ## Principles
-- Follow industry standards and SOLID principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion)
+- ALWAYS FOLLOW INDUSTRY STANDARDS & the SOLID PRINCIPLES in the section below
 - Write clean, maintainable, readable code
 - Keep one concern per file (SRP)
 - For every function that you want to create make sure it is not already exists
 - Avoid using re-export files and barrel indexes
 - Avoid changes in other projects: different projects are read only
+
+## SOLID (extends CLEAN_CODE.md)
+The base rules are in `CLEAN_CODE.md` in the repo root (section SOLID) and are binding; read them. Below are only the Pulse client specifics: where each rule lands in this codebase, extra red flags and examples.
+
+### S - Single Responsibility
+- **How:** a component renders one piece of UI. Data fetching, form state, business rules, formatting and layout each live in their own hook, util or child component. One hook owns one concern (`useAddItemForm` owns form state, a TanStack Query hook owns fetching); a hook that fetches, validates and navigates gets split.
+- **Red flags:** a component past the ~40-line convention (the `max-lines` ESLint warning; a guideline, not a hard gate), a component with 5+ `useState`/`useEffect`.
+- **Example:** a post card renders the card. Date formatting lives in a util, the delete call lives in a delete-post mutation hook, and the card only wires them.
+
+### O - Open/Closed
+- **How:** a typed lookup map for statuses (`const statusBadge = { [Status.Active]: ActiveBadge, ... }`) or a strategy passed in. Components extend through props, `children`, render props and composition, with a `variant` typed union backed by a map (see `workflow/12-design-system-variants.md`) instead of a boolean-flag explosion (`isSmall`, `isRed`, `isWithIcon`).
+- **Red flags:** a shared component gets a new boolean prop per consumer.
+- **Example:** a new insight type adds one entry to the insight-card map; the list that renders cards does not change.
+
+### L - Liskov Substitution
+- **How:** a wrapper or variant of `Button` (`SubmitButton`) accepts and forwards every behavior prop of `Button` (`onClick`, `disabled`, `ref`, `aria-*`) via typed `ComponentProps` imported from `react`. Styling props the design system closes off (`className`, raw variant values) may be omitted on purpose in the props type, since call sites must not override the look; that narrows the type openly instead of ignoring props at runtime.
+- **Red flags:** `instanceof` checks in the consumer, a wrapper that silently drops a behavior prop.
+- **Example:** a test mock of an `src/api/` function returns the same response type as the real one, including the error shape, so the component under test behaves as in production.
+
+### I - Interface Segregation
+- **How:** pass the specific fields a component needs (`name`, `avatarUrl`), not the whole `user` entity, so it stays reusable and its re-render surface stays small. Never add an optional prop to a shared component for one caller; compose instead. Split types with `Pick`/`Omit` or focused types (`PostSummary`, `PostEditable`). Hooks return small grouped objects (see the 5+ values rule under Code Style).
+- **Red flags:** a component ignoring most of its props, a hook or `src/api/` module where a screen uses 2 of 30 exports.
+- **Example:** an avatar takes `{ name, avatarUrl }`, not `user`.
+
+### D - Dependency Inversion
+- **Banned in components and hooks:** calling `fetch` or `axios` directly, creating an axios instance, reading env vars outside config, and `window.location` for navigation.
+- **How:**
+  1. All server calls go through the `api` instance from `@/api`, wrapped in one exported function per endpoint in the domain module under `src/api/` (see `src/api/CLAUDE.md`).
+  2. Components get server data only through TanStack Query hooks that call those functions.
+  3. Storage, analytics, error reporting and the date library each get ONE small module with our own typed signature.
+  4. Inject through props, hook params, context or function arguments, so tests use a fake.
+- **Exempt:** design-system elements follow the shared-component rule (one base in `src/components/shared/<group>/`, see `workflow/12-design-system-variants.md`); shadcn/ui primitives the design does not style and `lucide-react` icons are imported directly. React and the Next.js router/`Link` are used directly.
+- **Direction:** UI -> hooks -> `src/api/` modules -> `api` instance.
+- **Red flags:** `axios.get`, `fetch(` or `localStorage.getItem` inside a component, `process.env` outside config, a business rule that imports a UI library.
+- **Example:** a check-in screen calls a check-in mutation hook, which calls the check-in function in `src/api/checkIn.ts`, which uses `api`. The screen knows nothing about axios or CSRF.
+
+## DRY (extends CLEAN_CODE.md)
+The base rules are in `CLEAN_CODE.md` in the repo root (section DRY) and are binding; read them. Below are only the Pulse client specifics: where shared knowledge lives in this codebase, extra red flags and examples.
+
+- DRY for markup and styles: the same element or page structure written twice (page title, section heading, card shell, form row) becomes one shared component, e.g. `<Page title='...'>`; never copy-paste JSX with the same className. No arbitrary values in classNames (`text-[26px]`, `h-[34px]`, hex colors): use a design token (CSS variable mapped in Tailwind), and add the token when none exists. (Bar, 2026-12-05)
+- **How:** shared UI lives in `src/components/shared/` (e.g. `PageHeader.tsx`, `EmptyState.tsx`) and design-system elements follow the shared-component rule in Code Quality below; tokens live in `src/styles/globals.css`. Query keys come from `src/constants/queryKeys.ts`, paths from `src/constants/routes.ts`, toast texts from `src/constants/toasts.ts`, durations from `src/constants/time`, and user-facing texts from `src/locales/`. Each form has one zod schema factory in `src/validations/forms/`, and its values type comes from `z.infer<ReturnType<...>>`. Each endpoint has one function in `src/api/` (see SOLID, D). The server is a separate repo with its own schemas: never import across repos; when an API rule changes, the server session sends the change and the form schema follows it.
+- **Red flags:** a query key array or route path typed inline; the same text in two locale keys or a text typed in JSX instead of `src/locales/`; a form values type written by hand next to its schema; two components with the same header or empty-state markup instead of `PageHeader` or `EmptyState`.
 
 ## Code Style
 - Never use string literals as object keys - define typed constants and use computed property names `[CONST.Key]: value`

@@ -16,19 +16,19 @@ export const GuestSaveBar = ({
     const t = useTranslations()
 
     return (
-        <div className={'sticky bottom-0 mt-auto grid gap-1.5 border-t border-border bg-card px-4 pt-3 pb-5 text-center shadow-[0_-4px_16px_rgb(26_43_60/0.05)] md:hidden'}>
+        <div className={'sticky bottom-0 mt-auto grid gap-2 border-t border-border bg-card px-4 pt-3 pb-5 text-center shadow-[0_-4px_16px_rgb(26_43_60/0.05)]'}>
+            <p className={'text-sm font-medium text-foreground'}>
+                {t(startLocales.result.savePrompt)}
+            </p>
             <Button
                 size={'lg'}
                 disabled={disabled}
                 onClick={onSaveAction}
-                className={'w-full'}
-                data-testid={'guest-save-open-mobile'}
+                className={'mx-auto w-full max-w-md'}
+                data-testid={'guest-save-open'}
             >
                 {t(startLocales.result.saveButton)}
             </Button>
-            <small className={'text-xs text-muted-foreground'}>
-                {t(startLocales.result.saveNote)}
-            </small>
         </div>
     )
 }

@@ -11,7 +11,7 @@ export const GuestInsightText = ({
         <h2 className={'mb-2.5 text-2xl font-bold leading-tight tracking-tight text-foreground'}>
             {title}
         </h2>
-        <p className={'text-base leading-relaxed text-foreground'}>
+        <p className={'text-base leading-relaxed whitespace-pre-line text-foreground'}>
             {content}
         </p>
     </div>

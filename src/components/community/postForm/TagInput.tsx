@@ -9,8 +9,8 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import { X } from 'lucide-react'
 
+import { TagSuggestions } from '@/components/community/postForm/TagSuggestions'
 import { Badge } from '@/components/shared/badges/Badge'
-import { ChipButton } from '@/components/shared/buttons/ChipButton'
 import { IconButton } from '@/components/shared/buttons/IconButton'
 
 import { useForumTags } from '@/hooks/queries/useForumTags'
@@ -19,7 +19,6 @@ import { getTagName } from '@/utils/tag'
 
 import config from '@/config/schema/postForm'
 
-import { reportUnknownTag } from '@/api/forum'
 import { communityLocales } from '@/locales/communityLocales'
 
 type TagInputProps = {
@@ -45,10 +44,13 @@ export const TagInput = ({
         filter: 'popular',
         limit: 20
     })
-    const availableTags = data ?? []
+    const popularTags = data ?? []
+    // Typing searches every tag, so one a user created is found before it is popular
+    const { data: allData } = useForumTags()
+    const availableTags = allData ?? popularTags
 
     const query = input.toLowerCase().trim()
-    const suggestions = availableTags
+    const suggestions = (query ? availableTags : popularTags)
         .filter(tag =>
             (!query || tag.slug.includes(query) 
                 || tag.label?.[lang]?.toLowerCase()
@@ -61,20 +63,17 @@ export const TagInput = ({
         const normalized = slug.toLowerCase().trim()
         if (
             !normalized
-            || value.includes(normalized)
+            || value.some(tag => tag.toLowerCase() === normalized)
             || value.length >= config.tags.max
         ) return
-        const match = availableTags.find(t =>
+        // A tag that is not on the list is added too; the server creates it on publish
+        const tagSlug = availableTags.find(t =>
             t.slug === normalized
             || t.label?.[lang]?.toLowerCase() === normalized
             || t.label?.en?.toLowerCase() === normalized
-        )
-        if (!match) {
-            reportUnknownTag(normalized)
-            return
-        }
-        if (value.includes(match.slug)) return
-        onChangeAction([...value, match.slug])
+        )?.slug ?? slug.trim()
+        if (value.includes(tagSlug)) return
+        onChangeAction([...value, tagSlug])
         setInput('')
     }
 
@@ -144,22 +143,12 @@ export const TagInput = ({
                 </p>
             )}
             {showSuggestions && (
-                <div>
-                    <p className={'text-xs text-muted-foreground mb-1.5'}>
-                        {suggestionsLabel}
-                    </p>
-                    <div className={'flex flex-wrap gap-1.5'}>
-                        {suggestions.map(tag => (
-                            <ChipButton
-                                key={tag.id}
-                                type={'button'}
-                                onClick={() => addTag(tag.slug)}
-                            >
-                                {`+ ${getTagName(tag, lang)}`}
-                            </ChipButton>
-                        ))}
-                    </div>
-                </div>
+                <TagSuggestions
+                    label={suggestionsLabel}
+                    tags={suggestions}
+                    lang={lang}
+                    onSelectAction={addTag}
+                />
             )}
         </div>
     )

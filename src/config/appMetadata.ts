@@ -3,10 +3,12 @@ import type { Metadata } from 'next'
 import config from '@/config'
 import { appSettings } from '@/config/appSettings'
 
+export const APP_DESCRIPTION = 'Track your recovery, build healthy routines, connect with a supportive community, and gain meaningful insights throughout your healing journey.'
+
 export const getAppMetadata = (): Metadata => ({
     metadataBase: new URL(config.appDomain),
     title: `${appSettings.brandName} - Recovery Tracking, Support & Wellness`,
-    description: 'Track your recovery, build healthy routines, connect with a supportive community, and gain meaningful insights throughout your healing journey.',
+    description: APP_DESCRIPTION,
     applicationName: appSettings.brandName,
     keywords: ['recovery', 'wellness', 'mental health', 'support', 'community'],
     authors: [{ name: `${appSettings.brandName} Team` }],
@@ -23,10 +25,10 @@ export const getAppMetadata = (): Metadata => ({
         url: config.appDomain,
         siteName: appSettings.brandName,
         title: `${appSettings.brandName} - Recovery Tracking, Support & Wellness`,
-        description: 'Track your recovery, build healthy routines, connect with a supportive community, and gain meaningful insights throughout your healing journey.',
+        description: APP_DESCRIPTION,
         images: [
             {
-                url: '/assets/Pulse-OG-Image.png',
+                url: '/assets/Pulse-OG-image.png',
                 width: 1200,
                 height: 634,
                 alt: `${appSettings.brandName} - Your Recovery Companion`,

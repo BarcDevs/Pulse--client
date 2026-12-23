@@ -2,18 +2,12 @@ import * as z from 'zod'
 
 import { TranslatorFn } from '@/types/i18n'
 
+import { normalizeSpaces, stripHtmlTags } from '@/utils/postBodyText'
+
 import config from '@/config/schema/postForm'
 
 import categories from '@/data/forum/categories'
 import { validationLocales } from '@/locales/validationLocales'
-
-const stripHtmlTags = (html: string) =>
-    html.replace(/<[^>]*>/g, '')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&amp;/g, '&')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .trim()
 
 type PostFormSchemaOptions = {
     isReply?: boolean
@@ -82,7 +76,7 @@ export const createPostFormSchema = (
                     )
                 })
             }
-        }),
+        }).transform(normalizeSpaces),
         tags: isReply
             ? z.array(tagItemSchema(t)).optional()
             : typedOptional(z.array(tagItemSchema(t))

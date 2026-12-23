@@ -27,6 +27,9 @@ export const useCreatePostMutation = () => {
             queryClient.invalidateQueries({
                 queryKey: forumQueryKeys.posts
             })
+            queryClient.invalidateQueries({
+                queryKey: forumQueryKeys.tags
+            })
         }
     })
 }

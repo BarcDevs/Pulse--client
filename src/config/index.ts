@@ -6,6 +6,7 @@ type Config = {
     serverApiVersion: string
     loginDuration: number
     isDev: boolean
+    appVersion: string
 
     communityDraftTtl: number
     communityDraftTtlMinutes: number
@@ -25,11 +26,16 @@ const requiredEnv = (value: string | undefined) => {
     return value
 }
 
+const withoutTrailingSlash = (url: string) => url.replace(/\/+$/, '')
+
 const config: Config = {
     hostname: process.env.NEXT_PUBLIC_HOSTNAME || 'http://localhost:5173',
-    appDomain: process.env.NEXT_PUBLIC_APP_DOMAIN || 'https://pulse.app',
+    appDomain: withoutTrailingSlash(
+        process.env.NEXT_PUBLIC_HOSTNAME || 'https://pulserehab.app'
+    ),
     serverApiVersion: requiredEnv(process.env.NEXT_PUBLIC_SERVER_API_VERSION),
     isDev: process.env.NODE_ENV === 'development',
+    appVersion: process.env.APP_VERSION || '0.0.0',
     loginDuration: 7 * dayInMs,
     communityDraftTtlMinutes: 5,
     get communityDraftTtl() {
