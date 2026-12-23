@@ -1,11 +1,12 @@
-import { api } from '@/api/index'
 import { ENDPOINTS } from '@/api/routes'
 import type { SupportSchema } from '@/validations/forms/supportSchema'
+
+import { postOnce } from './postOnce'
 
 export const sendSupportMessage = async (
     data: SupportSchema
 ): Promise<void> => {
-    await api.post(
+    await postOnce(
         ENDPOINTS.support.contact,
         data
     )

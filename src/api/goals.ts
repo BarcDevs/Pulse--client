@@ -13,6 +13,8 @@ import type { Response } from '@/types/responses'
 import { api } from '@/api/index'
 import { ENDPOINTS } from '@/api/routes'
 
+import { postOnce } from './postOnce'
+
 export const fetchGoals = async ():
     Promise<Goal[]> => {
     const res = await api.get<Response<Goal[]>>(
@@ -51,7 +53,7 @@ export const fetchGoal = async (
 export const createGoal = async (
     data: GoalInput
 ): Promise<Goal> => {
-    const res = await api.post<{
+    const res = await postOnce<{
         data: Goal
     }>(
         ENDPOINTS.recoveryGoals.base,
@@ -86,7 +88,7 @@ export const createMilestone = async (
     goalId: string,
     data: MilestoneInput
 ): Promise<GoalMilestone> => {
-    const res = await api.post<{
+    const res = await postOnce<{
         data: GoalMilestone[]
     }>(
         ENDPOINTS.recoveryGoals.milestones(goalId),
