@@ -7,10 +7,6 @@ import { useTranslations } from 'next-intl'
 
 import { Menu } from 'lucide-react'
 
-import { useQueryClient } from '@tanstack/react-query'
-
-import type { Post } from '@/types/community'
-
 import { GoalDetailBreadcrumb }
     from '@/components/goals/GoalDetailBreadcrumb'
 import { HeaderActionButton }
@@ -24,8 +20,9 @@ import { IconButton } from '@/components/shared/buttons/IconButton'
 import { SearchInput } from '@/components/shared/inputs/SearchInput'
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
 
+import { useForumPost } from '@/hooks/queries/useForumPost'
+
 import { getHeaderConfig } from '@/constants/config/getHeaderConfig'
-import { forumQueryKeys } from '@/constants/queryKeys'
 
 import { FEATURES } from '@/config/features'
 
@@ -41,7 +38,6 @@ export const AppHeader = () => {
     const [searchValue, setSearchValue] = useState('')
     const pathname = usePathname()
     const { user } = useAuth()
-    const queryClient = useQueryClient()
     const { setDrawerOpen } = useMobileNav()
 
     const segments = pathname.split('/').filter(Boolean)
@@ -64,9 +60,10 @@ export const AppHeader = () => {
 
     const title = t(titleKey)
 
-    const postTitle = isPostDetail
-        ? queryClient.getQueryData<Post>(forumQueryKeys.post(segments[2]))?.title
-        : undefined
+    const { data: post } = useForumPost(
+        isPostDetail ? segments[2] : undefined
+    )
+    const postTitle = post?.title
 
     const subtitle = postTitle
         ?? (pathname === '/dashboard' && user

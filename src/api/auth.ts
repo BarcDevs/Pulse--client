@@ -48,14 +48,20 @@ export const signup = async (
     return res.data.data
 }
 
+// The server rejects guest sign-in without this header (it blocks plain
+// cross-site form posts)
+const postGuest = () => api.post<Response<AuthResponse>>(
+    ENDPOINTS.auth.guest,
+    undefined,
+    { headers: { 'X-Requested-With': 'XMLHttpRequest' } }
+)
+
 // Idempotent: a valid guest cookie gets the same guest back
 export const createGuest = async ():
     Promise<AuthResponse> => {
     // The guest is created on landing; the referral cookie must exist before it
     await captureReferral()
-    const res = await api.post<Response<AuthResponse>>(
-        ENDPOINTS.auth.guest
-    )
+    const res = await postGuest()
     return res.data.data
 }
 
@@ -72,9 +78,7 @@ export const upgradeGuest = async (
     credentials: UpgradeGuestPayload
 ): Promise<AuthResponse> => {
     if (!getCsrfToken()) {
-        const guest = await api.post<Response<AuthResponse>>(
-            ENDPOINTS.auth.guest
-        )
+        const guest = await postGuest()
         if (guest.status === 201)
             throw new Error('Guest session lost')
     }

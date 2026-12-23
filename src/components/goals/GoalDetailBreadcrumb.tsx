@@ -3,10 +3,6 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 
-import { useQueryClient } from '@tanstack/react-query'
-
-import type { Goal } from '@/types/goals'
-
 import {
     Breadcrumb,
     BreadcrumbItem,
@@ -16,7 +12,8 @@ import {
     BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
 
-import { recoveryGoalsQueryKeys } from '@/constants/queryKeys'
+import { useGoal } from '@/hooks/queries/useGoal'
+
 import { ROUTES } from '@/constants/routes'
 
 import { goalsLocales } from '@/locales/goalsLocales'
@@ -29,10 +26,7 @@ export const GoalDetailBreadcrumb = ({
     goalId
 }: GoalDetailBreadcrumbProps) => {
     const t = useTranslations()
-    const queryClient = useQueryClient()
-    const goal = queryClient.getQueryData<Goal>(
-        recoveryGoalsQueryKeys.goal(goalId)
-    )
+    const { data: goal } = useGoal(goalId)
 
     return (
         <Breadcrumb>

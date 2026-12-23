@@ -1,6 +1,6 @@
 {
   "name": "pulse",
-  "version": "1.52.0",
+  "version": "1.52.4",
   "type": "module",
   "private": true,
   "scripts": {
@@ -26,7 +26,7 @@
     "test:e2e:real": "playwright test --config=playwright.real.config.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^6.0.2",
+    "@hookform/resolvers": "^7.0.24",
     "@sentry/nextjs": "^11.9.0",
     "@shadcn/react": "0.3.1",
     "@tailwindcss/typography": "^0.5.19",

@@ -147,3 +147,10 @@ Auto-recorded corrections.
 | Date | Entry |
 |---|---|
 | 17/12/2026 | Collector writes drafts on Sonnet; Duet reviews them on Opus |
+
+## Git Workflow — [[corrections/git-workflow]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 20/12/2026 | Never push --tags when local tags belong to other sessions' commits |
