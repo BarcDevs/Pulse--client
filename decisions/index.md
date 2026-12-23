@@ -183,3 +183,11 @@ Auto-recorded decisions.
 | Date | Entry |
 |---|---|
 | 17/12/2026 | Local dev server uses Docker Postgres, not Neon |
+
+## Goals — [[decisions/goals]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 23/12/2026 | AI suggests a goal's steps, user edits and approves |
+| 23/12/2026 | Hebrew naming: goal is מטרה, milestone is יעד |
