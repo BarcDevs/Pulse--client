@@ -76,4 +76,14 @@ describe('postOnce', () => {
 
         expect(sentKey(1)).toBe(sentKey(0))
     })
+
+    it('drops the key when the server refuses it as used', async () => {
+        vi.mocked(api.post).mockRejectedValueOnce({ response: { status: 409 } })
+        succeed()
+
+        await expect(postOnce(URL, { title: 'gone' })).rejects.toBeDefined()
+        await postOnce(URL, { title: 'gone' })
+
+        expect(sentKey(1)).not.toBe(sentKey(0))
+    })
 })

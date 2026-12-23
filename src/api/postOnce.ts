@@ -4,6 +4,7 @@ import { api } from './index'
 
 const IDEMPOTENCY_HEADER = 'Idempotency-Key'
 const KEY_BYTES = 16
+const CONFLICT = 409
 
 // Keys of submissions that have not succeeded yet, by what was submitted
 const unconfirmed = new Map<string, string>()
@@ -27,12 +28,20 @@ export const postOnce = async <T>(
     const key = unconfirmed.get(submission) ?? newKey()
     unconfirmed.set(submission, key)
 
-    const res = await api.post<T>(
-        url,
-        data,
-        { headers: { [IDEMPOTENCY_HEADER]: key } }
-    )
-    unconfirmed.delete(submission)
+    try {
+        const res = await api.post<T>(
+            url,
+            data,
+            { headers: { [IDEMPOTENCY_HEADER]: key } }
+        )
+        unconfirmed.delete(submission)
 
-    return res
+        return res
+    } catch (error) {
+        // The key can no longer return a result, so the next send is new
+        if ((error as { response?: { status?: number } }).response?.status === CONFLICT)
+            unconfirmed.delete(submission)
+
+        throw error
+    }
 }
