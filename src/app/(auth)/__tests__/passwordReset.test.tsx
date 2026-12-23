@@ -1,4 +1,5 @@
 import {
+    afterEach,
     beforeEach,
     describe,
     expect,
@@ -12,6 +13,7 @@ import {
     screen,
     waitFor
 } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import {
     clearResetEmail,
@@ -19,6 +21,7 @@ import {
     saveResetEmail
 } from '@/utils/resetEmail'
 
+import { flushOtpTimers } from '@/__tests__/helpers/flushOtpTimers'
 import ForgotPasswordPage from '@/app/(auth)/forgot-password/page'
 import ResetPasswordPage from '@/app/(auth)/reset-password/page'
 
@@ -68,6 +71,8 @@ const goToPasswordStep = async (otp = '123456') => {
 }
 
 describe('password reset pages', () => {
+    afterEach(flushOtpTimers)
+
     beforeEach(() => {
         vi.clearAllMocks()
         clearResetEmail()
@@ -105,6 +110,17 @@ describe('password reset pages', () => {
             userOTP: 123456
         })
         expect(await screen.findByTestId('resetPassword-submit')).toBeTruthy()
+    })
+
+    it('reset-password leaves no OTP timers running after typing a code', async () => {
+        saveResetEmail('user@test.com')
+        render(<ResetPasswordPage/>)
+
+        const otpInput = document.querySelector<HTMLInputElement>('input[name="otp"]')!
+
+        await userEvent.type(otpInput, '123456')
+
+        expect(otpInput).toHaveValue('123456')
     })
 
     it('reset-password shows an inline error on a wrong code and stays on the code step', async () => {
