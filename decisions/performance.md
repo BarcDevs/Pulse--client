@@ -18,3 +18,13 @@ context in this topic — not routinely.
 **Rejected:** Changing only the default gcTime (useGetMe's own value still arms a timer); a helper at each gcTime site (a new hook can forget it).
 
 **Source:** Claude, memory investigation session, reviewed by Codex; not yet confirmed by Bar
+
+## 24/12/2026 — Client container runs with a 512m memory limit
+
+**Decision:** ec2-redeploy.sh starts every pulse-client container with --memory 512m, as a safety net on top of the gcTime fix. It ships with that fix, never before it.
+
+**Why over alternatives:** V8 sizes its heap from the limit and collects garbage earlier. Locally, the fixed image after 1,500 mixed requests settled at 172 MB with the limit and 242 MB without it, and a second 1,500 did not raise either.
+
+**Rejected:** A limit alone (does not fix the cause, and the old image crashed under 640m); forcing garbage collection on a timer (once no timer holds a page, normal collection keeps memory flat).
+
+**Source:** Bar asked for the limit alongside the root-cause fix, 24/12/2026; the 512m value is Claude's, from the measurements

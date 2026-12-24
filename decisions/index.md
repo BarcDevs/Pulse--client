@@ -13,6 +13,7 @@ Dev-server / build performance root causes and fixes.
 |---|---|
 | 11/06/2026 | Dev-server OOM root cause: Next.js dev-server HMR module-instance retention, not Turbopack |
 | 24/12/2026 | Server query client never arms gcTime timers |
+| 24/12/2026 | Client container runs with a 512m memory limit |
 
 ## Workflow — [[decisions/workflow]]
 How Claude sessions coordinate with each other.
