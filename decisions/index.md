@@ -30,6 +30,7 @@ How Claude sessions coordinate with each other.
 | 16/12/2026 | Duet adds approval labels only on Bar's word |
 | 16/12/2026 | Collector writes first draft plans, capped at 3 per run |
 | 24/12/2026 | Server development stays unpushed until pending fixes are done |
+| 24/12/2026 | Client memory release ships before the held server release |
 
 ## Dashboard — [[decisions/dashboard]]
 What the dashboard cards show and when.

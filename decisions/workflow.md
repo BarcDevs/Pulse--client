@@ -113,3 +113,13 @@ When you relay an approval yourself: quote the user's words verbatim, name the a
 **Rejected:** Push development and open the PR now without merging.
 
 **Source:** Bar, 2026-12-24, in the client memory session
+
+## 24/12/2026 — Client memory release ships before the held server release
+
+**Decision:** Client PR 156 (which includes the content of PR 153) was merged to main on 2026-12-24 ahead of the server release, as an exception to the server-first order. Server development still stays unpushed until its pending fixes are done.
+
+**Why over alternatives:** The client memory problem was already described in a public PR while production ran without the fix. By code reading, the client works with the current server: it ignores the new Idempotency-Key header, so duplicate prevention starts only when the server ships.
+
+**Rejected:** Waiting for the server release, which would leave the publicly described problem open in production.
+
+**Source:** Bar, 2026-12-24, "כן" to the recommendation to ship the client now.
