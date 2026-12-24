@@ -29,6 +29,7 @@ How Claude sessions coordinate with each other.
 | 16/12/2026 | Restored fixer honors the existing local plans |
 | 16/12/2026 | Duet adds approval labels only on Bar's word |
 | 16/12/2026 | Collector writes first draft plans, capped at 3 per run |
+| 24/12/2026 | Server development stays unpushed until pending fixes are done |
 
 ## Dashboard — [[decisions/dashboard]]
 What the dashboard cards show and when.
