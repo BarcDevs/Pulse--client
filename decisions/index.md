@@ -12,6 +12,8 @@ Dev-server / build performance root causes and fixes.
 | Date | Entry |
 |---|---|
 | 11/06/2026 | Dev-server OOM root cause: Next.js dev-server HMR module-instance retention, not Turbopack |
+| 24/12/2026 | Server query client never arms gcTime timers |
+| 24/12/2026 | Client container runs with a 512m memory limit |
 
 ## Workflow — [[decisions/workflow]]
 How Claude sessions coordinate with each other.
@@ -183,3 +185,11 @@ Auto-recorded decisions.
 | Date | Entry |
 |---|---|
 | 17/12/2026 | Local dev server uses Docker Postgres, not Neon |
+
+## Goals — [[decisions/goals]]
+Auto-recorded decisions.
+
+| Date | Entry |
+|---|---|
+| 23/12/2026 | AI suggests a goal's steps, user edits and approves |
+| 23/12/2026 | Hebrew naming: goal is מטרה, milestone is יעד |

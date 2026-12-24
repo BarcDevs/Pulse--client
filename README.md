@@ -212,6 +212,8 @@ Both methods use the same session system:
 
 ## Error Handling & Localization
 
+**Failed writes are not retried automatically.** Creating a post, reply, goal, milestone or support message sends an `Idempotency-Key` header (`src/api/postOnce.ts`): sending the same content again after a failure reuses the key, so the server creates it only once.
+
 The server is language-agnostic and always returns English `message` text (diagnostics only —
 logs/dev display). Every error response also carries a stable `code` plus optional `params`,
 meant for the client to drive its own translation table:

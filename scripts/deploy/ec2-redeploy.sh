@@ -13,6 +13,11 @@ ACCOUNT_ID="110015905368"
 ECR="$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"
 REPO="pulse-client-app"
 IMAGE_TAG="${1:?image tag required}"
+# Memory cap of the client container. V8 sizes its heap from it, so garbage is
+# collected early instead of piling up on the shared box. Raise it only together
+# with a check of the box's free memory: two client containers run during a swap.
+CLIENT_MEMORY="512m"
+
 # One deploy at a time on the box: the server and the client deploys share this
 # lock, so two candidates never run together and one deploy never prunes the
 # other's rollback image. Waits up to 10 minutes, then gives up. The lock is
@@ -91,7 +96,7 @@ container_health_check() {
 run_client_container() {
     local name="$1" ip="$2"
     shift 2
-    docker run -d --name "$name" --network pulse_edge --ip "$ip"         --cap-drop ALL --security-opt no-new-privileges --pids-limit 512         "$@"         "$ECR/$REPO:$IMAGE_TAG" > /dev/null || return 1
+    docker run -d --name "$name" --network pulse_edge --ip "$ip"         --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory "$CLIENT_MEMORY"         "$@"         "$ECR/$REPO:$IMAGE_TAG" > /dev/null || return 1
 }
 
 # A running container cannot gain an alias, so it is reconnected with the same address.
@@ -199,7 +204,7 @@ fi
 
 echo "Starting candidate container on a staging port..."
 docker rm -f pulse-client-candidate 2>/dev/null || true
-docker run -d --name pulse-client-candidate -p 127.0.0.1:3001:3000 \
+docker run -d --name pulse-client-candidate --memory "$CLIENT_MEMORY" -p 127.0.0.1:3001:3000 \
     "$ECR/$REPO:$IMAGE_TAG"
 
 if ! health_check 3001; then
@@ -221,7 +226,7 @@ if docker inspect pulse-client > /dev/null 2>&1; then
     graceful_stop pulse-client-prev
 fi
 
-docker run -d --name pulse-client --restart=always -p 127.0.0.1:80:3000 \
+docker run -d --name pulse-client --restart=always --memory "$CLIENT_MEMORY" -p 127.0.0.1:80:3000 \
     "$ECR/$REPO:$IMAGE_TAG"
 
 if health_check 80; then

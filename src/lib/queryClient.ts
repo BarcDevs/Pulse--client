@@ -32,9 +32,10 @@ const createQueryClient = () =>
                 refetchOnWindowFocus: false,
                 refetchOnReconnect: true
             },
+            // A write whose answer was lost may have been saved, so only the
+            // user decides to send it again
             mutations: {
-                retry: (failureCount: number) =>
-                    failureCount <= 1
+                retry: false
             },
             dehydrate: {
                 shouldDehydrateQuery: (query: any) =>
@@ -44,11 +45,29 @@ const createQueryClient = () =>
         }
     })
 
+// Any finite gcTime arms a timer when a query is created. On the server that
+// timer keeps the whole request and its rendered page in memory for minutes,
+// so a burst of visits fills the heap. Infinity arms no timer, and the client
+// is freed with its request. Applied here so a hook's own gcTime can't undo it
+const createServerQueryClient = () => {
+    const client = createQueryClient()
+    const applyDefaults = client.defaultQueryOptions.bind(client)
+
+    client.defaultQueryOptions = ((
+        options: Parameters<typeof applyDefaults>[0]
+    ) => applyDefaults({
+        ...options,
+        gcTime: Infinity
+    })) as QueryClient['defaultQueryOptions']
+
+    return client
+}
+
 let clientSingleton: QueryClient | undefined
 
 export const getQueryClient = () => {
     if (typeof window === 'undefined')
-        return createQueryClient()
+        return createServerQueryClient()
 
     if (!clientSingleton)
         clientSingleton = createQueryClient()

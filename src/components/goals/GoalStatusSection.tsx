@@ -74,7 +74,7 @@ export const GoalStatusSection = ({
                     {isActive && (
                         <TileButton
                             type={'button'}
-                            outlined
+                            look={'outlined'}
                             onClick={onCreateAction}
                             className={'border-2 border-dashed border-outline-variant bg-transparent font-normal justify-center hover:bg-white/50 transition-colors group'}
                         >

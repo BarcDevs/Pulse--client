@@ -14,6 +14,8 @@ import { api } from '@/api/index'
 import { ENDPOINTS } from '@/api/routes'
 import { PostSchema } from '@/validations/forms/postSchema'
 
+import { postOnce } from './postOnce'
+
 export const fetchCommunityRecommendations = async (
 ): Promise<CommunityActivityData> => {
     const res = await api.get<Response<CommunityActivityData>>(
@@ -52,7 +54,7 @@ export const fetchPost = async (
 export const createPost = async (
     post: PostSchema
 ): Promise<Post> => {
-    const res = await api.post<Response<Post>>(
+    const res = await postOnce<Response<Post>>(
         ENDPOINTS.forum.posts,
         { ...post }
     )
@@ -98,9 +100,13 @@ export const createReply = async (
     postId: string,
     reply: Reply
 ): Promise<Reply> => {
-    const res = await api.post<Response<Reply>>(
+    const res = await postOnce<Response<Reply>>(
         ENDPOINTS.forum.replies(postId),
-        { ...reply }
+        { ...reply },
+        {
+            body: reply.body,
+            isAnonymous: reply.isAnonymous
+        }
     )
     return res.data.data
 }

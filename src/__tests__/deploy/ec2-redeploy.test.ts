@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { spawnSync } from 'child_process'
+import { readFileSync } from 'fs'
 import path from 'path'
 import { describe, expect, it } from 'vitest'
 
@@ -45,6 +46,17 @@ describe('client ec2-redeploy.sh edge mode', { timeout: 60_000 }, () => {
         expect(out).toContain('--cap-drop ALL --security-opt no-new-privileges --pids-limit 512')
         expect(out).toContain('--restart=unless-stopped --network-alias client')
         expect(out).not.toContain(' -p ')
+    })
+
+    it('caps the memory of every client container it starts', () => {
+        const runs = readFileSync(redeployPath, 'utf8')
+            .replace(/\\\r?\n/g, ' ')
+            .split('\n')
+            .filter(line => line.trim().startsWith('docker run '))
+
+        expect(runs).toHaveLength(3)
+        runs.forEach(run => expect(run).toContain('--memory "$CLIENT_MEMORY"'))
+        expect(swap(oldServing)).toContain('--memory 512m')
     })
 
     it('leaves production untouched when the candidate is unhealthy', () => {

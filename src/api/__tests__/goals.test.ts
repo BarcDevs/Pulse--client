@@ -159,7 +159,7 @@ describe(
 
                         await createGoal(input)
                         expect(api.post)
-                            .toHaveBeenCalledWith(ENDPOINTS.recoveryGoals.base, input)
+                            .toHaveBeenCalledWith(ENDPOINTS.recoveryGoals.base, input, expect.any(Object))
                     })
 
                 it(
@@ -254,7 +254,7 @@ describe(
 
                         await createMilestone('g-1', input)
                         expect(api.post)
-                            .toHaveBeenCalledWith(ENDPOINTS.recoveryGoals.milestones('g-1'), input)
+                            .toHaveBeenCalledWith(ENDPOINTS.recoveryGoals.milestones('g-1'), input, expect.any(Object))
                     })
 
                 it(
