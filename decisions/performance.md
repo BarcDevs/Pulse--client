@@ -13,7 +13,7 @@ context in this topic — not routinely.
 
 **Decision:** On the server, getQueryClient forces gcTime to Infinity for every query, including hooks that set their own. Browser values are unchanged.
 
-**Why over alternatives:** A finite gcTime arms a timer on every server render, and the timer holds the request and its rendered page (about 0.4 MB) for 10 to 15 minutes. A scanner burst on 2026-12-24 took production to about 1 GB; the same traffic locally crashed the old image and peaks at 290 MB with the fix.
+**Why over alternatives:** A finite gcTime arms a timer on every server render, and the timer holds the request and its rendered page (about 0.4 MB) for 10 to 15 minutes. A scanner burst on 2026-12-24 took production to about 1 GB; a synthetic scanner-like mix locally crashed the old image and peaks at 290 MB with the fix.
 
 **Rejected:** Changing only the default gcTime (useGetMe's own value still arms a timer); a helper at each gcTime site (a new hook can forget it).
 
