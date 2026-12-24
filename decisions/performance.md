@@ -17,7 +17,7 @@ context in this topic — not routinely.
 
 **Rejected:** Changing only the default gcTime (useGetMe's own value still arms a timer); a helper at each gcTime site (a new hook can forget it).
 
-**Source:** Claude, memory investigation session, reviewed by Codex; not yet confirmed by Bar
+**Source:** Claude, memory investigation session, reviewed by Codex; Bar asked for the root-cause fix and approved the merge, 24/12/2026
 
 ## 24/12/2026 — Client container runs with a 512m memory limit
 
