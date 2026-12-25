@@ -33,7 +33,7 @@ const categories: Category[] = [
         group: 'Recovery',
         color: {
             bg: '#FEF3C7',
-            text: '#a16207'
+            text: '#9a5d06'
         }
     },
     {
