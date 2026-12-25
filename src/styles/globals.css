@@ -28,7 +28,7 @@
     --primary: #005da7;
     --primary-foreground: #ffffff;
     --primary-light: #e8f4fd;
-    --primary-gradient-start: #4a90e2;
+    --primary-gradient-start: #3885df;
     --primary-gradient-end: #005da7;
     --primary-deep: #1e3a8a;
     --chart-highlight: #7cf8dd;
@@ -44,7 +44,7 @@
     --accent-foreground: #1a2b3c;
 
     /* AI accent - "AI moments" (insights) */
-    --accent-ai: #7c4dff;
+    --accent-ai: #7443ff;
     --accent-ai-light: #f3eeff;
 
     /* Muted/Neutral tones */
@@ -136,7 +136,7 @@
     --surface-variant: #e0e3e5;
     --tertiary-fixed-dim: #ebb2ff;
     --secondary-fixed-dim: #5ddbc1;
-    --outline: #717783;
+    --outline: #676c77;
     --surface-bright: #f7fafc;
     --surface-container-highest: #e0e3e5;
     --on-error: #ffffff;
@@ -150,9 +150,9 @@
     --tertiary: #7d4495;
     --on-tertiary-fixed: #320047;
     --on-tertiary: #ffffff;
-    --on-secondary: #ffffff;
+    --on-secondary: #022c22;
     --tertiary-container: #985db0;
-    --on-primary-container: #fdfcff;
+    --on-primary-container: #004883;
 
     /* Insight - for AI features */
     --insight: #7c4dff;
@@ -165,7 +165,7 @@
     --active-goal-bg: #eaf3ff;
     --active-goal-soft: #c6dcf3;
 
-    --paused-goal: #a35e0a;
+    --paused-goal: #935509;
     --paused-goal-bg: #fff5e6;
     --paused-goal-soft: #fbe1bb;
 
