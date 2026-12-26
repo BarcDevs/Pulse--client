@@ -32,7 +32,7 @@ const lookStyles: Record<TileButtonLook, {
     },
     dashed: {
         variant: 'ghost',
-        className: 'border-2 border-dashed border-primary/50 bg-transparent text-primary shadow-none hover:bg-primary/5'
+        className: 'border-2 border-dashed border-primary/70 bg-transparent text-primary shadow-none hover:bg-primary/5'
     }
 }
 
