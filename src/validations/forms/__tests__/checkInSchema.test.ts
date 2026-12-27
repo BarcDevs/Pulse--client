@@ -82,3 +82,15 @@ describe('createCheckInSchema', () => {
         expect(schema.safeParse(rest).success).toBe(true)
     })
 })
+
+describe('createCheckInSchema energyLevel', () => {
+    const base = { moodScore: 5, painLevel: 3, activities: [] }
+
+    it('is optional, so editing an older check-in does not invent a value', () => {
+        expect(schema.parse(base).energyLevel).toBeUndefined()
+    })
+
+    it.each([0, 11])('rejects %s', (energyLevel) => {
+        expect(schema.safeParse({ ...base, energyLevel }).success).toBe(false)
+    })
+})
