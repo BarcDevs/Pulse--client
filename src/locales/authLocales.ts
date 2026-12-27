@@ -15,7 +15,6 @@ export const authLocales = {
         signupText: 'auth.login.signupText',
         signupLink: 'auth.login.signupLink',
         hipaaText: 'auth.login.hipaaText',
-        googleAccountExists: 'auth.login.googleAccountExists',
         googleFailed: 'auth.login.googleFailed'
     },
     signup: {

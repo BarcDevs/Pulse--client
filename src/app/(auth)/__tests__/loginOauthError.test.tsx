@@ -40,13 +40,10 @@ vi.mock('@/components/auth/sections/LoginSecurityFooter', () => ({
 }))
 
 describe('Login page after a failed Google sign-in', () => {
-    it.each([
-        ['account_exists', 'auth.login.googleAccountExists'],
-        ['failed', 'auth.login.googleFailed']
-    ])('explains %s', (reason, message) => {
-        search = `oauthError=${reason}`
+    it('says it did not work', () => {
+        search = 'oauthError=failed'
         render(<LoginPage/>)
 
-        expect(screen.getByText(message)).toBeTruthy()
+        expect(screen.getByText('auth.login.googleFailed')).toBeTruthy()
     })
 })
