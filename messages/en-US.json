@@ -30,6 +30,8 @@
       "signupText": "New here?",
       "signupLink": "Create an account",
       "hipaaText": "Your information is encrypted and securely protected",
+      "googleAccountExists": "This email already has a password account that was never verified. To sign in with Google, reset the password (\"Forgot password?\") and try again.",
+      "googleFailed": "Google sign-in didn't work. Please try again.",
       "rememberMe": "Keep me signed in"
     },
     "signup": {
