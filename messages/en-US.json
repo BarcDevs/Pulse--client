@@ -185,6 +185,11 @@
       "min": "No pain",
       "max": "Severe pain"
     },
+    "energy": {
+      "label": "Energy level",
+      "min": "Very low",
+      "max": "Very high"
+    },
     "activities": {
       "title": "Activities",
       "placeholder": "Add your own",

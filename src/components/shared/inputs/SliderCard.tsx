@@ -11,7 +11,7 @@ type SliderCardProps = {
     label: string
     minLabel: string
     maxLabel: string
-    value: number
+    value?: number
     onChange: (value: number) => void
     color: string
     tintColor: string
@@ -54,11 +54,11 @@ export const SliderCard = ({
                         color
                     }}
                 >
-                    {value}
+                    {value ?? '-'}
                 </span>
             </div>
             <Slider
-                value={[value]}
+                value={[value ?? checkInFormSchema.moodScore.min]}
                 onValueChange={(values) => onChange(values[0])}
                 min={checkInFormSchema.moodScore.min}
                 max={checkInFormSchema.moodScore.max}

@@ -27,7 +27,7 @@ Pulse addresses this by creating a structured daily check-in ritual, making reco
 ## Key Features
 
 **Daily Check-Ins**
-Users log mood (1-10), pain level (1-10), activities, and notes in a single daily ritual. The system enforces one check-in per calendar day; subsequent submissions update the existing entry.
+Users log mood (1-10), pain level (1-10), energy level (1-10), activities, and notes in a single daily ritual. The system enforces one check-in per calendar day; subsequent submissions update the existing entry.
 
 **Progress Visualization**
 Mood and pain charts display trends over time, making recovery visible and tangible.

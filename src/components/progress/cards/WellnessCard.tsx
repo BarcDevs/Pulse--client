@@ -34,6 +34,8 @@ export const WellnessCard = () => {
     const {
         moodScore,
         painScore,
+        energyScore,
+        energyTrend,
         moodTrend,
         painTrend,
         moodTrendLabel,
@@ -80,8 +82,8 @@ export const WellnessCard = () => {
                 {FEATURES.wellnessEnergy && (
                     <WellnessScoreCard
                         label={t(progressLocales.wellness.energy)}
-                        score={0}
-                        trend={moodTrend}
+                        score={energyScore}
+                        trend={energyTrend}
                         trendLabel={''}
                         icon={Zap}
                         color={wellnessColors.energy.primary}

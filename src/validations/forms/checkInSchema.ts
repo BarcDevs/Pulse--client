@@ -14,6 +14,10 @@ export const createCheckInSchema = (t: TranslatorFn) =>
         painLevel: z.number()
             .min(checkInFormSchema.painLevel.min)
             .max(checkInFormSchema.painLevel.max),
+        energyLevel: z.number()
+            .min(checkInFormSchema.energyLevel.min)
+            .max(checkInFormSchema.energyLevel.max)
+            .optional(),
         activities: z.array(
             z.string()
                 .min(

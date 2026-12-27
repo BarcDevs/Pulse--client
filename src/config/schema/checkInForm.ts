@@ -7,6 +7,10 @@ export const checkInFormSchema = {
         min: 1,
         max: 10
     },
+    energyLevel: {
+        min: 1,
+        max: 10
+    },
     activities: {
         minCount: 0,
         minLength: 1,
