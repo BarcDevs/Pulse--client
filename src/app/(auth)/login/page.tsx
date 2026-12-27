@@ -61,9 +61,7 @@ const LoginPage = () => {
                 onSuccessAction={handleLoginSuccess}
                 isLoading={isLoading}
                 error={error ?? (oauthError && t(
-                    oauthError === 'account_exists'
-                        ? authLocales.login.googleAccountExists
-                        : authLocales.login.googleFailed
+                    authLocales.login.googleFailed
                 ))}
             />
 
