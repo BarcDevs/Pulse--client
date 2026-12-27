@@ -64,7 +64,7 @@ Every non-blocking finding from a review agent (`review-agents`, `/code-review`,
 - Blocking findings (HIGH/CRITICAL, any ESCALATE) are fixed or stop the change. They are never logged instead.
 - Skip pure taste and anything the review itself calls acceptable. Check for a duplicate row (same file and suggestion) first.
 - Write the rows in the same turn the review finishes. Short summaries only: the repo may be public, so no exploit paths, secrets or log data.
-- The fixer routine (`prod-error-fixer`, step 5) already files its LOW/MEDIUM findings as `[review]` GitHub issues: such an issue is the record, do not duplicate it here.
+- The fixer routine (`prod-error-fixer`, step 5) fixes LOW/MEDIUM findings that only touch tests or test helpers in the same change, before the merge (Bar, 26/12/2026); its other LOW/MEDIUM findings, and test findings it could not fix there, are filed as `[review]` GitHub issues: such an issue is the record, do not duplicate it here.
 - A cleanup pass takes the `open` rows, fixes them, and flips each to `done` with the commit hash.
 
 ## Codex as External Reviewer (standing, Bar 02/12/2026)

@@ -20,7 +20,7 @@ type BadgeProps = Omit<ComponentProps<typeof UiBadge>, 'variant'> & {
 
 export const badgeVariantStyles: Record<BadgeVariant, string> = {
     primary: 'bg-primary-light text-primary',
-    secondary: 'bg-secondary-light text-secondary',
+    secondary: 'bg-secondary-light text-secondary-deep',
     accent: 'bg-accent-light text-accent',
     success: 'bg-success-light text-success-deep',
     warning: 'bg-warning-light text-warning-deep',

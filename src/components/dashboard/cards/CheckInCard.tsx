@@ -26,12 +26,16 @@ export const DashboardCheckInCard = () => {
                     variant={'onGradient'}
                     className={'mb-4'}
                 >
+                    <span
+                        aria-hidden
+                        className={'size-1.5 rounded-full bg-feedback-alert motion-safe:animate-pulse'}
+                    />
                     {t(dashboardLocales.checkIn.badge)}
                 </Badge>
                 <h2 className={'mb-2 text-2xl font-semibold'}>
                     {t(dashboardLocales.checkIn.title)}
                 </h2>
-                <p className={'mb-6 max-w-md text-white/90'}>
+                <p className={'mb-6 max-w-md text-white'}>
                     {t(dashboardLocales.checkIn.description)}
                 </p>
                 <Button
@@ -45,8 +49,11 @@ export const DashboardCheckInCard = () => {
                 </Button>
             </div>
 
-            <div className={'absolute -end-4 -bottom-4 opacity-20'}>
-                <ClipboardCheck className={'size-48'}/>
+            <div
+                aria-hidden
+                className={'absolute end-4 top-1/2 -translate-y-1/2 opacity-30'}
+            >
+                <ClipboardCheck className={'size-32'}/>
             </div>
         </GradientCard>
     )
