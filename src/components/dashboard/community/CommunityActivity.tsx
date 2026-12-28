@@ -73,8 +73,10 @@ export const CommunityActivity = ({
     const limit = fullHeight ? 5 : 3
     const recommended = data?.posts ?? []
 
-    // Nothing recommended does not mean nothing was posted
-    const needsFallback = !!data && !isProcessing && recommended.length === 0
+    // Random posts only before the first check-in. After one, an empty list can
+    // be the server holding posts back from a low mood, so nothing replaces it
+    const needsFallback =
+        !!data && hasNoCheckIns && recommended.length === 0
     const { data: randomPosts } = useQuery({
         queryKey: ['forum', 'activityFallback'],
         queryFn: async () => {
@@ -97,7 +99,12 @@ export const CommunityActivity = ({
     )
 
     // An empty card reads as a dead community, so it shows only with posts
-    if (needsFallback && posts.length === 0) return null
+    if (
+        !isLoading
+        && !isProcessing
+        && !isError
+        && posts.length === 0
+    ) return null
 
     return (
         <div className={cn(

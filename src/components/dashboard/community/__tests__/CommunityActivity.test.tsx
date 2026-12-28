@@ -74,23 +74,16 @@ describe('CommunityActivity', () => {
         expect(screen.getByText('Dana')).toBeInTheDocument()
     })
 
-    it.each([
-        ['with no check-in', 'processing', []],
-        ['who has checked in', 'ready', [{ id: 'c1' }]]
-    ])('shows random posts to a user %s and no recommendations', (
-        _,
-        status,
-        checkIns
-    ) => {
-        state.status = status
-        state.checkIns = checkIns
+    it('shows random posts to a user with no check-in', () => {
+        state.status = 'processing'
         state.randomPosts = [post]
         render(<CommunityActivity/>)
         expect(screen.getByText('Dana')).toBeInTheDocument()
     })
 
-    it('hides the card from a user who has checked in when nothing was posted', () => {
+    it('never fills a checked-in user\'s empty list with unfiltered posts', () => {
         state.checkIns = [{ id: 'c1' }]
+        state.randomPosts = [post]
         const { container } = render(<CommunityActivity/>)
         expect(container).toBeEmptyDOMElement()
     })
