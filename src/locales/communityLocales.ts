@@ -8,6 +8,7 @@ export const communityLocales = {
         },
         repliesLabel: 'community.posts.repliesLabel',
         postedBy: 'community.posts.postedBy',
+        anonymousUser: 'community.posts.anonymousUser',
         share: 'community.posts.share',
         save: 'community.posts.save',
         saved: 'community.posts.saved',

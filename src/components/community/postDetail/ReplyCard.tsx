@@ -63,7 +63,8 @@ export const ReplyCard = ({
         isDeleted
     } = getReplyAuthorView(
         reply,
-        t(communityLocales.postDetail.deletedUser)
+        t(communityLocales.postDetail.deletedUser),
+        t(communityLocales.posts.anonymousUser)
     )
     const isOwner = !isDeleted && currentUserId === reply.authorId
     const isPostAuthor = !isDeleted && !!postAuthorId

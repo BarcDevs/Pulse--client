@@ -10,6 +10,8 @@ import type { PartialUser } from '@/types/user'
 import { toRelative } from '@/lib/time'
 import { getUserFallback } from '@/lib/utils'
 
+import { communityLocales } from '@/locales/communityLocales'
+
 type ActivityDisplayItem = {
     id: string
     avatar: string
@@ -30,6 +32,11 @@ export const ANONYMOUS_AUTHOR: PartialUser = {
         lastName: ''
     }
 }
+
+// The server and the optimistic stand-in both name an anonymous author this way
+export const isAnonymousAuthor = (
+    author: PartialUser | undefined
+): boolean => !author?.id && author?.user.username === 'anonymous'
 
 export const getAuthorDisplayName = (
     author: PartialUser | undefined,
@@ -54,7 +61,8 @@ type ReplyAuthorView = {
  * generic avatar), never the server's placeholder username */
 export const getReplyAuthorView = (
     reply: Pick<Reply, 'authorId' | 'author'>,
-    deletedLabel: string
+    deletedLabel: string,
+    anonymousLabel: string
 ): ReplyAuthorView => {
     if (reply.authorId === null) {
         return {
@@ -68,7 +76,9 @@ export const getReplyAuthorView = (
     const authorUser = reply.author?.user
 
     return {
-        name: getAuthorDisplayName(reply.author),
+        name: isAnonymousAuthor(reply.author)
+            ? anonymousLabel
+            : getAuthorDisplayName(reply.author),
         initials: authorUser && getUserFallback(
             authorUser.firstName,
             authorUser.lastName
@@ -102,7 +112,9 @@ export const mapActivityItems = (
         return {
             id: item.id,
             avatar,
-            user: item.firstName || item.username,
+            user: !item.userId && item.username === 'anonymous'
+                ? t(communityLocales.posts.anonymousUser)
+                : item.firstName || item.username,
             action: t(item.actionKey, params),
             time: toRelative(new Date(item.timestamp), dateLocale)
         }
