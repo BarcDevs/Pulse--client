@@ -429,6 +429,7 @@
       "labels": {
         "mood": "Mood",
         "pain": "Pain Level",
+        "energy": "Energy level",
         "streak": "Streak",
         "milestonesCompleted": "Milestones Completed"
       },
@@ -445,6 +446,11 @@
           "decreasing": "Decreasing",
           "elevated": "Elevated",
           "high": "High"
+        },
+        "energy": {
+          "high": "High",
+          "stable": "Stable",
+          "low": "Low"
         },
         "streak": {
           "newRecord": "New record!",

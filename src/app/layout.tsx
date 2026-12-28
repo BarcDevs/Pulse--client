@@ -16,8 +16,8 @@ import { LaunchOpenTracker } from '@/components/launch/LaunchOpenTracker'
 import { AppShell } from '@/components/layout/AppShell'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
 import { ReferralTracker } from '@/components/referral/ReferralTracker'
+import { AppToaster } from '@/components/shared/ui/AppToaster'
 import { DirectionProvider } from '@/components/ui/direction'
-import { Toaster } from '@/components/ui/sonner'
 
 import { cn } from '@/lib/utils'
 
@@ -86,7 +86,7 @@ const RootLayout = async ({
                 <AccessibilityMenu/>
             </NextIntlClientProvider>
         </DirectionProvider>
-        <Toaster/>
+        <AppToaster/>
         <ServiceWorkerRegister/>
         <LaunchOpenTracker/>
         <ReferralTracker/>
