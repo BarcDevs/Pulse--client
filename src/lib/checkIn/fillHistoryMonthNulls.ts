@@ -37,7 +37,8 @@ export const fillHistoryMonthNulls = (
             date: key,
             originalDate: day.toISOString(),
             mood: null,
-            pain: null
+            pain: null,
+            energy: null
         }
     })
 }
