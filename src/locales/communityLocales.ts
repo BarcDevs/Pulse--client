@@ -41,8 +41,7 @@ export const communityLocales = {
     },
     activity: {
         title: 'community.activity.title',
-        viewAll: 'community.activity.viewAll',
-        empty: 'community.activity.empty'
+        viewAll: 'community.activity.viewAll'
     },
     confirmations: {
         deletePost: 'community.confirmations.deletePost',

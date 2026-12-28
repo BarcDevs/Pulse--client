@@ -2,6 +2,7 @@ import type { Locale } from 'date-fns'
 
 import type {
     CommunityActivityItem,
+    Post,
     Reply
 } from '@/types/community'
 import { TranslatorFn } from '@/types/i18n'
@@ -87,6 +88,36 @@ export const getReplyAuthorView = (
         isDeleted: false
     }
 }
+
+// Same wording the server picks for a recommended post
+const getPostAction = (
+    post: Post
+): Pick<CommunityActivityItem, 'actionKey' | 'actionParams'> => {
+    if (post.title.endsWith('?'))
+        return { actionKey: 'recommendations.action.askedQuestion' }
+
+    if (post.category === 'sharedProgress')
+        return { actionKey: 'recommendations.action.sharedProgress' }
+
+    if (post.category)
+        return {
+            actionKey: 'recommendations.action.postedAbout',
+            actionParams: { category: post.category }
+        }
+
+    return { actionKey: 'recommendations.action.sharedPost' }
+}
+
+export const mapPostsToActivity = (posts: Post[]): CommunityActivityItem[] =>
+    posts.map((post) => ({
+        id: post.id,
+        userId: post.author?.user.id ?? '',
+        username: post.author?.user.username ?? '',
+        firstName: post.author?.user.firstName ?? '',
+        lastName: post.author?.user.lastName ?? '',
+        ...getPostAction(post),
+        timestamp: new Date(post.createdAt).toISOString()
+    }))
 
 export const mapActivityItems = (
     items: CommunityActivityItem[],

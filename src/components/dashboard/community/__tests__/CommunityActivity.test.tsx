@@ -16,6 +16,7 @@ import { CommunityActivity } from '../CommunityActivity'
 const state = vi.hoisted(() => ({
     status: 'ready',
     posts: [] as object[],
+    randomPosts: [] as object[],
     checkIns: [] as object[]
 }))
 
@@ -24,11 +25,14 @@ vi.mock('next-intl', () => ({
 }))
 
 vi.mock('@tanstack/react-query', () => ({
-    useQuery: () => ({
-        data: { status: state.status, posts: state.posts },
-        isLoading: false,
-        isError: false
-    })
+    useQuery: ({ queryKey }: { queryKey: string[] }) =>
+        queryKey[1] === 'activityFallback'
+            ? { data: state.randomPosts }
+            : {
+                data: { status: state.status, posts: state.posts },
+                isLoading: false,
+                isError: false
+            }
 }))
 
 vi.mock('@/hooks/queries/useCheckIns', () => ({
@@ -53,6 +57,7 @@ describe('CommunityActivity', () => {
     beforeEach(() => {
         state.status = 'ready'
         state.posts = []
+        state.randomPosts = []
         state.checkIns = []
     })
 
@@ -69,9 +74,24 @@ describe('CommunityActivity', () => {
         expect(screen.getByText('Dana')).toBeInTheDocument()
     })
 
-    it('says there are no posts to a user who has checked in', () => {
-        state.checkIns = [{ id: 'c1' }]
+    it.each([
+        ['with no check-in', 'processing', []],
+        ['who has checked in', 'ready', [{ id: 'c1' }]]
+    ])('shows random posts to a user %s and no recommendations', (
+        _,
+        status,
+        checkIns
+    ) => {
+        state.status = status
+        state.checkIns = checkIns
+        state.randomPosts = [post]
         render(<CommunityActivity/>)
-        expect(screen.getByText('community.activity.empty')).toBeInTheDocument()
+        expect(screen.getByText('Dana')).toBeInTheDocument()
+    })
+
+    it('hides the card from a user who has checked in when nothing was posted', () => {
+        state.checkIns = [{ id: 'c1' }]
+        const { container } = render(<CommunityActivity/>)
+        expect(container).toBeEmptyDOMElement()
     })
 })
