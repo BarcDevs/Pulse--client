@@ -3,6 +3,8 @@ import {
     QueryClient
 } from '@tanstack/react-query'
 
+import { isTermsRequiredError } from '@/lib/errors'
+
 import { minuteInMs } from '@/constants/time'
 
 const originalError = console.error
@@ -27,8 +29,9 @@ const createQueryClient = () =>
             queries: {
                 staleTime: 5 * minuteInMs,
                 gcTime: 10 * minuteInMs,
-                retry: (failureCount: number) =>
-                    failureCount <= 2,
+                // Asking again cannot pass before the user accepts the terms
+                retry: (failureCount: number, error: Error) =>
+                    !isTermsRequiredError(error) && failureCount <= 2,
                 refetchOnWindowFocus: false,
                 refetchOnReconnect: true
             },

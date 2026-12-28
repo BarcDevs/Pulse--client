@@ -173,7 +173,6 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)
@@ -187,7 +186,6 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page.getByText('This email already has an account')).toBeVisible()
@@ -202,7 +200,6 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
         await page.getByRole('link', { name: 'Log in' }).click()
 
@@ -220,7 +217,6 @@ test.describe('Guest mode', () => {
         await page.goto('/start')
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
-        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('guest-google').click()
 
         await expect(page).toHaveURL(/\/auth\/google/)
@@ -264,11 +260,32 @@ test.describe('Guest mode', () => {
 
         await page.locator('input[type="email"]').fill('me@example.com')
         await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)
         await page.waitForTimeout(1500)
         await expect(page).toHaveURL(/\/dashboard/)
+    })
+
+    test('consent is not asked for in any form, only linked', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/start')
+
+        await expect(page.getByText('Sending means you agree to the use of AI')).toBeVisible()
+
+        await fillAndSubmitCheckIn(page)
+        await page.getByTestId('guest-save-open').click()
+
+        await expect(page.getByRole('dialog').getByRole('link', { name: 'Privacy Policy' })).toBeVisible()
+        await expect(page.getByRole('dialog').getByRole('checkbox')).toHaveCount(0)
+        await expect(page.getByTestId('guest-google')).toBeEnabled()
+    })
+
+    test('the signup form has no consent checkbox', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/signup')
+
+        await expect(page.getByRole('link', { name: 'Terms of Service' })).toBeVisible()
+        await expect(page.getByRole('checkbox')).toHaveCount(0)
     })
 })

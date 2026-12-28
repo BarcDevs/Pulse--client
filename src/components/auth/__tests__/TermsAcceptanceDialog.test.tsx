@@ -53,9 +53,10 @@ vi.mock('@/hooks/mutations/useLogout', () => ({
 }))
 
 const mockInvalidate = vi.fn()
+const mockQueryClient = { invalidateQueries: mockInvalidate }
 
 vi.mock('@tanstack/react-query', () => ({
-    useQueryClient: () => ({ invalidateQueries: mockInvalidate })
+    useQueryClient: () => mockQueryClient
 }))
 
 vi.mock('@/components/settings/sections/DeactivateSection', () => ({
@@ -224,12 +225,20 @@ describe('TermsAcceptanceDialog', () => {
 
         act(() => authState.onTermsRequired?.())
 
-        expect(mockSetUser).toHaveBeenCalledWith(
-            expect.objectContaining({ needsTermsAcceptance: true })
-        )
+        expect(mockInvalidate).toHaveBeenCalledWith({
+            queryKey: ['auth', 'me']
+        })
         expect(toast.error).toHaveBeenCalledWith(
             'auth.termsGate.required',
             expect.objectContaining({ id: 'terms-required' })
         )
+    })
+
+    it('adds no notice while the popup is already open', () => {
+        render(<TermsAcceptanceDialog/>)
+
+        act(() => authState.onTermsRequired?.())
+
+        expect(toast.error).not.toHaveBeenCalled()
     })
 })

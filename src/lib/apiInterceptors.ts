@@ -6,7 +6,6 @@ import {
 } from 'axios'
 
 import { SilentableError } from '@/types/api'
-import type { ApiErrorResponse } from '@/types/responses'
 
 import {
     authState,
@@ -19,6 +18,7 @@ import {
     getCsrfToken,
     setCsrfToken
 } from '@/lib/csrf'
+import { isTermsRequiredError } from '@/lib/errors'
 
 import { ENDPOINTS } from '@/api/routes'
 
@@ -63,11 +63,6 @@ export const handleResponseSuccess = (
     authState.onNetworkRecovery?.()
     return response
 }
-
-const isTermsRequiredError = (error: AxiosError) =>
-    error.response?.status === 403
-    && (error.response.data as ApiErrorResponse | undefined)
-        ?.error?.[0]?.code === 'AUTH_TERMS_REQUIRED'
 
 const UNAUTHENTICATED_ENDPOINTS = [
     ENDPOINTS.auth.login,

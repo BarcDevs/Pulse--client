@@ -83,3 +83,8 @@ export const getErrorDetail = (
     const data = error.response?.data as ErrorResponse
     return data?.error?.[0]
 }
+
+export const isTermsRequiredError = (error: unknown) =>
+    error instanceof AxiosError
+    && error.response?.status === 403
+    && getErrorDetail(error)?.code === 'AUTH_TERMS_REQUIRED'
