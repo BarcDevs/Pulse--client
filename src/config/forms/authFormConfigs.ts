@@ -39,18 +39,14 @@ export const createAuthFormConfigs = (
             lastName: '',
             email: '',
             password: '',
-            confirmPassword: '',
-            acceptTerms: false,
-            acceptReminderEmails: false
+            confirmPassword: ''
         }
     },
     upgradeGuest: {
         schema: createUpgradeGuestSchema(t),
         defaultValues: {
             email: '',
-            password: '',
-            acceptTerms: false,
-            acceptReminderEmails: false
+            password: ''
         }
     },
     forgotPassword: {

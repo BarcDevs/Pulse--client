@@ -6,6 +6,7 @@ import {
 } from 'axios'
 
 import { SilentableError } from '@/types/api'
+import type { ApiErrorResponse } from '@/types/responses'
 
 import {
     authState,
@@ -63,6 +64,11 @@ export const handleResponseSuccess = (
     return response
 }
 
+const isTermsRequiredError = (error: AxiosError) =>
+    error.response?.status === 403
+    && (error.response.data as ApiErrorResponse | undefined)
+        ?.error?.[0]?.code === 'AUTH_TERMS_REQUIRED'
+
 const UNAUTHENTICATED_ENDPOINTS = [
     ENDPOINTS.auth.login,
     ENDPOINTS.auth.signup,
@@ -83,6 +89,9 @@ export const handleResponseError = async (
 ) => {
     if (authState.isShuttingDown)
         return Promise.reject(error)
+
+    if (isTermsRequiredError(error))
+        authState.onTermsRequired?.()
 
     const originalRequest =
         error.config as

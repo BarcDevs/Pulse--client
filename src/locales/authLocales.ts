@@ -25,6 +25,7 @@ export const authLocales = {
         lastNameLabel: 'common.fields.lastName',
         lastNamePlaceholder: 'auth.signup.lastNamePlaceholder',
         confirmPasswordLabel: 'auth.signup.confirmPasswordLabel',
+        legalNotice: 'auth.signup.legalNotice',
         acceptTerms: 'auth.signup.acceptTerms',
         acceptReminderEmails: 'auth.signup.acceptReminderEmails',
         signupButton: 'auth.signup.signupButton',
@@ -39,7 +40,9 @@ export const authLocales = {
         accept: 'auth.termsGate.accept',
         accepting: 'auth.termsGate.accepting',
         logout: 'auth.termsGate.logout',
-        failed: 'auth.termsGate.failed'
+        failed: 'auth.termsGate.failed',
+        required: 'auth.termsGate.required',
+        open: 'auth.termsGate.open'
     },
     unsubscribe: {
         title: 'auth.unsubscribe.title',

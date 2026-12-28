@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 
 import { useQueryClient } from '@tanstack/react-query'
 
+import { LegalNotice } from '@/components/auth/LegalNotice'
 import { AuthForm } from '@/components/form/AuthForm'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { TextButton } from '@/components/shared/buttons/TextButton'
@@ -20,7 +21,6 @@ import { useRecordReferralEvent } from '@/hooks/useRecordReferralEvent'
 
 import { isConflictError } from '@/utils/error'
 
-import { LEGAL_VERSIONS } from '@/constants/legal'
 import {
     authQueryKeys,
     checkInQueryKeys
@@ -28,6 +28,7 @@ import {
 import { ROUTES } from '@/constants/routes'
 
 import { upgradeGuest } from '@/api/auth'
+import { authLocales } from '@/locales/authLocales'
 import { startLocales } from '@/locales/startLocales'
 import type { UpgradeGuestSchema } from '@/validations/forms/upgradeGuestSchema'
 
@@ -52,8 +53,6 @@ export const SaveProgressDialog = ({
     const router = useRouter()
     const queryClient = useQueryClient()
     const [error, setError] = useState<SaveErrorKind | null>(null)
-    const [termsAccepted, setTermsAccepted] = useState(false)
-    const [remindersAccepted, setRemindersAccepted] = useState(false)
     const [isOpen, setOptimisticOpen] = useOptimistic(open)
     const isUpgradingRef = useRef(false)
     useRecordReferralEvent('saveDialog', open)
@@ -76,11 +75,7 @@ export const SaveProgressDialog = ({
                 queryKey: checkInQueryKeys.all
             })
             try {
-                const { user } = await upgradeGuest({
-                    ...data,
-                    acceptTerms: true,
-                    ...LEGAL_VERSIONS
-                })
+                const { user } = await upgradeGuest(data)
                 queryClient.setQueryData(authQueryKeys.getMe, user)
                 onOpenChangeAction(false)
                 router.push(ROUTES.DASHBOARD)
@@ -119,13 +114,9 @@ export const SaveProgressDialog = ({
                 formType={'upgradeGuest'}
                 onSuccessAction={handleUpgrade}
                 error={error && <SaveErrorMessage kind={error}/>}
-                onAcceptTermsChange={setTermsAccepted}
-                onAcceptRemindersChange={setRemindersAccepted}
             />
-            <GoogleSignupButton
-                disabled={!termsAccepted}
-                acceptReminderEmails={remindersAccepted}
-            />
+            <GoogleSignupButton/>
+            <LegalNotice textKey={authLocales.signup.legalNotice}/>
             <TextButton
                 type={'button'}
                 tone={'muted'}

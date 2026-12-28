@@ -44,10 +44,13 @@
       "loginText": "Already have an account?",
       "loginLink": "Sign in",
       "passwordDescription": "At least 8 characters, with an uppercase letter, a lowercase letter and a number",
+      "legalNotice": "Read the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>",
       "acceptTerms": "I accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>, and I consent to processing of my recovery data, including health information, also by AI providers",
       "acceptReminderEmails": "I agree to receive reminder emails from Pulse, such as a check-in reminder. I can unsubscribe at any time with the link in the email"
     },
     "termsGate": {
+      "required": "You have not accepted the terms",
+      "open": "Review and accept",
       "title": "Accept the terms and privacy policy",
       "updatedDescription": "We updated the terms and the privacy policy, so you need to accept them again to keep using Pulse.",
       "newAccountDescription": "Before you continue, you need to accept the terms and the privacy policy.",
@@ -1399,6 +1402,7 @@
     }
   },
   "apiErrors": {
+    "AUTH_TERMS_REQUIRED": "You have not accepted the terms. Accept them to continue",
     "AUTH_GENERIC": "We couldn't sign you in. Please try again.",
     "AUTH_CREDENTIALS": "The email or password is incorrect.",
     "AUTH_UNAUTHORIZED": "Please sign in to continue.",
@@ -2091,6 +2095,7 @@
     "checkInRateLimited": "You have reached today's check-in update limit. Please try again tomorrow.",
     "errorTitle": "We couldn't get started",
     "retry": "Try again",
+    "aiNotice": "Sending means you agree to the use of AI. See the <privacy>Privacy Policy</privacy>",
     "footNote": "No account needed. You can save this later.",
     "loginPrompt": "Already have an account? <link>Log in</link>",
     "guest": {

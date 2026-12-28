@@ -1,3 +1,4 @@
+import { toast } from 'sonner'
 import {
     beforeEach,
     describe,
@@ -7,6 +8,7 @@ import {
 } from 'vitest'
 
 import {
+    act,
     fireEvent,
     render,
     screen,
@@ -14,6 +16,8 @@ import {
 } from '@testing-library/react'
 
 import { TermsAcceptanceDialog } from '@/components/auth/TermsAcceptanceDialog'
+
+import { authState } from '@/lib/auth'
 
 import { LEGAL_VERSIONS } from '@/constants/legal'
 
@@ -46,6 +50,24 @@ vi.mock('@/hooks/mutations/useLogout', () => ({
     useLogout: () => ({
         actions: { logout: mockLogout }
     })
+}))
+
+const mockInvalidate = vi.fn()
+
+vi.mock('@tanstack/react-query', () => ({
+    useQueryClient: () => ({ invalidateQueries: mockInvalidate })
+}))
+
+vi.mock('@/components/settings/sections/DeactivateSection', () => ({
+    DeactivateSection: () => <div data-testid={'delete-account'}/>
+}))
+
+vi.mock('@/lib/auth', () => ({
+    authState: { onTermsRequired: null }
+}))
+
+vi.mock('sonner', () => ({
+    toast: { error: vi.fn(), dismiss: vi.fn() }
 }))
 
 vi.mock('@/api/auth', () => ({
@@ -129,6 +151,7 @@ describe('TermsAcceptanceDialog', () => {
         fireEvent.click(screen.getByTestId('terms-gate-accept'))
 
         await waitFor(() => expect(mockSetUser).toHaveBeenCalledWith(updated))
+        expect(mockInvalidate).toHaveBeenCalled()
         expect(acceptTerms).toHaveBeenCalledWith({
             acceptTerms: true,
             acceptReminderEmails: true,
@@ -168,5 +191,45 @@ describe('TermsAcceptanceDialog', () => {
         fireEvent.click(screen.getByText('auth.termsGate.logout'))
 
         expect(mockLogout).toHaveBeenCalled()
+    })
+
+    it('cannot be escaped with Escape', () => {
+        render(<TermsAcceptanceDialog/>)
+
+        fireEvent.keyDown(document.activeElement ?? document.body, {
+            key: 'Escape'
+        })
+
+        expect(screen.getByTestId('terms-gate-accept')).toBeTruthy()
+    })
+
+    it('still lets the user delete the account', () => {
+        render(<TermsAcceptanceDialog/>)
+
+        expect(screen.getByTestId('delete-account')).toBeTruthy()
+    })
+
+    it('opens from the link on a legal page', () => {
+        mockPathname = '/privacy'
+        render(<TermsAcceptanceDialog/>)
+
+        fireEvent.click(screen.getByText('auth.termsGate.open'))
+
+        expect(screen.getByTestId('terms-gate-accept')).toBeTruthy()
+    })
+
+    it('tells a tab that thought it had accepted, with a way to the popup', () => {
+        mockUser = { id: 'u1', needsTermsAcceptance: false }
+        render(<TermsAcceptanceDialog/>)
+
+        act(() => authState.onTermsRequired?.())
+
+        expect(mockSetUser).toHaveBeenCalledWith(
+            expect.objectContaining({ needsTermsAcceptance: true })
+        )
+        expect(toast.error).toHaveBeenCalledWith(
+            'auth.termsGate.required',
+            expect.objectContaining({ id: 'terms-required' })
+        )
     })
 })

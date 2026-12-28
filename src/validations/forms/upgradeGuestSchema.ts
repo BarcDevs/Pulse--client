@@ -14,12 +14,7 @@ export const createUpgradeGuestSchema = (t: TranslatorFn) =>
         password: newPasswordField(
             t,
             t(validationLocales.password.required)
-        ),
-        acceptTerms: z.boolean().refine(
-            (accepted) => accepted,
-            t(validationLocales.terms.required)
-        ),
-        acceptReminderEmails: z.boolean().optional()
+        )
     })
 
 export type UpgradeGuestSchema =
