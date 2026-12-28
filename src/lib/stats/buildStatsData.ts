@@ -6,6 +6,8 @@ import {
     type StatLabel
 } from '@/constants/stats'
 
+import { FEATURES } from '@/config/features'
+
 import { dashboardLocales } from '@/locales/dashboardLocales'
 
 import { getStatDescription } from './getStatDescription'
@@ -61,6 +63,17 @@ const STAT_CONFIG: Record<
                 s.averagePainLevel
             ) : { key: '' }
     },
+    ENERGY: {
+        getValue: (s) =>
+            s?.averageEnergyLevel?.toFixed(1) ?? '-',
+        subValue: '/10',
+        subValueKey: '',
+        getDescription: (s) => s
+            ? getStatDescription(
+                'ENERGY',
+                s.averageEnergyLevel ?? undefined
+            ) : { key: '' }
+    },
     STREAK: {
         getValue: (s) => s?.currentStreak ?? 0,
         subValue: '',
@@ -84,6 +97,7 @@ const STAT_CONFIG: Record<
 const LABEL_KEY_MAP: Record<StatLabel, string> = {
     MOOD: statsLocales.labels.mood,
     PAIN: statsLocales.labels.pain,
+    ENERGY: statsLocales.labels.energy,
     STREAK: statsLocales.labels.streak,
     MILESTONES_COMPLETED: statsLocales.labels.milestonesCompleted
 }
@@ -92,7 +106,9 @@ export const buildStatsData = (
     stats: CheckInStats | undefined,
     goalsStats?: RecoveryGoalsStats
 ): StatData[] =>
-    STAT_LABELS.map((id) => {
+    STAT_LABELS.filter(
+        (id) => id !== 'ENERGY' || FEATURES.wellnessEnergy
+    ).map((id) => {
         const config = STAT_CONFIG[id]
         const description = config.getDescription(stats)
         return {

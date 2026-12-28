@@ -9,7 +9,7 @@ type DescriptionResult = {
 
 // TODO: Replace hardcoded stat descriptions with AI-generated insights
 export const getStatDescription = (
-    statKey: 'MOOD' | 'PAIN' | 'STREAK',
+    statKey: 'MOOD' | 'PAIN' | 'ENERGY' | 'STREAK',
     currentValue: number | undefined,
     longestValue?: number
 ): DescriptionResult => {
@@ -32,6 +32,14 @@ export const getStatDescription = (
                     : currentValue <= 6
                         ? statsLocales.descriptions.pain.elevated
                         : statsLocales.descriptions.pain.high
+            }
+        case 'ENERGY':
+            return {
+                key: currentValue >= 7
+                    ? statsLocales.descriptions.energy.high
+                    : currentValue >= 5
+                        ? statsLocales.descriptions.energy.stable
+                        : statsLocales.descriptions.energy.low
             }
         case 'STREAK':
             return currentValue === longestValue

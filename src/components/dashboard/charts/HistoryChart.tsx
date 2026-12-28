@@ -23,6 +23,8 @@ import { useCheckInChartData } from '@/hooks/queries/useCheckInChartData'
 
 import { wellnessColors } from '@/lib/wellnessColors'
 
+import { FEATURES } from '@/config/features'
+
 import { dashboardLocales } from '@/locales/dashboardLocales'
 import { progressLocales } from '@/locales/progressLocales'
 
@@ -52,7 +54,16 @@ export const DashboardHistoryChart = () => {
             fillColor: wellnessColors.pain.fill,
             label: t(dashboardLocales.stats.labels.pain),
             gradientId: 'dashPainGradient'
-        }
+        },
+        ...(FEATURES.wellnessEnergy
+            ? [{
+                dataKey: 'energy',
+                color: wellnessColors.energy.primary,
+                fillColor: wellnessColors.energy.fill,
+                label: t(dashboardLocales.stats.labels.energy),
+                gradientId: 'dashEnergyGradient'
+            }]
+            : [])
     ]
 
     const seriesPrevious = previousPoint

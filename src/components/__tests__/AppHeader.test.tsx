@@ -46,4 +46,15 @@ describe('AppHeader', () => {
 
         expect(await screen.findByText(post.title)).toBeInTheDocument()
     })
+
+    // Page cards use z-10, so an equal header is painted under them when scrolling
+    it('stacks above page content', () => {
+        render(
+            <QueryClientProvider client={new QueryClient()}>
+                <AppHeader/>
+            </QueryClientProvider>
+        )
+
+        expect(screen.getByRole('banner')).toHaveClass('z-30')
+    })
 })

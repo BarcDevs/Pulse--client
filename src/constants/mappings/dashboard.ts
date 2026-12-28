@@ -25,6 +25,7 @@ export const observationIconMap: Record<ObservationType, ElementType> = {
 export const dashboardStatsIconMap = {
     MOOD: Smile,
     PAIN: Activity,
+    ENERGY: Zap,
     STREAK: Flame,
     MILESTONES_COMPLETED: Trophy
 }
@@ -39,6 +40,11 @@ export const dashboardStatsStyleMap = {
         descriptionColor: 'text-warning',
         iconColor: 'text-destructive',
         iconBg: 'bg-red-50'
+    },
+    ENERGY: {
+        iconColor: 'text-cyan-600',
+        iconBg: 'bg-cyan-50',
+        descriptionColor: undefined
     },
     STREAK: {
         iconColor: 'text-warning',
