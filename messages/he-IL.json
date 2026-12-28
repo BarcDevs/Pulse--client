@@ -614,6 +614,10 @@
         "subtitle": "מעקב אחר שינויים פיזיים לאורך זמן",
         "legendLabel": "רמת כאב"
       },
+      "energyLevelChart": {
+        "title": "רמת אנרגיה",
+        "legendLabel": "אנרגיה"
+      },
       "timePeriods": {
         "weekly": "שבועי",
         "monthly": "חודשי"

@@ -41,6 +41,8 @@ export const buildWeeklyAverages = (
             .map(p => p.mood as number)
         const pains = chunk.filter(p => p.pain !== null)
             .map(p => p.pain as number)
+        const energies = chunk.filter(p => p.energy != null)
+            .map(p => p.energy as number)
         const first = chunk[0]
         const last = chunk[chunk.length - 1]
 
@@ -52,7 +54,8 @@ export const buildWeeklyAverages = (
             ),
             originalDate: first.originalDate,
             mood: avg(moods),
-            pain: avg(pains)
+            pain: avg(pains),
+            energy: avg(energies)
         }
     })
 }

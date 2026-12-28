@@ -18,6 +18,7 @@ export type MoodPainSeriesPoint = {
     originalDate: string
     mood: number | null
     pain: number | null
+    energy?: number | null
 }
 
 export type InsightsStatus = 'pending' | 'ready'

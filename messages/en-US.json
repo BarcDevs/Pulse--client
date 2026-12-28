@@ -614,6 +614,10 @@
         "subtitle": "Tracking physical changes over time",
         "legendLabel": "Pain level"
       },
+      "energyLevelChart": {
+        "title": "Energy level",
+        "legendLabel": "Energy level"
+      },
       "timePeriods": {
         "weekly": "Weekly",
         "monthly": "Monthly"
