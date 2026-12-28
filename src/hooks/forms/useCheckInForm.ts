@@ -19,7 +19,8 @@ import {
 
 const {
     moodScore: moodConfig,
-    painLevel: painConfig
+    painLevel: painConfig,
+    energyLevel: energyConfig
 } = checkInFormSchema
 
 type UseCheckInFormProps = {
@@ -58,6 +59,8 @@ export const useCheckInForm = ({
                         latestCheckIn.moodScore,
                     painLevel:
                         latestCheckIn.painLevel,
+                    energyLevel:
+                        latestCheckIn.energyLevel ?? undefined,
                     activities:
                         latestCheckIn.activities,
                     notes:
@@ -66,6 +69,7 @@ export const useCheckInForm = ({
                 : {
                     moodScore: initialScore ?? moodConfig.min,
                     painLevel: initialScore ?? painConfig.min,
+                    energyLevel: energyConfig.min,
                     activities: [],
                     notes: ''
                 }

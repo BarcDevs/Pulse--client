@@ -46,6 +46,15 @@ describe('buildWeeklyAverages', () => {
         expect(result[0].pain).toBe(7)
     })
 
+    it('averages energy, ignoring days without it', () => {
+        const points = sevenPoints.map((p, i) => ({
+            ...p,
+            energy: i < 2 ? i + 6 : null
+        }))
+        expect(buildWeeklyAverages(points)[0].energy).toBe(6.5)
+        expect(buildWeeklyAverages(sevenPoints)[0].energy).toBeNull()
+    })
+
     it('sets originalDate to the first point originalDate', () => {
         const result = buildWeeklyAverages(sevenPoints)
         expect(result[0].originalDate).toBe(jan(1))

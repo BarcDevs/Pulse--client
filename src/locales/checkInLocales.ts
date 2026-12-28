@@ -15,6 +15,11 @@ export const checkInLocales = {
         min: 'checkIn.pain.min',
         max: 'checkIn.pain.max'
     },
+    energy: {
+        label: 'checkIn.energy.label',
+        min: 'checkIn.energy.min',
+        max: 'checkIn.energy.max'
+    },
     activities: {
         title: 'checkIn.activities.title',
         placeholder: 'checkIn.activities.placeholder',

@@ -100,6 +100,10 @@ export const progressLocales = {
             subtitle: 'progress.charts.painIntensityChart.subtitle',
             legendLabel: 'progress.charts.painIntensityChart.legendLabel'
         },
+        energyLevelChart: {
+            title: 'progress.charts.energyLevelChart.title',
+            legendLabel: 'progress.charts.energyLevelChart.legendLabel'
+        },
         timePeriods: {
             weekly: 'progress.charts.timePeriods.weekly',
             monthly: 'progress.charts.timePeriods.monthly'

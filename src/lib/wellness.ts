@@ -14,6 +14,9 @@ export const getWellnessData = (
 ) => {
     const moodScore = isError ? '-' : (data?.averageMoodScore ?? 0)
     const painScore = isError ? '-' : (data?.averagePainLevel ?? 0)
+    const energyScore = isError ? '-' : (data?.averageEnergyLevel ?? '-')
+    // The API sends no energy trend yet
+    const energyTrend = getTrendData([])
     const moodTrend = getTrendData(isError ? [] : (data?.moodTrend ?? []), 'mood')
     const painTrend = getTrendData(isError ? [] : (data?.painTrend ?? []), 'pain')
     const moodTrendLabel = moodTrend.labelKey ? t(moodTrend.labelKey) : ''
@@ -28,6 +31,8 @@ export const getWellnessData = (
     return {
         moodScore,
         painScore,
+        energyScore,
+        energyTrend,
         moodTrend,
         painTrend,
         moodTrendLabel,

@@ -1,6 +1,10 @@
 import { useTranslations } from 'next-intl'
 
-import { Activity, Smile } from 'lucide-react'
+import {
+    Activity,
+    Smile,
+    Zap
+} from 'lucide-react'
 
 import type { FormControlProps } from '@/types/forms'
 
@@ -21,14 +25,19 @@ export const CheckInSliders = ({
     const mood = watch('moodScore')
     const pain = watch('painLevel')
 
+    const energy = watch('energyLevel')
+
     const handleMoodChange = (value: number) =>
         setValueAction('moodScore', value)
 
     const handlePainChange = (value: number) =>
         setValueAction('painLevel', value)
 
+    const handleEnergyChange = (value: number) =>
+        setValueAction('energyLevel', value)
+
     return (
-        <div className={'grid gap-4 sm:grid-cols-2'}>
+        <div className={'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'}>
             <SliderCard
                 icon={Smile}
                 label={t(checkInLocales.mood.label)}
@@ -48,6 +57,16 @@ export const CheckInSliders = ({
                 onChange={handlePainChange}
                 color={wellnessColors.pain.primary}
                 tintColor={wellnessColors.pain.fill}
+            />
+            <SliderCard
+                icon={Zap}
+                label={t(checkInLocales.energy.label)}
+                minLabel={t(checkInLocales.energy.min)}
+                maxLabel={t(checkInLocales.energy.max)}
+                value={energy}
+                onChange={handleEnergyChange}
+                color={wellnessColors.energy.primary}
+                tintColor={wellnessColors.energy.fill}
             />
         </div>
     )

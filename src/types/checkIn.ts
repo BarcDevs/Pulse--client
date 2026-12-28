@@ -18,6 +18,7 @@ export type MoodPainSeriesPoint = {
     originalDate: string
     mood: number | null
     pain: number | null
+    energy?: number | null
 }
 
 export type InsightsStatus = 'pending' | 'ready'
@@ -28,6 +29,7 @@ export type CheckIn = {
     checkInDate: string
     moodScore: number
     painLevel: number
+    energyLevel?: number | null
     activities: string[]
     notes?: string
     insights?: CheckInInsight[]
@@ -46,6 +48,7 @@ export type CheckInStats = {
     totalCheckIns: number
     averageMoodScore: number
     averagePainLevel: number
+    averageEnergyLevel?: number | null
     topActivities: string[]
     currentStreak: number
     longestStreak: number

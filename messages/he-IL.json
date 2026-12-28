@@ -185,6 +185,11 @@
       "min": "ללא כאב",
       "max": "כאב חמור"
     },
+    "energy": {
+      "label": "רמת אנרגיה",
+      "min": "נמוכה מאוד",
+      "max": "גבוהה מאוד"
+    },
     "activities": {
       "title": "פעילויות",
       "placeholder": "הוספת פעילות",
@@ -608,6 +613,10 @@
         "title": "עוצמת כאב",
         "subtitle": "מעקב אחר שינויים פיזיים לאורך זמן",
         "legendLabel": "רמת כאב"
+      },
+      "energyLevelChart": {
+        "title": "רמת אנרגיה",
+        "legendLabel": "אנרגיה"
       },
       "timePeriods": {
         "weekly": "שבועי",
