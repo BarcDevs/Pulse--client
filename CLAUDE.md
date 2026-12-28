@@ -33,6 +33,10 @@ One routine watches this project. List/manage at https://claude.ai/code/routines
 **Surgical:** Touch only what you must. Don't improve adjacent code. Match existing style. Mention unrelated dead code — don't delete it. Remove only imports/vars YOUR changes made unused.
 **Goal-driven:** Define success criteria before starting. For multi-step tasks, state a plan: `1. [step] → verify: [check]`. Loop until verified.
 
+## Guest Mode Parity (Bar, 28/12/2026)
+
+Every change that can affect the guest experience (`/start` and `/start/result`) goes into guest mode as part of the same change, without being asked. Guest screens have their own components (`src/components/start/`), so a field, metric or chart added for signed-in users does not reach them by itself. Before finishing such a change, check those screens and what they submit.
+
 ## Regression Tests (Bar, 15/12/2026)
 **Every fix ships with a regression test** in the same change: a test that fails without the fix and passes with it. Before committing, revert the fix locally, run the test and see it fail, then restore the fix. This covers config and headers (`next.config.ts`), styles that carry a requirement (contrast, heading order) and metadata (asset paths), not only logic. If a fix truly cannot be tested in this repo (live infrastructure, a third-party page), say so in the commit body and in the PR, with why. Decision record: `decisions/workflow.md`.
 

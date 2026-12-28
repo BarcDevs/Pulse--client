@@ -22,6 +22,7 @@ const checkIn = {
     checkInDate: '2026-11-02T00:00:00.000Z',
     moodScore: 6,
     painLevel: 3,
+    energyLevel: 7,
     activities: [],
     insightsStatus: 'ready',
     insights: [{
@@ -117,6 +118,22 @@ test.describe('Guest mode', () => {
         await expect(page.getByText('Guest mode')).toBeVisible()
         await expect(page.getByTestId('guest-sample-week').first()).toBeVisible()
         await expect(page.getByTestId('guest-save-open')).toBeVisible()
+    })
+
+    test('a guest picks energy, it is sent and drawn', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/start')
+
+        await expect(page.getByRole('slider')).toHaveCount(3)
+        await page.getByRole('slider').nth(2).focus()
+        await page.keyboard.press('ArrowRight')
+
+        const request = page.waitForRequest((r) =>
+            r.method() === 'POST' && /\/check-in$/.test(r.url()))
+        await page.getByTestId('guest-check-in-submit').click()
+
+        expect((await request).postDataJSON().energyLevel).toBe(6)
+        await expect(page.getByTestId('guest-sample-week')).toHaveCount(3)
     })
 
     test('a failed start shows a retry that opens the check-in', async ({ page }) => {

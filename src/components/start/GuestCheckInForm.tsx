@@ -22,6 +22,8 @@ import {
 import { checkInQueryKeys } from '@/constants/queryKeys'
 import { ROUTES } from '@/constants/routes'
 
+import { FEATURES } from '@/config/features'
+
 import { handleCheckInSubmit } from '@/handlers/actions/checkIn'
 
 import { checkInLocales } from '@/locales/checkInLocales'
@@ -50,9 +52,10 @@ export const GuestCheckInForm = ({
         initialScore: GUEST_INITIAL_SCORE
     })
     const isBusy = form.formState.isSubmitting
-    const [mood, pain, notes] = form.watch([
+    const [mood, pain, energy, notes] = form.watch([
         'moodScore',
         'painLevel',
+        'energyLevel',
         'notes'
     ])
 
@@ -106,6 +109,17 @@ export const GuestCheckInForm = ({
                     disabled={isBusy}
                     onChange={(value) => form.setValue('painLevel', value)}
                 />
+                {FEATURES.wellnessEnergy && (
+                    <GuestSlider
+                        label={t(checkInLocales.energy.label)}
+                        minLabel={t(checkInLocales.energy.min)}
+                        maxLabel={t(checkInLocales.energy.max)}
+                        value={energy ?? GUEST_INITIAL_SCORE}
+                        color={wellnessColors.energy.primary}
+                        disabled={isBusy}
+                        onChange={(value) => form.setValue('energyLevel', value)}
+                    />
+                )}
                 <GuestJournalField
                     value={notes ?? ''}
                     disabled={isBusy}

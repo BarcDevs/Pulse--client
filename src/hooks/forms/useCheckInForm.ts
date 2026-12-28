@@ -69,7 +69,7 @@ export const useCheckInForm = ({
                 : {
                     moodScore: initialScore ?? moodConfig.min,
                     painLevel: initialScore ?? painConfig.min,
-                    energyLevel: energyConfig.min,
+                    energyLevel: initialScore ?? energyConfig.min,
                     activities: [],
                     notes: ''
                 }
