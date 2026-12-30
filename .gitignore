@@ -70,3 +70,6 @@ docs/design/pages/**/*-bundle.jsx
 .browsertest
 .vercel
 graphify-out/
+
+# test coverage reports
+/coverage
