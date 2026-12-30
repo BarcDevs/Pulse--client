@@ -37,7 +37,7 @@ export const ScoreSlider = ({
         step={1}
         color={value === null ? 'var(--muted-foreground)' : color}
         disabled={disabled}
-        aria-label={label}
+        thumbLabel={label}
         className={cn(className)}
     />
 )

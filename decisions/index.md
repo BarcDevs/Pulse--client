@@ -29,6 +29,8 @@ How Claude sessions coordinate with each other.
 | 16/12/2026 | Restored fixer honors the existing local plans |
 | 16/12/2026 | Duet adds approval labels only on Bar's word |
 | 16/12/2026 | Collector writes first draft plans, capped at 3 per run |
+| 24/12/2026 | Server development stays unpushed until pending fixes are done |
+| 24/12/2026 | Client memory release ships before the held server release |
 
 ## Dashboard — [[decisions/dashboard]]
 What the dashboard cards show and when.
@@ -119,7 +121,8 @@ Auto-recorded decisions.
 | 02/11/2026 | Guest onboarding: server-side guest account, email+password at save step |
 | 02/11/2026 | Guest accounts live about a week, not 30 days |
 | 30/12/2026 | Guest and signed-in check-in forms stay separate components |
-| 30/12/2026 | Clean up leftover guest check-in duplication after the release |
+| 30/12/2026 | Optional check-in details start folded, guests included |
+| 30/12/2026 | Guest check-in cleanup does not wait for release |
 
 ## Security — [[decisions/security]]
 Auto-recorded decisions.

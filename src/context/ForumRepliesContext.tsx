@@ -52,6 +52,12 @@ type ForumRepliesContextType = {
 const ForumRepliesContext =
     createContext<ForumRepliesContextType | null>(null)
 
+/** A local edit, applied only while the server still returns the text it replaced */
+type PendingEdit = {
+    body: string
+    replacedBody?: string
+}
+
 type ForumRepliesStateProviderProps = {
     postId: string
     initialReplies: Reply[]
@@ -86,7 +92,7 @@ const ForumRepliesStateProvider = ({
     /** Optimistic delta — separate from server state so initialReplies updates
      * (new pages) never wipe in-flight mutations */
     const [pendingAdds, setPendingAdds] = useState<Reply[]>([])
-    const [pendingBodies, setPendingBodies] = useState<Record<string, string>>({})
+    const [pendingBodies, setPendingBodies] = useState<Record<string, PendingEdit>>({})
     const [deletedIds, setDeletedIds] = useState<Set<string>>(new Set())
 
     /** Derive full list at render time — deduplication filter removes pending
@@ -96,10 +102,12 @@ const ForumRepliesStateProvider = ({
             !initialReplies.some((server) => server.id === pending.id)),
         ...initialReplies
             .filter((reply) => !deletedIds.has(reply.id))
-            .map((reply) => pendingBodies[reply.id] != null
-                ? { ...reply, body: pendingBodies[reply.id] }
-                : reply
-            )
+            .map((reply) => {
+                const edit = pendingBodies[reply.id]
+                return edit && edit.replacedBody === reply.body
+                    ? { ...reply, body: edit.body }
+                    : reply
+            })
     ], [
         pendingAdds,
         initialReplies,
@@ -173,7 +181,15 @@ const ForumRepliesStateProvider = ({
         data: PostFormSchema
     ): Promise<void> => {
         const snapshot = pendingBodies[replyId]
-        setPendingBodies((prev) => ({ ...prev, [replyId]: data.body }))
+        const replacedBody = initialReplies
+            .find((reply) => reply.id === replyId)?.body
+        setPendingBodies((prev) => ({
+            ...prev,
+            [replyId]: {
+                body: data.body,
+                replacedBody
+            }
+        }))
 
         return withOptimisticToast({
             action: forumMutations.reply.update.mutateAsync({ replyId, data }),

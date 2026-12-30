@@ -29,10 +29,10 @@ export default defineConfig({
             'src/**/*.test.tsx'
         ],
         coverage: {
-            provider: 'v8',
+                        include: ['src/**/*.{ts,tsx}'],
             reporter: [
                 'text',
-                'json',
+                                'json-summary',
                 'html'
             ],
             exclude: [

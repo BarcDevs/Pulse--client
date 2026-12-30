@@ -1,7 +1,5 @@
 import { useTranslations } from 'next-intl'
 
-import type { ScoreField } from '@/hooks/useChosenScores'
-
 import { wellnessColors } from '@/lib/wellnessColors'
 
 import { FEATURES } from '@/config/features'
@@ -10,13 +8,17 @@ import { checkInLocales } from '@/locales/checkInLocales'
 
 import { GuestSlider } from './GuestSlider'
 
+export type ScoreField = 'moodScore' | 'painLevel' | 'energyLevel'
+
 type GuestScoreSlidersProps = {
+    fields: ScoreField[]
     scores: Record<ScoreField, number | null>
     disabled: boolean
     onChange: (field: ScoreField, value: number) => void
 }
 
 export const GuestScoreSliders = ({
+    fields,
     scores,
     disabled,
     onChange
@@ -46,7 +48,13 @@ export const GuestScoreSliders = ({
             : [])
     ]
 
-    return sliders.map(({ field, locale, color }) => (
+    const shown = sliders.filter(slider => fields.includes(slider.field))
+
+    return shown.map(({
+        field,
+        locale,
+        color
+    }) => (
         <GuestSlider
             key={field}
             label={t(locale.label)}

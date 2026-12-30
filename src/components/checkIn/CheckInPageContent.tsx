@@ -1,32 +1,9 @@
 'use client'
 
-import { useCheckInStats } from '@/hooks/queries/useCheckInStats'
-import { useLatestCheckIn } from '@/hooks/queries/useLatestCheckIn'
+import { TodayCheckInForm } from './forms/TodayCheckInForm'
 
-import { CheckInForm } from './forms/CheckInForm'
-import { CheckInFormSkeletons } from './forms/CheckInFormSkeletons'
-
-export const CheckInPageContent = () => {
-    const {
-        latestCheckIn,
-        isLoading,
-        isFetchedAfterMount
-    } = useLatestCheckIn()
-    const { data: stats } = useCheckInStats('weekly')
-
-    // A retry after a failed load must not unmount the form and drop typed input
-    const checkInForm = isLoading && !isFetchedAfterMount
-        ? <CheckInFormSkeletons/>
-        : (
-            <CheckInForm
-                latestCheckIn={latestCheckIn}
-                stats={stats ?? null}
-            />
-        )
-
-    return (
-        <div className={'space-y-6 p-4 md:p-6'}>
-            {checkInForm}
-        </div>
-    )
-}
+export const CheckInPageContent = () => (
+    <div className={'space-y-6 p-4 md:p-6'}>
+        <TodayCheckInForm/>
+    </div>
+)

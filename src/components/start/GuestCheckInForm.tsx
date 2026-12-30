@@ -12,10 +12,6 @@ import { Button } from '@/components/shared/buttons/Button'
 import { Card } from '@/components/shared/cards/Card'
 
 import { useCheckInForm } from '@/hooks/forms/useCheckInForm'
-import {
-    type ScoreField,
-    useChosenScores
-} from '@/hooks/useChosenScores'
 import { useStartFunnelEvents } from '@/hooks/useStartFunnelEvents'
 
 import {
@@ -31,9 +27,12 @@ import { handleCheckInSubmit } from '@/handlers/actions/checkIn'
 import { startLocales } from '@/locales/startLocales'
 import type { CheckInSchema } from '@/validations/forms/checkInSchema'
 
-import { GuestJournalField } from './GuestJournalField'
 import { GuestLoginPrompt } from './GuestLoginPrompt'
-import { GuestScoreSliders } from './GuestScoreSliders'
+import { GuestMoreDetails } from './GuestMoreDetails'
+import {
+    GuestScoreSliders,
+    type ScoreField
+} from './GuestScoreSliders'
 
 type GuestCheckInFormProps = {
     onLimitReachedAction: () => void
@@ -49,18 +48,19 @@ export const GuestCheckInForm = ({
         latestCheckIn: null,
         stats: null
     })
-    const {
-        isReady,
-        choose,
-        getScore
-    } = useChosenScores()
     const isBusy = form.formState.isSubmitting
-    const [mood, pain, energy, notes] = form.watch([
+    const [mood, pain, energy] = form.watch([
         'moodScore',
         'painLevel',
-        'energyLevel',
-        'notes'
+        'energyLevel'
     ])
+    // The server requires these two, so submit waits for both
+    const isReady = mood !== undefined && pain !== undefined
+    const scores = {
+        moodScore: mood ?? null,
+        painLevel: pain ?? null,
+        energyLevel: energy ?? null
+    }
     const {
         markSliderMoved,
         markSubmitted,
@@ -72,17 +72,13 @@ export const GuestCheckInForm = ({
         value: number
     ) => {
         markSliderMoved()
-        choose(field)
         form.setValue(field, value)
     }
 
     const submit = async (data: CheckInSchema) => {
         markSubmitted()
         try {
-            await handleCheckInSubmit({
-                ...data,
-                energyLevel: getScore('energyLevel', data.energyLevel) ?? undefined
-            })
+            await handleCheckInSubmit(data)
             // A second check-in in the same visit must not show the first one
             await queryClient.invalidateQueries({
                 queryKey: checkInQueryKeys.all
@@ -114,20 +110,18 @@ export const GuestCheckInForm = ({
                 className={'gap-5.5 p-5 md:p-7'}
             >
                 <GuestScoreSliders
-                    scores={{
-                        moodScore: getScore('moodScore', mood),
-                        painLevel: getScore('painLevel', pain),
-                        energyLevel: getScore('energyLevel', energy)
-                    }}
+                    fields={['moodScore', 'painLevel']}
+                    scores={scores}
                     disabled={isBusy}
                     onChange={setScore}
                 />
-                <GuestJournalField
-                    value={notes ?? ''}
-                    disabled={isBusy}
-                    onChange={(value) => form.setValue('notes', value)}
-                />
             </Card>
+            <GuestMoreDetails
+                form={form}
+                scores={scores}
+                disabled={isBusy}
+                onScoreChange={setScore}
+            />
             {form.formState.errors.root && (
                 <p className={'text-center text-sm text-destructive'}>
                     {form.formState.errors.root.message}

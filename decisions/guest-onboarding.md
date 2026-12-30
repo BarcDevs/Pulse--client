@@ -42,10 +42,20 @@
 
 **Source:** Bar, 2026-12-30, after asking why the two forms do not use the same component.
 
-## 30/12/2026 — Clean up leftover guest check-in duplication after the release
+## 30/12/2026 — Guest check-in cleanup does not wait for release
 
-**Decision:** Remove `useChosenScores` from the guest check-in form and the unused `initialScore` param of `useCheckInForm`, only after the current release is done. The two forms stay separate components.
+**Decision:** The cleanup of useChosenScores and initialScore is done now, on a new worktree from development, instead of after the production release. Supersedes the 30/12/2026 entry "Clean up leftover guest check-in duplication after the release"; the two forms still stay separate components.
 
-**Why over alternatives:** Unpicked scores are now left empty by the form, so tracking chosen scores separately is redundant.
+**Why over alternatives:** Having the shortened check-in on development is enough to base the cleanup on; no need to wait for main.
 
-**Source:** Bar, 2026-12-30.
+**Source:** user, auto-recorded: "recorded by the session"
+
+## 30/12/2026 — Optional check-in details start folded, guests included
+
+**Decision:** Energy, activities and the note sit in one section that always starts folded, also when today's entry already has them, in both the signed-in and guest check-in. The guest form gets the same section, so guests can add activities.
+
+**Why over alternatives:** Opened details lose the point of a short check-in; folded details were born as a guest-mode idea.
+
+**Rejected:** Opening the section when details were already saved; no activities for guests.
+
+**Source:** Bar, 2026-12-30, relayed by the parent session

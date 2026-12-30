@@ -27,7 +27,7 @@ vi.mock('@/handlers/actions/checkIn', () => ({
 vi.mock('next-intl', () => ({
     useTranslations: () => Object.assign(
         (key: string) => key,
-        { rich: (key: string) => key }
+        { rich: (key: string) => key, raw: () => ({}) }
     )
 }))
 

@@ -36,8 +36,7 @@ export const CheckInForm = ({
     const { profile } = useProfile()
     const {
         form,
-        suggestedActivities,
-        isTodayCheckInExists
+        suggestedActivities
     } = useCheckInForm({
         latestCheckIn,
         stats,
@@ -46,13 +45,6 @@ export const CheckInForm = ({
 
     const [mood, pain] = form.watch(['moodScore', 'painLevel'])
     const isReady = mood !== undefined && pain !== undefined
-    // Details already saved today stay in view
-    const hasDetails = isTodayCheckInExists && !!latestCheckIn && (
-        latestCheckIn.energyLevel != null
-        || latestCheckIn.activities.length > 0
-        || !!latestCheckIn.notes
-    )
-
     const {
         root,
         ...fieldErrors
@@ -72,7 +64,7 @@ export const CheckInForm = ({
                 watch={form.watch}
                 setValueAction={form.setValue}
             />
-            <CheckInMoreDetails defaultOpen={hasDetails}>
+            <CheckInMoreDetails>
                 <CheckInEnergy
                     watch={form.watch}
                     setValueAction={form.setValue}

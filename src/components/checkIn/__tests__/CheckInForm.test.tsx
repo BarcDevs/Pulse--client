@@ -114,6 +114,13 @@ describe('short daily check-in', () => {
         expect((await submit()).energyLevel).toBeUndefined()
     })
 
+    it('names each slider thumb for a screen reader', () => {
+        render(<CheckInForm/>)
+
+        expect(getSlider(MOOD)).toHaveAttribute('aria-label', checkInLocales.mood.label)
+        expect(getSlider(PAIN)).toHaveAttribute('aria-label', checkInLocales.pain.label)
+    })
+
     it('starts with the optional details closed', () => {
         render(<CheckInForm/>)
 
@@ -125,7 +132,8 @@ describe('short daily check-in', () => {
     it('shows the saved values when editing today', async () => {
         render(<CheckInForm latestCheckIn={todayCheckIn}/>)
 
-        expect(getToggle()).toHaveAttribute('aria-expanded', 'true')
+        // Saved details are filled in, and still folded
+        expect(getToggle()).toHaveAttribute('aria-expanded', 'false')
         expect(getSlider(ENERGY)).toHaveAttribute('aria-valuenow', '6')
         expect(await submit()).toMatchObject({
             moodScore: 7,
