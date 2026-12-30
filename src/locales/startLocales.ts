@@ -8,6 +8,7 @@ export const startLocales = {
     errorTitle: 'start.errorTitle',
     retry: 'start.retry',
     footNote: 'start.footNote',
+    aiNotice: 'start.aiNotice',
     loginPrompt: 'start.loginPrompt',
     guest: {
         badge: 'start.guest.badge'

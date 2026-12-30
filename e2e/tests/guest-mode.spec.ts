@@ -96,6 +96,12 @@ const fillAndSubmitCheckIn = async (page: Page) => {
     await page.getByTestId('guest-check-in-submit').click()
 }
 
+const fillSaveForm = async (page: Page, confirmation = 'Sm0keTest!x') => {
+    await page.locator('input[type="email"]').fill('me@example.com')
+    await page.locator('input[type="password"]').first().fill('Sm0keTest!x')
+    await page.locator('input[type="password"]').last().fill(confirmation)
+}
+
 test.describe('Guest mode', () => {
     test('/start shows the check-in without any login', async ({ page }) => {
         await mockGuestApi(page)
@@ -165,15 +171,26 @@ test.describe('Guest mode', () => {
         await expect(page.getByText('Showing up today is the hard part.')).toBeVisible()
     })
 
+    test('a mistyped password confirmation stops the upgrade', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/start')
+        await fillAndSubmitCheckIn(page)
+        await page.getByTestId('guest-save-open').click()
+
+        await fillSaveForm(page, 'Sm0keTest!y')
+        await page.getByTestId('upgradeGuest-submit').click()
+
+        await expect(page.getByText('The passwords do not match')).toBeVisible()
+        await expect(page).toHaveURL(/\/start\/result/)
+    })
+
     test('saving with email and password upgrades and opens the dashboard', async ({ page }) => {
         await mockGuestApi(page)
         await page.goto('/start')
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)
@@ -185,9 +202,7 @@ test.describe('Guest mode', () => {
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page.getByText('This email already has an account')).toBeVisible()
@@ -200,9 +215,7 @@ test.describe('Guest mode', () => {
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
         await page.getByRole('link', { name: 'Log in' }).click()
 
@@ -220,7 +233,6 @@ test.describe('Guest mode', () => {
         await page.goto('/start')
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
-        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('guest-google').click()
 
         await expect(page).toHaveURL(/\/auth\/google/)
@@ -262,13 +274,33 @@ test.describe('Guest mode', () => {
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)
         await page.waitForTimeout(1500)
         await expect(page).toHaveURL(/\/dashboard/)
+    })
+
+    test('consent is not asked for in any form, only linked', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/start')
+
+        await expect(page.getByText('Sending means you agree to the use of AI')).toBeVisible()
+
+        await fillAndSubmitCheckIn(page)
+        await page.getByTestId('guest-save-open').click()
+
+        await expect(page.getByRole('dialog').getByRole('link', { name: 'Privacy Policy' })).toBeVisible()
+        await expect(page.getByRole('dialog').getByRole('checkbox')).toHaveCount(0)
+        await expect(page.getByTestId('guest-google')).toBeEnabled()
+    })
+
+    test('the signup form has no consent checkbox', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/signup')
+
+        await expect(page.getByRole('link', { name: 'Terms of Service' })).toBeVisible()
+        await expect(page.getByRole('checkbox')).toHaveCount(0)
     })
 })

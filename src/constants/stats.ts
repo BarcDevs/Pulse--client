@@ -1,6 +1,7 @@
 export const STAT_LABELS = [
     'MOOD',
     'PAIN',
+    'ENERGY',
     'STREAK',
     'MILESTONES_COMPLETED'
 ] as const

@@ -1,16 +1,29 @@
 'use client'
 
-import { useState } from 'react'
+import {
+    useCallback,
+    useState
+} from 'react'
 
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
+import { toast } from 'sonner'
+
+import { useQueryClient } from '@tanstack/react-query'
+
 import { ConsentCheckbox } from '@/components/auth/ConsentCheckbox'
+import { TermsRequiredBanner } from '@/components/auth/TermsRequiredBanner'
+import { DeactivateSection } from '@/components/settings/sections/DeactivateSection'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { Button } from '@/components/shared/buttons/Button'
 import { TextButton } from '@/components/shared/buttons/TextButton'
 
 import { useLogout } from '@/hooks/mutations/useLogout'
+import {
+    TERMS_REQUIRED_TOAST_ID,
+    useTermsRequiredNotice
+} from '@/hooks/ui/useTermsRequiredNotice'
 
 import {
     CONSENT_RECORDED_SINCE,
@@ -41,9 +54,21 @@ export const TermsAcceptanceDialog = () => {
     const [isSaving, setIsSaving] = useState(false)
     const [failed, setFailed] = useState(false)
 
-    const isOpen = Boolean(user?.needsTermsAcceptance)
+    const queryClient = useQueryClient()
+    // A legal page whose reader asked for the popup anyway
+    const [openedOnPath, setOpenedOnPath] = useState<string | null>(null)
+    const openPopup = useCallback(
+        () => setOpenedOnPath(pathname),
+        [pathname]
+    )
+    useTermsRequiredNotice(openPopup)
+
+    const isRequired = Boolean(user?.needsTermsAcceptance)
         && !user?.isGuest
-        && !LEGAL_PATHS.some((path) => pathname.startsWith(path))
+    const isOnLegalPage =
+        LEGAL_PATHS.some((path) => pathname.startsWith(path))
+    const isOpen = isRequired
+        && (!isOnLegalPage || openedOnPath === pathname)
 
     const isOlderAccount = Boolean(user)
         && new Date(user!.createdAt) < new Date(CONSENT_RECORDED_SINCE)
@@ -58,11 +83,17 @@ export const TermsAcceptanceDialog = () => {
                 ...LEGAL_VERSIONS
             })
             setUser(updated)
+            toast.dismiss(TERMS_REQUIRED_TOAST_ID)
+            // Whatever was refused until now has to load again
+            void queryClient.invalidateQueries()
         } catch {
             setFailed(true)
         }
         setIsSaving(false)
     }
+
+    if (isRequired && !isOpen)
+        return <TermsRequiredBanner onOpenAction={openPopup}/>
 
     return (
         <BaseDialog
@@ -115,6 +146,7 @@ export const TermsAcceptanceDialog = () => {
             >
                 {t(authLocales.termsGate.logout)}
             </TextButton>
+            {isRequired && <DeactivateSection/>}
         </BaseDialog>
     )
 }

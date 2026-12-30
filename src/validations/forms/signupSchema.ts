@@ -24,12 +24,7 @@ export const createSignupSchema = (t: TranslatorFn) =>
         ),
         confirmPassword: confirmPasswordField(
             t(validationLocales.password.confirm.required)
-        ),
-        acceptTerms: z.boolean().refine(
-            (accepted) => accepted,
-            t(validationLocales.terms.required)
-        ),
-        acceptReminderEmails: z.boolean().optional()
+        )
     }).superRefine(({ password, confirmPassword }, ctx) => {
         if (password !== confirmPassword) {
             ctx.addIssue({

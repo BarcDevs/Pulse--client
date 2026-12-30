@@ -27,7 +27,7 @@ has nothing that fits.
 
 | Folder | Purpose |
 |---|---|
-| `ui/` | Small shared atoms not tied to shadcn — `Icon`, `FormError`, `RetryButton` |
+| `ui/` | Small shared atoms — `Icon`, `FormError`, `RetryButton`, `AppToaster` (the app toaster, locked to the light theme) |
 | `bars/` | Progress bars (e.g. `GoalProgressBar`) |
 | `brand/` | Logo/brand marks (`Logo`) |
 | `charts/` | Chart cards, legends, tooltips, tabs, skeletons; `TrendChart` pieces (gradients, series layers, dots, no-data areas, bridge lines) |

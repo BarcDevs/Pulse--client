@@ -18,6 +18,7 @@ import {
     getCsrfToken,
     setCsrfToken
 } from '@/lib/csrf'
+import { isTermsRequiredError } from '@/lib/errors'
 
 import { ENDPOINTS } from '@/api/routes'
 
@@ -83,6 +84,9 @@ export const handleResponseError = async (
 ) => {
     if (authState.isShuttingDown)
         return Promise.reject(error)
+
+    if (isTermsRequiredError(error))
+        authState.onTermsRequired?.()
 
     const originalRequest =
         error.config as

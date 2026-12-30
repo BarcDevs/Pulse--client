@@ -4,7 +4,10 @@ import { TranslatorFn } from '@/types/i18n'
 
 import { validationLocales } from '@/locales/validationLocales'
 
-import { newPasswordField } from './validators'
+import {
+    confirmPasswordField,
+    newPasswordField
+} from './validators'
 
 export const createUpgradeGuestSchema = (t: TranslatorFn) =>
     z.object({
@@ -15,11 +18,17 @@ export const createUpgradeGuestSchema = (t: TranslatorFn) =>
             t,
             t(validationLocales.password.required)
         ),
-        acceptTerms: z.boolean().refine(
-            (accepted) => accepted,
-            t(validationLocales.terms.required)
-        ),
-        acceptReminderEmails: z.boolean().optional()
+        confirmPassword: confirmPasswordField(
+            t(validationLocales.password.confirm.required)
+        )
+    }).superRefine(({ password, confirmPassword }, ctx) => {
+        if (password !== confirmPassword) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: t(validationLocales.password.noMatch),
+                path: ['confirmPassword']
+            })
+        }
     })
 
 export type UpgradeGuestSchema =

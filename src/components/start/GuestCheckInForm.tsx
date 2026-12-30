@@ -7,6 +7,7 @@ import { Loader2 } from 'lucide-react'
 
 import { useQueryClient } from '@tanstack/react-query'
 
+import { LegalNotice } from '@/components/auth/LegalNotice'
 import { Button } from '@/components/shared/buttons/Button'
 import { Card } from '@/components/shared/cards/Card'
 
@@ -142,6 +143,7 @@ export const GuestCheckInForm = ({
                 {isBusy && <Loader2 className={'size-4.5 animate-spin'}/>}
                 {t(startLocales.submitButton)}
             </Button>
+            <LegalNotice textKey={startLocales.aiNotice}/>
             <p className={'text-center text-xs text-muted-foreground'}>
                 {t(startLocales.footNote)}
             </p>

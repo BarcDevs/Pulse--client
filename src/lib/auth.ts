@@ -4,8 +4,6 @@ import {
     InternalAxiosRequestConfig
 } from 'axios'
 
-import type { LegalVersionsType } from '@/types/legal'
-
 import {
     clearCsrfToken
 } from '@/lib/csrf'
@@ -26,7 +24,8 @@ export const authState = {
     isCommunityPage: false,
     requestQueue: [] as QueuedRequest[],
     onRefreshSuccess: null as (() => void) | null,
-    onNetworkRecovery: null as (() => void) | null
+    onNetworkRecovery: null as (() => void) | null,
+    onTermsRequired: null as (() => void) | null
 }
 
 export const callRefresh = async ():
@@ -104,9 +103,7 @@ export const initiateLogout = async (
 }
 
 export const redirectToGoogleAuth = async (
-    redirect?: string | null,
-    legalVersions?: LegalVersionsType,
-    acceptReminderEmails = false
+    redirect?: string | null
 ) => {
     const url = new URL(
         `/api/${config.serverApiVersion}/auth/google`,
@@ -114,11 +111,5 @@ export const redirectToGoogleAuth = async (
     )
     const safeRedirect = getSafeRedirectUrl(redirect, '')
     if (safeRedirect) url.searchParams.set('redirect', safeRedirect)
-    if (legalVersions) {
-        url.searchParams.set('terms', legalVersions.termsVersion)
-        url.searchParams.set('privacy', legalVersions.privacyVersion)
-        if (acceptReminderEmails)
-            url.searchParams.set('reminders', 'true')
-    }
     window.location.href = url.toString()
 }

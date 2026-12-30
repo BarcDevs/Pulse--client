@@ -14,7 +14,6 @@ export const signupAndLogin = async (page: Page) => {
     await page.getByTestId('email').fill(email)
     await page.getByTestId('password').fill(password)
     await page.getByTestId('confirmPassword').fill(password)
-    await page.getByTestId('acceptTerms').click()
     await page.getByTestId('signup-submit').click()
     await expect(page.getByTestId('signup-submit')).toBeEnabled()
 
@@ -23,6 +22,10 @@ export const signupAndLogin = async (page: Page) => {
     await page.getByTestId('password').fill(password)
     await page.getByTestId('login-submit').click()
     await page.waitForURL(/\/dashboard/, { timeout: 15_000 })
+
+    await page.getByTestId('terms-gate-terms').click()
+    await page.getByTestId('terms-gate-accept').click()
+    await expect(page.getByTestId('terms-gate-accept')).toBeHidden()
 
     return { email, password }
 }
