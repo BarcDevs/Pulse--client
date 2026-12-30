@@ -1,4 +1,4 @@
-import { Slider } from '@/components/shared/inputs/Slider'
+import { ScoreSlider } from '@/components/shared/inputs/ScoreSlider'
 
 import { checkInFormSchema } from '@/config/schema/checkInForm'
 
@@ -6,13 +6,13 @@ type GuestSliderProps = {
     label: string
     minLabel: string
     maxLabel: string
-    value: number
+    value: number | null
     color: string
     disabled: boolean
     onChange: (value: number) => void
 }
 
-const { min, max } = checkInFormSchema.moodScore
+const { max } = checkInFormSchema.moodScore
 
 export const GuestSlider = ({
     label,
@@ -29,21 +29,18 @@ export const GuestSlider = ({
                 {label}
             </span>
             <output className={'flex items-baseline gap-0.5 text-2xl font-bold text-foreground'}>
-                {value}
+                {value ?? '?'}
                 <small className={'text-sm font-normal text-muted-foreground'}>
                     {`/${max}`}
                 </small>
             </output>
         </div>
-        <Slider
-            value={[value]}
-            onValueChange={(values) => onChange(values[0])}
-            min={min}
-            max={max}
-            step={1}
+        <ScoreSlider
+            value={value}
             color={color}
+            label={label}
             disabled={disabled}
-            aria-label={label}
+            onChange={onChange}
             className={'py-3'}
         />
         <div className={'flex justify-between text-xs text-muted-foreground'}>

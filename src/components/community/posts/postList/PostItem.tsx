@@ -11,6 +11,10 @@ import { useDateLocale } from '@/hooks/ui/useDateLocale'
 
 import { toRelative } from '@/lib/time'
 
+import {
+    getAuthorDisplayName,
+    isAnonymousAuthor
+} from '@/utils/community'
 import { stripHtml } from '@/utils/sanitizeHtml'
 
 import { communityLocales } from '@/locales/communityLocales'
@@ -25,20 +29,6 @@ type PostItemProps = {
         tag: string | null
     ) => void
     activeTag?: string | null
-}
-
-const getAuthorName = (post: Post): string => {
-    if (!post.author)
-        return 'Anonymous'
-
-    const {
-        firstName,
-        lastName,
-        username
-    } = post.author.user
-    return firstName && lastName
-        ? `${firstName} ${lastName}`
-        : username
 }
 
 export const PostItem = ({
@@ -66,7 +56,9 @@ export const PostItem = ({
                 <div className={'flex flex-wrap items-center gap-2 mb-2'}>
                     <PostHeader
                         category={post.category}
-                        author={getAuthorName(post)}
+                        author={!post.author || isAnonymousAuthor(post.author)
+                            ? t(communityLocales.posts.anonymousUser)
+                            : getAuthorDisplayName(post.author)}
                         timeAgo={toRelative(post.createdAt, dateLocale)}
                         isEdited={post.updatedAt !== null}
                     />

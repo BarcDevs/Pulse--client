@@ -1,49 +1,54 @@
 'use client'
 
-import { useState } from 'react'
+import {
+    useCallback,
+    useState
+} from 'react'
 
-import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+
+import { toast } from 'sonner'
+
+import { useQueryClient } from '@tanstack/react-query'
 
 import { ConsentCheckbox } from '@/components/auth/ConsentCheckbox'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { Button } from '@/components/shared/buttons/Button'
 import { TextButton } from '@/components/shared/buttons/TextButton'
 
-import { useLogout } from '@/hooks/mutations/useLogout'
+import {
+    TERMS_REQUIRED_TOAST_ID,
+    useTermsRequiredNotice
+} from '@/hooks/ui/useTermsRequiredNotice'
 
 import {
     CONSENT_RECORDED_SINCE,
     LEGAL_VERSIONS
 } from '@/constants/legal'
-import { ROUTES } from '@/constants/routes'
 
 import { useAuth } from '@/context/AuthContext'
 
 import { acceptTerms } from '@/api/auth'
 import { authLocales } from '@/locales/authLocales'
 
-const LEGAL_PATHS = [
-    ROUTES.PRIVACY,
-    ROUTES.TERMS,
-    ROUTES.ACCESSIBILITY
-]
-
-// Accounts made before consent was recorded, and Google sign-ups from the
-// login page, must accept before they go on. The legal pages stay readable
+// Accounts that have not accepted can look around. This opens from the link in
+// the notice shown when one of their actions is refused, and can be closed
 export const TermsAcceptanceDialog = () => {
     const t = useTranslations()
-    const pathname = usePathname()
     const { user, setUser } = useAuth()
-    const { actions } = useLogout()
     const [termsChecked, setTermsChecked] = useState(false)
     const [remindersChecked, setRemindersChecked] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
     const [failed, setFailed] = useState(false)
 
-    const isOpen = Boolean(user?.needsTermsAcceptance)
+    const queryClient = useQueryClient()
+    const [isRequested, setIsRequested] = useState(false)
+    const openPopup = useCallback(() => setIsRequested(true), [])
+    useTermsRequiredNotice(openPopup)
+
+    const isOpen = isRequested
+        && Boolean(user?.needsTermsAcceptance)
         && !user?.isGuest
-        && !LEGAL_PATHS.some((path) => pathname.startsWith(path))
 
     const isOlderAccount = Boolean(user)
         && new Date(user!.createdAt) < new Date(CONSENT_RECORDED_SINCE)
@@ -58,6 +63,9 @@ export const TermsAcceptanceDialog = () => {
                 ...LEGAL_VERSIONS
             })
             setUser(updated)
+            toast.dismiss(TERMS_REQUIRED_TOAST_ID)
+            // Whatever was refused until now has to load again
+            void queryClient.invalidateQueries()
         } catch {
             setFailed(true)
         }
@@ -67,7 +75,7 @@ export const TermsAcceptanceDialog = () => {
     return (
         <BaseDialog
             open={isOpen}
-            onOpenChangeAction={() => undefined}
+            onOpenChangeAction={setIsRequested}
             title={t(authLocales.termsGate.title)}
             description={t(isOlderAccount
                 ? authLocales.termsGate.updatedDescription
@@ -110,10 +118,10 @@ export const TermsAcceptanceDialog = () => {
             <TextButton
                 type={'button'}
                 tone={'muted'}
-                onClick={() => actions.logout()}
+                onClick={() => setIsRequested(false)}
                 className={'min-h-11 w-full'}
             >
-                {t(authLocales.termsGate.logout)}
+                {t(authLocales.termsGate.close)}
             </TextButton>
         </BaseDialog>
     )

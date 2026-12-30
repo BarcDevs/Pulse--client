@@ -20,6 +20,7 @@ import { ContextProps } from '@/types/react'
 import { InsightDialog } from '@/components/checkIn/InsightDialog'
 
 import { useProfile } from '@/hooks/queries/useProfile'
+import { useRefuseUntilTermsAccepted } from '@/hooks/ui/useRefuseUntilTermsAccepted'
 import { useCheckInInsightsPolling } from '@/hooks/useCheckInInsightsPolling'
 
 import { applyOptimisticCheckIn } from '@/lib/checkIn/optimisticCheckIn'
@@ -41,6 +42,7 @@ import { CheckInSchema } from '@/validations/forms/checkInSchema'
 type CheckInContextType = {
     isPending: boolean
     isSubmitted: boolean
+    hasSavedCheckIn: boolean
     submitCheckIn: (data: CheckInSchema) => void
     showInsights: (insights: CheckInInsight[]) => void
 }
@@ -57,8 +59,10 @@ export const CheckInProvider = ({
     const locale = useLocale()
     const { profile } = useProfile()
     const dateFnsLocale = locale === 'he-IL' ? he : undefined
+    const refuseUntilAccepted = useRefuseUntilTermsAccepted()
     const [isPending, setIsPending] = useState(false)
     const [isSubmitted, setIsSubmitted] = useState(false)
+    const [hasSavedCheckIn, setHasSavedCheckIn] = useState(false)
     const [openInsights, setOpenInsights] =
         useState<CheckInInsight[]>([])
     const [pollingCheckInId, setPollingCheckInId] =
@@ -100,6 +104,8 @@ export const CheckInProvider = ({
     ) => {
         try {
             const checkIn = await handleCheckInSubmit(data)
+            setHasSavedCheckIn(true)
+            toast.success(t(checkInLocales.savedMessage))
             if (checkIn.insightsStatus === 'pending') {
                 setPollingCheckInId(checkIn.id)
             } else {
@@ -130,6 +136,8 @@ export const CheckInProvider = ({
     }
 
     const submitCheckIn = (data: CheckInSchema) => {
+        if (refuseUntilAccepted()) return
+
         const applyOptimistic = applyOptimisticCheckIn(
             queryClient,
             data,
@@ -138,6 +146,7 @@ export const CheckInProvider = ({
         )
         const rollback = applyOptimistic()
 
+        setHasSavedCheckIn(false)
         setIsPending(true)
         setIsSubmitted(true)
         router.push(ROUTES.PROGRESS)
@@ -151,6 +160,7 @@ export const CheckInProvider = ({
     const value: CheckInContextType = {
         isPending,
         isSubmitted,
+        hasSavedCheckIn,
         submitCheckIn,
         showInsights: setOpenInsights
     }

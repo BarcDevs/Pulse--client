@@ -8,6 +8,7 @@ export const communityLocales = {
         },
         repliesLabel: 'community.posts.repliesLabel',
         postedBy: 'community.posts.postedBy',
+        anonymousUser: 'community.posts.anonymousUser',
         share: 'community.posts.share',
         save: 'community.posts.save',
         saved: 'community.posts.saved',
@@ -40,8 +41,7 @@ export const communityLocales = {
     },
     activity: {
         title: 'community.activity.title',
-        viewAll: 'community.activity.viewAll',
-        empty: 'community.activity.empty'
+        viewAll: 'community.activity.viewAll'
     },
     confirmations: {
         deletePost: 'community.confirmations.deletePost',

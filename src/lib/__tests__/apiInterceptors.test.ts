@@ -13,7 +13,8 @@ const mockAuthState = vi.hoisted(() => ({
     isShuttingDown: false,
     isRefreshing: false,
     requestQueue: [] as any[],
-    onRefreshSuccess: null
+    onRefreshSuccess: null,
+    onTermsRequired: vi.fn()
 }))
 
 vi.mock(
@@ -266,3 +267,35 @@ describe(
                     })
             })
     })
+
+describe('handleResponseError on a refused terms gate', () => {
+    beforeEach(() => {
+        mockAuthState.isShuttingDown = false
+        vi.clearAllMocks()
+    })
+
+    const forbidden = (code: string) => {
+        const error = makeError({ status: 403 })
+        error.response!.data = { error: [{ code }] }
+        return error
+    }
+
+    it('raises the terms notice and keeps the session', async () => {
+        await expect(handleResponseError(
+            forbidden('AUTH_TERMS_REQUIRED'),
+            mockApi as never
+        )).rejects.toBeInstanceOf(AxiosError)
+
+        expect(mockAuthState.onTermsRequired).toHaveBeenCalled()
+        expect(initiateLogout).not.toHaveBeenCalled()
+    })
+
+    it('stays quiet on any other 403', async () => {
+        await expect(handleResponseError(
+            forbidden('AUTH_FORBIDDEN'),
+            mockApi as never
+        )).rejects.toBeInstanceOf(AxiosError)
+
+        expect(mockAuthState.onTermsRequired).not.toHaveBeenCalled()
+    })
+})

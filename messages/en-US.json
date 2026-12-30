@@ -48,12 +48,14 @@
       "acceptReminderEmails": "I agree to receive reminder emails from Pulse, such as a check-in reminder. I can unsubscribe at any time with the link in the email"
     },
     "termsGate": {
+      "required": "You have not accepted the terms",
+      "open": "Review and accept",
       "title": "Accept the terms and privacy policy",
       "updatedDescription": "We updated the terms and the privacy policy, so you need to accept them again to keep using Pulse.",
       "newAccountDescription": "Before you continue, you need to accept the terms and the privacy policy.",
       "accept": "Accept and continue",
       "accepting": "Saving...",
-      "logout": "Log out",
+      "close": "Not now",
       "failed": "We could not save your acceptance. Please try again."
     },
     "unsubscribe": {
@@ -174,6 +176,9 @@
     "pageSubtitle": "Take a moment to pause, reflect, and notice how you're doing today.",
     "submitButton": "Save check-in",
     "submittedFeedback": "Check-in saved! Taking you to your progress...",
+    "savedMessage": "Saved. You can add details later.",
+    "chooseHint": "To save, just choose your mood and pain",
+    "moreDetails": "Add more (optional)",
     "mood": {
       "label": "Mood",
       "min": "Very low",
@@ -251,6 +256,7 @@
       },
       "repliesLabel": "replies",
       "postedBy": "Posted by",
+      "anonymousUser": "anonymous user",
       "share": "Share",
       "save": "Save",
       "saved": "Saved",
@@ -284,8 +290,7 @@
     "activity": {
       "title": "Community activity",
       "viewAll": "View all",
-      "loadError": "We couldn't load community activity right now",
-      "empty": "No community activity to show right now"
+      "loadError": "We couldn't load community activity right now"
     },
     "confirmations": {
       "deletePost": "Are you sure you want to remove this post?",
@@ -1399,6 +1404,7 @@
     }
   },
   "apiErrors": {
+    "AUTH_TERMS_REQUIRED": "You have not accepted the terms. Accept them to continue",
     "AUTH_GENERIC": "We couldn't sign you in. Please try again.",
     "AUTH_CREDENTIALS": "The email or password is incorrect.",
     "AUTH_UNAUTHORIZED": "Please sign in to continue.",
@@ -1673,6 +1679,11 @@
                   "Chat",
                   "Your chat messages, a summary of your recent check-ins, and the location in your profile",
                   "Personalized support conversations"
+                ],
+                [
+                  "Anonymous usage counts",
+                  "On the try-out page: the form was shown, a slider was moved, the submit button was pressed or the submit failed, with the label of the link you came from, without identifying you",
+                  "Find where the page is unclear and improve it"
                 ]
               ]
             },
@@ -1746,7 +1757,7 @@
                 },
                 {
                   "label": "Support chat",
-                  "text": "To write replies in the chat, your messages are sent to an AI provider. So the assistant knows how you have been doing, a short summary of your last 7 days of check-ins is sent with them: how many check-ins you made, your average mood and pain, your latest check-in, and your most common activities. Your three most recent notes are added only if you chose to share notes with AI, which you can change at any time in Settings, under <appPreferences>App Preferences</appPreferences>. Your first name is sent, so replies can address you in the right grammatical form. To show the right crisis hotline numbers, your profile location is also sent to the AI provider, which reads only the country from it. We use your profile location for this and nothing else."
+                  "text": "To write replies in the chat, your messages are sent to an AI provider. So the assistant knows how you have been doing, a short summary of your last 7 days of check-ins is sent with them: how many check-ins you made, your average mood, pain and energy (energy only if you reported it), your latest check-in, and your most common activities. Your three most recent notes are added only if you chose to share notes with AI, which you can change at any time in Settings, under <appPreferences>App Preferences</appPreferences>. Your first name is sent, so replies can address you in the right grammatical form. To show the right crisis hotline numbers, your profile location is also sent to the AI provider, which reads only the country from it. We use your profile location for this and nothing else."
                 }
               ]
             }
@@ -2086,11 +2097,17 @@
     "title": "A one-minute check-in",
     "subtitle": "Mark 3 scores and get an instant reflection on how you are doing",
     "submitButton": "Show my chart",
+    "chooseHint": "Choose your mood and pain to see the graph",
+    "sample": {
+      "label": "Sample",
+      "insight": "Trend found: on days with a short walk, evening pain dropped by 2 points."
+    },
     "starting": "Getting things ready...",
     "startError": "We could not start your check-in. Please try again.",
     "checkInRateLimited": "You have reached today's check-in update limit. Please try again tomorrow.",
     "errorTitle": "We couldn't get started",
     "retry": "Try again",
+    "aiNotice": "Sending means you agree to the use of AI. See the <privacy>Privacy Policy</privacy>",
     "footNote": "No account needed. You can save this later.",
     "loginPrompt": "Already have an account? <link>Log in</link>",
     "guest": {
@@ -2105,7 +2122,13 @@
       "title": "Here is your first look",
       "eyebrow": "First insight",
       "today": "Today",
-      "sampleWeek": "In grey: a sample week",
+      "sampleWeek": "Dashed line: a sample week",
+      "nextWeek": {
+        "title": "What will be here in a week",
+        "trends": "A chart that finds what lowers your pain and what lifts your energy",
+        "goals": "Recovery goals in small steps",
+        "support": "A support chat and a community of people in recovery"
+      },
       "savePrompt": "Want to see your real line build up here tomorrow?",
       "insightPending": "Reading your check-in...",
       "insightEmpty": "Your insight will show up here soon.",
@@ -2136,6 +2159,14 @@
       "empty": "No data in this range yet.",
       "testNote": "Sources with \"test\" or \"check\" in the name are not counted.",
       "saveNote": "The \"Asked to save\" step counts only guests who tapped save, so it does not compare with the older numbers.",
+      "startPage": {
+        "title": "The /start page",
+        "note": "Each page load is counted once per step, with or without a referral link. Counting starts with this update.",
+        "formShown": "Form shown",
+        "sliderMoved": "Moved a slider",
+        "submitted": "Pressed \"Show my chart\"",
+        "submitFailed": "Submit failed"
+      },
       "steps": {
         "visited": "Opened the link",
         "guest": "Started a guest session",

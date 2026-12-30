@@ -29,6 +29,7 @@ export const PostFormAnonymousToggle = ({
                     description={t(communityLocales.postForm.anonymousHint)}
                     checked={field.value ?? false}
                     onChangeAction={field.onChange}
+                    switchClassName={'scale-x-125 scale-y-125'}
                 />
             )}
         />

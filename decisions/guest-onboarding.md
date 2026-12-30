@@ -31,3 +31,21 @@
 **Why over alternatives:** Future features will contact users who started but did not finish registration, with reminder emails or feedback requests.
 
 **Source:** user, auto-recorded: "The user answered: 'היום guest שנכנס דרך לינק ולא נרשם נספר כ-guest רק עד שג'וב הניקוי היומי מוחק אותו (אחרי תפוגת הטוקן ועוד יום), והמחיקה מוחקת גם את שורת ה-referral שלו. איך לשמור שהוא הגיע ולא נרש"
+
+## 30/12/2026 — Guest and signed-in check-in forms stay separate components
+
+**Decision:** The guest (/start) and signed-in check-in forms remain two separate components that share ScoreSlider, useCheckInForm and the server submit layer. No merge into one component.
+
+**Why over alternatives:** The two screens look and behave completely differently.
+
+**Rejected:** One shared check-in component for guest and app.
+
+**Source:** Bar, 2026-12-30, after asking why the two forms do not use the same component.
+
+## 30/12/2026 — Clean up leftover guest check-in duplication after the release
+
+**Decision:** Remove `useChosenScores` from the guest check-in form and the unused `initialScore` param of `useCheckInForm`, only after the current release is done. The two forms stay separate components.
+
+**Why over alternatives:** Unpicked scores are now left empty by the form, so tracking chosen scores separately is redundant.
+
+**Source:** Bar, 2026-12-30.

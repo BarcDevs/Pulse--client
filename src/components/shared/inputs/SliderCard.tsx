@@ -1,10 +1,8 @@
 import { LucideIcon } from 'lucide-react'
 
 import { Card } from '@/components/shared/cards/Card'
-import { Slider } from '@/components/shared/inputs/Slider'
+import { ScoreSlider } from '@/components/shared/inputs/ScoreSlider'
 import { CardContent } from '@/components/ui/card'
-
-import { checkInFormSchema } from '@/config/schema/checkInForm'
 
 type SliderCardProps = {
     icon: LucideIcon
@@ -54,16 +52,14 @@ export const SliderCard = ({
                         color
                     }}
                 >
-                    {value ?? '-'}
+                    {value ?? '?'}
                 </span>
             </div>
-            <Slider
-                value={[value ?? checkInFormSchema.moodScore.min]}
-                onValueChange={(values) => onChange(values[0])}
-                min={checkInFormSchema.moodScore.min}
-                max={checkInFormSchema.moodScore.max}
-                step={1}
+            <ScoreSlider
+                value={value ?? null}
                 color={color}
+                label={label}
+                onChange={onChange}
             />
             <div className={'mt-3 flex justify-between text-xs text-muted-foreground'}>
                 <span>{minLabel}</span>

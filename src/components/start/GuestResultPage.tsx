@@ -18,6 +18,7 @@ import { startLocales } from '@/locales/startLocales'
 
 import { GuestHeader } from './GuestHeader'
 import { GuestInsightCard } from './GuestInsightCard'
+import { GuestNextWeek } from './GuestNextWeek'
 import { GuestResultCharts } from './GuestResultCharts'
 import { GuestSaveBar } from './GuestSaveBar'
 import { SaveProgressDialog } from './SaveProgressDialog'
@@ -54,6 +55,7 @@ export const GuestResultPage = () => {
                 </h1>
                 <GuestInsightCard checkIn={checkIn}/>
                 {checkIn && <GuestResultCharts checkIn={checkIn}/>}
+                <GuestNextWeek/>
             </main>
             <GuestSaveBar
                 disabled={isUpgrading}

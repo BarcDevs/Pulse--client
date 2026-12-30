@@ -16,6 +16,7 @@ import type {
 
 import { applyChatEvent } from '@/lib/chat/applyChatEvent'
 import { loadChatMessages } from '@/lib/chat/loadChatMessages'
+import { isTermsRequiredError } from '@/lib/errors'
 
 import {
     CHAT_REPLY_POLL_MS,
@@ -196,11 +197,12 @@ export const useChat = () => {
             )))
 
             return true
-        } catch {
+        } catch (error) {
             setMessages((previous) => previous.filter(
                 (message) => message.id !== pendingId
             ))
-            setHasError(true)
+            // A terms refusal is explained by the global notice
+            setHasError(!isTermsRequiredError(error))
 
             return false
         } finally {

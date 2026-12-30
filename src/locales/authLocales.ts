@@ -38,8 +38,10 @@ export const authLocales = {
         newAccountDescription: 'auth.termsGate.newAccountDescription',
         accept: 'auth.termsGate.accept',
         accepting: 'auth.termsGate.accepting',
-        logout: 'auth.termsGate.logout',
-        failed: 'auth.termsGate.failed'
+        close: 'auth.termsGate.close',
+        failed: 'auth.termsGate.failed',
+        required: 'auth.termsGate.required',
+        open: 'auth.termsGate.open'
     },
     unsubscribe: {
         title: 'auth.unsubscribe.title',

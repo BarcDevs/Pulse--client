@@ -21,3 +21,9 @@ export const getUserFallback = (
     return `${firstName.charAt(0)}${lastName.charAt(0)}`
         .toUpperCase()
 }
+
+export const shuffle = <T>(items: T[]): T[] =>
+    items
+        .map((item) => ({ item, order: Math.random() }))
+        .sort((a, b) => a.order - b.order)
+        .map(({ item }) => item)

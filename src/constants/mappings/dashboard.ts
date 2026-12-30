@@ -2,6 +2,7 @@ import { ElementType } from 'react'
 
 import {
     Activity,
+    BatteryCharging,
     CalendarCheck,
     Flame,
     Heart,
@@ -19,6 +20,7 @@ export const observationIconMap: Record<ObservationType, ElementType> = {
     streak_consistency: Flame,
     mood_stability: Heart,
     pain_improvement: TrendingDown,
+    energy_improvement: BatteryCharging,
     better_days_pattern: Zap
 }
 

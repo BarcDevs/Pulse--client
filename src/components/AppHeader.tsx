@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 
 import { Menu } from 'lucide-react'
 
+import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { GoalDetailBreadcrumb }
     from '@/components/goals/GoalDetailBreadcrumb'
 import { HeaderActionButton }
@@ -125,6 +126,7 @@ export const AppHeader = () => {
                     <HeaderNotificationButton/>
                 )}
                 <div className={'flex items-center'}>
+                    <AccessibilityMenu/>
                     <LanguageSwitcher/>
                     <UserMenu/>
                 </div>

@@ -2,6 +2,7 @@ import type { Locale } from 'date-fns'
 
 import type {
     CommunityActivityItem,
+    Post,
     Reply
 } from '@/types/community'
 import { TranslatorFn } from '@/types/i18n'
@@ -9,6 +10,8 @@ import type { PartialUser } from '@/types/user'
 
 import { toRelative } from '@/lib/time'
 import { getUserFallback } from '@/lib/utils'
+
+import { communityLocales } from '@/locales/communityLocales'
 
 type ActivityDisplayItem = {
     id: string
@@ -30,6 +33,11 @@ export const ANONYMOUS_AUTHOR: PartialUser = {
         lastName: ''
     }
 }
+
+// The server and the optimistic stand-in both name an anonymous author this way
+export const isAnonymousAuthor = (
+    author: PartialUser | undefined
+): boolean => !author?.id && author?.user.username === 'anonymous'
 
 export const getAuthorDisplayName = (
     author: PartialUser | undefined,
@@ -54,7 +62,8 @@ type ReplyAuthorView = {
  * generic avatar), never the server's placeholder username */
 export const getReplyAuthorView = (
     reply: Pick<Reply, 'authorId' | 'author'>,
-    deletedLabel: string
+    deletedLabel: string,
+    anonymousLabel: string
 ): ReplyAuthorView => {
     if (reply.authorId === null) {
         return {
@@ -68,7 +77,9 @@ export const getReplyAuthorView = (
     const authorUser = reply.author?.user
 
     return {
-        name: getAuthorDisplayName(reply.author),
+        name: isAnonymousAuthor(reply.author)
+            ? anonymousLabel
+            : getAuthorDisplayName(reply.author),
         initials: authorUser && getUserFallback(
             authorUser.firstName,
             authorUser.lastName
@@ -77,6 +88,36 @@ export const getReplyAuthorView = (
         isDeleted: false
     }
 }
+
+// Same wording the server picks for a recommended post
+const getPostAction = (
+    post: Post
+): Pick<CommunityActivityItem, 'actionKey' | 'actionParams'> => {
+    if (post.title.endsWith('?'))
+        return { actionKey: 'recommendations.action.askedQuestion' }
+
+    if (post.category === 'sharedProgress')
+        return { actionKey: 'recommendations.action.sharedProgress' }
+
+    if (post.category)
+        return {
+            actionKey: 'recommendations.action.postedAbout',
+            actionParams: { category: post.category }
+        }
+
+    return { actionKey: 'recommendations.action.sharedPost' }
+}
+
+export const mapPostsToActivity = (posts: Post[]): CommunityActivityItem[] =>
+    posts.map((post) => ({
+        id: post.id,
+        userId: post.author?.user.id ?? '',
+        username: post.author?.user.username ?? '',
+        firstName: post.author?.user.firstName ?? '',
+        lastName: post.author?.user.lastName ?? '',
+        ...getPostAction(post),
+        timestamp: new Date(post.createdAt).toISOString()
+    }))
 
 export const mapActivityItems = (
     items: CommunityActivityItem[],
@@ -102,7 +143,9 @@ export const mapActivityItems = (
         return {
             id: item.id,
             avatar,
-            user: item.firstName || item.username,
+            user: !item.userId && item.username === 'anonymous'
+                ? t(communityLocales.posts.anonymousUser)
+                : item.firstName || item.username,
             action: t(item.actionKey, params),
             time: toRelative(new Date(item.timestamp), dateLocale)
         }

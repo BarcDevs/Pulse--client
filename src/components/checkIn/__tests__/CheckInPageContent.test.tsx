@@ -77,7 +77,7 @@ vi.mock(
 vi.mock(
     '@/components/checkIn/sections/Quote',
     () => ({
-        CheckInQuote: () => null
+        CheckInQuote: () => <blockquote>quote</blockquote>
     })
 )
 
@@ -164,5 +164,12 @@ describe('CheckInPageContent', () => {
 
         expect(screen.queryByTestId(skeletonTestId)).not.toBeInTheDocument()
         expect(queryNotes()).toHaveValue('typed')
+    })
+
+    // The quote pushed the first slider under the fold on phones
+    it('shows no quote above the form', () => {
+        renderPage(client)
+
+        expect(screen.queryByText('quote')).not.toBeInTheDocument()
     })
 })

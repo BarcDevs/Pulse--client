@@ -1,4 +1,4 @@
-import type { FunnelSource } from '@/types/referralFunnel'
+import type { FunnelSource, StartFunnelCounts } from '@/types/referralFunnel'
 import type { Response } from '@/types/responses'
 
 import type { Referral } from '@/utils/referralSource'
@@ -15,7 +15,10 @@ export const recordReferral = async (
     )
 }
 
-export type ReferralEventType = 'saveDialog' | 'dashboard'
+// Anonymous steps of the guest page `/start`, counted for every visitor
+export type StartFunnelEventType = 'formShown' | 'sliderMoved' | 'submitted' | 'submitFailed'
+
+export type ReferralEventType = 'saveDialog' | 'dashboard' | StartFunnelEventType
 
 export const recordReferralEvent = async (
     type: ReferralEventType
@@ -29,6 +32,13 @@ export const recordReferralEvent = async (
 export const fetchReferralFunnel = async (): Promise<FunnelSource[]> => {
     const res = await api.get<Response<FunnelSource[]>>(
         ENDPOINTS.referral.funnel
+    )
+    return res.data.data
+}
+
+export const fetchStartFunnel = async (): Promise<StartFunnelCounts> => {
+    const res = await api.get<Response<StartFunnelCounts>>(
+        ENDPOINTS.referral.startFunnel
     )
     return res.data.data
 }
