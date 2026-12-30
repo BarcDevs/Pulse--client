@@ -20,6 +20,7 @@ import { ContextProps } from '@/types/react'
 import { InsightDialog } from '@/components/checkIn/InsightDialog'
 
 import { useProfile } from '@/hooks/queries/useProfile'
+import { useRefuseUntilTermsAccepted } from '@/hooks/ui/useRefuseUntilTermsAccepted'
 import { useCheckInInsightsPolling } from '@/hooks/useCheckInInsightsPolling'
 
 import { applyOptimisticCheckIn } from '@/lib/checkIn/optimisticCheckIn'
@@ -57,6 +58,7 @@ export const CheckInProvider = ({
     const locale = useLocale()
     const { profile } = useProfile()
     const dateFnsLocale = locale === 'he-IL' ? he : undefined
+    const refuseUntilAccepted = useRefuseUntilTermsAccepted()
     const [isPending, setIsPending] = useState(false)
     const [isSubmitted, setIsSubmitted] = useState(false)
     const [openInsights, setOpenInsights] =
@@ -130,6 +132,8 @@ export const CheckInProvider = ({
     }
 
     const submitCheckIn = (data: CheckInSchema) => {
+        if (refuseUntilAccepted()) return
+
         const applyOptimistic = applyOptimisticCheckIn(
             queryClient,
             data,
