@@ -48,6 +48,9 @@ vi.mock('@/hooks/queries/useProfile', () => ({
 vi.mock('@/hooks/useCheckInInsightsPolling', () => ({
     useCheckInInsightsPolling: vi.fn()
 }))
+vi.mock('@/hooks/ui/useRefuseUntilTermsAccepted', () => ({
+    useRefuseUntilTermsAccepted: () => () => false
+}))
 vi.mock('@/components/checkIn/InsightDialog', () => ({
     InsightDialog: () => null
 }))

@@ -19,9 +19,11 @@ import { useAuth } from '@/context/AuthContext'
 import { authLocales } from '@/locales/authLocales'
 
 export const TERMS_REQUIRED_TOAST_ID = 'terms-required'
+// Long enough to read the notice and reach its link
+const TERMS_REQUIRED_TOAST_MS = 10_000
 
-// The server refused an action because the terms are not accepted while this
-// tab believes they were. A user already flagged has the popup, so no notice
+// The server refused an action because the terms are not accepted. The notice
+// carries the link to the popup
 export const useTermsRequiredNotice = (openPopup: () => void) => {
     const t = useTranslations()
     const queryClient = useQueryClient()
@@ -29,14 +31,16 @@ export const useTermsRequiredNotice = (openPopup: () => void) => {
 
     useEffect(() => {
         authState.onTermsRequired = () => {
-            if (!user || user.needsTermsAcceptance) return
+            if (!user) return
 
-            // The answer flags the user, which opens the popup
-            void queryClient.invalidateQueries({
-                queryKey: authQueryKeys.getMe
-            })
+            // A tab that believes the terms were accepted has to hear otherwise
+            if (!user.needsTermsAcceptance)
+                void queryClient.invalidateQueries({
+                    queryKey: authQueryKeys.getMe
+                })
             toast.error(t(authLocales.termsGate.required), {
                 id: TERMS_REQUIRED_TOAST_ID,
+                duration: TERMS_REQUIRED_TOAST_MS,
                 description: (
                     <TextButton
                         type={'button'}

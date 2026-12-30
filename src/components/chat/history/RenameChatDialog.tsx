@@ -8,6 +8,8 @@ import { BaseDialog } from '@/components/shared/BaseDialog'
 import { Button } from '@/components/shared/buttons/Button'
 import { Input } from '@/components/shared/inputs/Input'
 
+import { isTermsRequiredError } from '@/lib/errors'
+
 import chatFormConfig from '@/config/schema/chatForm'
 
 import { chatLocales } from '@/locales/chatLocales'
@@ -42,8 +44,9 @@ export const RenameChatDialog = ({
         try {
             await onRenameAction(trimmed)
             onCloseAction()
-        } catch {
-            setHasError(true)
+        } catch (error) {
+            // A terms refusal is explained by the global notice
+            setHasError(!isTermsRequiredError(error))
             setIsSaving(false)
         }
     }

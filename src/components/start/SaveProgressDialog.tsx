@@ -12,7 +12,6 @@ import { useTranslations } from 'next-intl'
 
 import { useQueryClient } from '@tanstack/react-query'
 
-import { LegalNotice } from '@/components/auth/LegalNotice'
 import { AuthForm } from '@/components/form/AuthForm'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { TextButton } from '@/components/shared/buttons/TextButton'
@@ -28,7 +27,6 @@ import {
 import { ROUTES } from '@/constants/routes'
 
 import { upgradeGuest } from '@/api/auth'
-import { authLocales } from '@/locales/authLocales'
 import { startLocales } from '@/locales/startLocales'
 import type { UpgradeGuestSchema } from '@/validations/forms/upgradeGuestSchema'
 
@@ -116,7 +114,6 @@ export const SaveProgressDialog = ({
                 error={error && <SaveErrorMessage kind={error}/>}
             />
             <GoogleSignupButton/>
-            <LegalNotice textKey={authLocales.signup.legalNotice}/>
             <TextButton
                 type={'button'}
                 tone={'muted'}

@@ -301,7 +301,7 @@ test.describe('Guest mode', () => {
         await expect(page).toHaveURL(/\/dashboard/)
     })
 
-    test('consent is not asked for in any form, only linked', async ({ page }) => {
+    test('neither guest saving nor its window asks for consent', async ({ page }) => {
         await mockGuestApi(page)
         await page.goto('/start')
 
@@ -310,7 +310,7 @@ test.describe('Guest mode', () => {
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await expect(page.getByRole('dialog').getByRole('link', { name: 'Privacy Policy' })).toBeVisible()
+        await expect(page.getByTestId('guest-google')).toBeVisible()
         await expect(page.getByRole('dialog').getByRole('checkbox')).toHaveCount(0)
         await expect(page.getByTestId('guest-google')).toBeEnabled()
     })
@@ -319,7 +319,7 @@ test.describe('Guest mode', () => {
         await mockGuestApi(page)
         await page.goto('/signup')
 
-        await expect(page.getByRole('link', { name: 'Terms of Service' })).toBeVisible()
+        await expect(page.locator('form').first()).toBeVisible()
         await expect(page.getByRole('checkbox')).toHaveCount(0)
     })
 })

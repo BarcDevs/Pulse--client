@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl'
 
 import { AuthCard } from '@/components/auth/AuthCard'
 import { GoogleLoginButton } from '@/components/auth/forms/GoogleLoginButton'
-import { LegalNotice } from '@/components/auth/LegalNotice'
 import { AuthForm } from '@/components/form/AuthForm'
 
 import { useGetMe } from '@/hooks/queries/useGetMe'
@@ -61,7 +60,6 @@ const SignupPage = () => {
             />
 
             <GoogleLoginButton/>
-            <LegalNotice textKey={authLocales.signup.legalNotice}/>
         </AuthCard>
     )
 }

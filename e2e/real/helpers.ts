@@ -20,12 +20,27 @@ export const signupAndLogin = async (page: Page) => {
     await page.goto('/login')
     await page.getByTestId('email').fill(email)
     await page.getByTestId('password').fill(password)
+    const loggedIn = page.waitForResponse((response) =>
+        response.url().endsWith('/auth/login') && response.ok())
     await page.getByTestId('login-submit').click()
+    const login = await loggedIn
     await page.waitForURL(/\/dashboard/, { timeout: 15_000 })
 
-    await page.getByTestId('terms-gate-terms').click()
-    await page.getByTestId('terms-gate-accept').click()
-    await expect(page.getByTestId('terms-gate-accept')).toBeHidden()
+    // The popup opens only from a refused action, so accept through the API
+    const { data } = await login.json()
+    const accepted = await page.request.post(
+        login.url().replace(/login$/, 'accept-terms'),
+        {
+            headers: { 'x-csrf-token': data._csrf },
+            data: {
+                acceptTerms: true,
+                termsVersion: '2026-12-01',
+                privacyVersion: '2026-12-01'
+            }
+        }
+    )
+    expect(accepted.ok()).toBe(true)
+    await page.reload()
 
     return { email, password }
 }
