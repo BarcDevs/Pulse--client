@@ -1,0 +1,107 @@
+import {
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi
+} from 'vitest'
+
+import {
+    fireEvent,
+    render,
+    screen,
+    waitFor
+} from '@testing-library/react'
+
+import { GuestCheckInForm } from '@/components/start/GuestCheckInForm'
+import { GuestSlider } from '@/components/start/GuestSlider'
+
+const handleCheckInSubmit = vi.fn()
+const onChange = vi.fn()
+
+vi.mock('@/api/referral', () => ({
+    recordReferralEvent: () => Promise.resolve()
+}))
+
+vi.mock('@/handlers/actions/checkIn', () => ({
+    handleCheckInSubmit: (data: unknown) => handleCheckInSubmit(data)
+}))
+
+vi.mock('next-intl', () => ({
+    useTranslations: () => Object.assign(
+        (key: string) => key,
+        { rich: (key: string) => key }
+    )
+}))
+
+vi.mock('@tanstack/react-query', () => ({
+    useQueryClient: () => ({ invalidateQueries: vi.fn() })
+}))
+
+vi.mock('@/components/auth/LegalNotice', () => ({
+    LegalNotice: () => null
+}))
+
+vi.mock('@/components/start/GuestLoginPrompt', () => ({
+    GuestLoginPrompt: () => null
+}))
+
+const getSliders = () => screen.getAllByRole('slider')
+const move = (index: number) => fireEvent.keyDown(getSliders()[index], { key: 'ArrowRight' })
+const getButton = () => screen.getByTestId('guest-check-in-submit')
+
+describe('Guest check-in starts with nothing chosen', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.stubGlobal('ResizeObserver', class {
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        })
+        // jsdom has no pointer capture, which the slider asks for on release
+        HTMLElement.prototype.hasPointerCapture = () => false
+        handleCheckInSubmit.mockResolvedValue(undefined)
+    })
+
+    it('shows no score and keeps submit off until mood and pain are chosen', () => {
+        render(<GuestCheckInForm onLimitReachedAction={vi.fn()}/>)
+
+        screen.getAllByRole('status').forEach(output => expect(output).toHaveTextContent('?/10'))
+        expect(getButton()).toBeDisabled()
+
+        move(0)
+        expect(getButton()).toBeDisabled()
+
+        move(1)
+        expect(getButton()).toBeEnabled()
+    })
+
+    it('does not send a score the guest never chose', async () => {
+        render(<GuestCheckInForm onLimitReachedAction={vi.fn()}/>)
+
+        move(0)
+        move(1)
+        fireEvent.click(getButton())
+
+        await waitFor(() => expect(handleCheckInSubmit).toHaveBeenCalled())
+        expect(handleCheckInSubmit.mock.calls[0][0].energyLevel).toBeUndefined()
+    })
+
+    it('takes a tap on the resting thumb as a choice', () => {
+        render((
+            <GuestSlider
+                label={'mood'}
+                minLabel={'low'}
+                maxLabel={'high'}
+                value={null}
+                color={'red'}
+                disabled={false}
+                onChange={onChange}
+            />
+        ))
+
+        fireEvent.pointerUp(getSliders()[0])
+
+        expect(onChange).toHaveBeenCalledWith(5)
+    })
+})

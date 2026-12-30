@@ -1677,6 +1677,11 @@
                   "Chat",
                   "Your chat messages, a summary of your recent check-ins, and the location in your profile",
                   "Personalized support conversations"
+                ],
+                [
+                  "Anonymous usage counts",
+                  "On the try-out page: the form was shown, a slider was moved, the submit button was pressed or the submit failed, with the label of the link you came from, without identifying you",
+                  "Find where the page is unclear and improve it"
                 ]
               ]
             },
@@ -2090,6 +2095,11 @@
     "title": "A one-minute check-in",
     "subtitle": "Mark 3 scores and get an instant reflection on how you are doing",
     "submitButton": "Show my chart",
+    "chooseHint": "Choose your mood and pain to see the graph",
+    "sample": {
+      "label": "Sample",
+      "insight": "Trend found: on days with a short walk, evening pain dropped by 2 points."
+    },
     "starting": "Getting things ready...",
     "startError": "We could not start your check-in. Please try again.",
     "checkInRateLimited": "You have reached today's check-in update limit. Please try again tomorrow.",
@@ -2110,7 +2120,13 @@
       "title": "Here is your first look",
       "eyebrow": "First insight",
       "today": "Today",
-      "sampleWeek": "In grey: a sample week",
+      "sampleWeek": "Dashed line: a sample week",
+      "nextWeek": {
+        "title": "What will be here in a week",
+        "trends": "A chart that finds what lowers your pain and what lifts your energy",
+        "goals": "Recovery goals in small steps",
+        "support": "A support chat and a community of people in recovery"
+      },
       "savePrompt": "Want to see your real line build up here tomorrow?",
       "insightPending": "Reading your check-in...",
       "insightEmpty": "Your insight will show up here soon.",
@@ -2141,6 +2157,14 @@
       "empty": "No data in this range yet.",
       "testNote": "Sources with \"test\" or \"check\" in the name are not counted.",
       "saveNote": "The \"Asked to save\" step counts only guests who tapped save, so it does not compare with the older numbers.",
+      "startPage": {
+        "title": "The /start page",
+        "note": "Each page load is counted once per step, with or without a referral link. Counting starts with this update.",
+        "formShown": "Form shown",
+        "sliderMoved": "Moved a slider",
+        "submitted": "Pressed \"Show my chart\"",
+        "submitFailed": "Submit failed"
+      },
       "steps": {
         "visited": "Opened the link",
         "guest": "Started a guest session",

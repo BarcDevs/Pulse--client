@@ -90,9 +90,16 @@ const mockGuestApi = async (
     })
 }
 
+// Submit stays off until the guest picks both scores the server requires
+const chooseMoodAndPain = async (page: Page) => {
+    for (const index of [0, 1]) {
+        await page.getByRole('slider').nth(index).focus()
+        await page.keyboard.press('ArrowRight')
+    }
+}
+
 const fillAndSubmitCheckIn = async (page: Page) => {
-    await page.getByRole('slider').first().focus()
-    await page.keyboard.press('ArrowRight')
+    await chooseMoodAndPain(page)
     await page.getByTestId('guest-check-in-submit').click()
 }
 
@@ -109,6 +116,17 @@ test.describe('Guest mode', () => {
 
         await expect(page.getByTestId('guest-check-in-submit')).toBeVisible()
         await expect(page.getByRole('slider').first()).toBeVisible()
+    })
+
+    test('the sample block leaves the first slider in view on a small phone', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.setViewportSize({ width: 390, height: 664 })
+        await page.goto('/start')
+
+        const block = await page.getByTestId('guest-sample-block').boundingBox()
+
+        expect(block?.height).toBeLessThanOrEqual(160)
+        await expect(page.getByRole('slider').first()).toBeInViewport({ ratio: 1 })
     })
 
     test('both guest screens say guest mode, the check-in links to login', async ({ page }) => {
@@ -136,10 +154,11 @@ test.describe('Guest mode', () => {
 
         const request = page.waitForRequest((r) =>
             r.method() === 'POST' && /\/check-in$/.test(r.url()))
+        await chooseMoodAndPain(page)
         await page.getByTestId('guest-check-in-submit').click()
 
         expect((await request).postDataJSON().energyLevel).toBe(6)
-        await expect(page.getByTestId('guest-sample-week')).toHaveCount(3)
+        await expect(page.getByTestId('guest-sample-week').locator('polyline')).toHaveCount(3)
     })
 
     test('a failed start shows a retry that opens the check-in', async ({ page }) => {

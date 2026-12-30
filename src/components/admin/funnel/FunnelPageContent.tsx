@@ -8,12 +8,14 @@ import { PageHeader } from '@/components/shared/PageHeader'
 import { Skeleton } from '@/components/ui/skeleton'
 
 import { useReferralFunnel } from '@/hooks/queries/useReferralFunnel'
+import { useStartFunnel } from '@/hooks/queries/useStartFunnel'
 
 import { useAuth } from '@/context/AuthContext'
 
 import { adminLocales } from '@/locales/adminLocales'
 
 import { FunnelSourceCard } from './FunnelSourceCard'
+import { StartPageFunnelCard } from './StartPageFunnelCard'
 
 const t0 = adminLocales.funnel
 
@@ -27,6 +29,7 @@ export const FunnelPageContent = () => {
         isError,
         error
     } = useReferralFunnel(isAdmin)
+    const { data: startCounts } = useStartFunnel(isAdmin)
 
     return (
         <div className={'mx-auto max-w-5xl px-4 py-10'}>
@@ -40,6 +43,11 @@ export const FunnelPageContent = () => {
             )}
             {isAdmin && isLoading && <Skeleton className={'h-64 w-full'}/>}
             {isAdmin && isError && <ErrorDisplay error={error}/>}
+            {isAdmin && startCounts && (
+                <div className={'mb-6'}>
+                    <StartPageFunnelCard counts={startCounts}/>
+                </div>
+            )}
             {isAdmin && data && data.length === 0 && (
                 <EmptyState message={t(t0.empty)}/>
             )}

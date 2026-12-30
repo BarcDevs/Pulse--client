@@ -45,6 +45,8 @@ Any link can carry `?ref=<source>`, `utm_source` and `utm_campaign`, each option
 
 Two more funnel steps are reported with `useRecordReferralEvent` (`POST /referral/events`, once per page load (the server keeps the first time), failures ignored): `saveDialog` when `SaveProgressDialog` opens and `dashboard` when `DashboardPageContent` mounts. The server keeps the first time and ignores users with no referral.
 
+The guest page `/start` also reports four anonymous steps through the same call (`useStartFunnelEvents`): `formShown`, `sliderMoved` (first slider move), `submitted` and `submitFailed`, each once per page load. They are counted for every guest, with or without a referral link, and `/admin/funnel` shows their totals in a card (`GET /referral/start-funnel`). A reload counts again, so these are page loads, not unique people.
+
 **What's new popup**
 After each release with changes users can see, a small popup (`WhatsNewDialog`, mounted in the root layout) lists them once. `useWhatsNew` calls `GET /changelog/unseen?clientVersion=<build>` once per session, after the terms popup is done; the build version comes from `package.json` through `next.config.ts` (`env.APP_VERSION`, read in `config.appVersion`), so the server never shows an entry for a client that is not live yet. Several missed versions show together, newest first (at most 5). Closing posts the newest shown version to `POST /changelog/seen`; a failed save only means the popup shows again next visit. Each item comes in Hebrew and English and the popup shows the app's language. New accounts never see entries published before they signed up. The entries are written in the server repo (`src/constants/changelogEntries.ts`), after this repo's `feat` commit bumps the version.
 
@@ -194,13 +196,15 @@ Pulse supports two authentication methods:
 
 **Guest mode (`/start`)**
 - Public entry for the launch link: the visitor does a first check-in with no sign-up, sees the chart and AI insight on `/start/result`, and is only then asked to save
+- No score is filled in for the guest: sliders show `?` and the submit button stays off until mood and pain are chosen (the server requires both). Energy is optional and is not sent unless chosen
 - `POST /auth/guest` (no body, no CSRF) creates a server-side guest account and sets the normal session cookies. It is idempotent per cookie (201 new, 200 existing) and answers 409 when a real account is signed in, which redirects to the dashboard
 - A guest can only use check-in, stats, insights, `/auth/me`, `/auth/refresh` and `/auth/logout`. Any other route answers 403, and the client treats a 403 as "show the save prompt"
 - A guest is capped at 3 check-ins: `POST /check-in` answers 403 once the cap is reached, which also opens the save prompt
 - `POST /auth/guest/upgrade` with `{ email, password }` (CSRF header required) converts the same user row, so check-ins are kept, and re-issues the session cookies. The user lands on the dashboard like a fresh signup, with the email still unverified. 409 means the email is taken
 - `User.isGuest` tells the client which state it is in. Unconverted guests are deleted by the server once they are older than the token lifetime plus a day (8 days in production), so do not rely on a guest lasting longer
+- Above the check-in form, `GuestSampleBlock` shows a small labelled sample week (mood and pain, fixed values in `src/constants/guestChart.ts`, never user data) and one insight line, under 160px so the first slider stays on screen on a phone
 - Guest screens have their own components: a check-in field or chart added for signed-in users must be added here too
-- The result screen draws today's single point with a greyed, labelled sample week behind it (`GuestSampleWeek`, fixed offsets in `src/constants/guestChart.ts`, never user data) and one save button in a sticky bar. The save dialog never opens by itself: only that button, or the check-in cap, opens it. The check-in screen keeps the login link under the submit button
+- The result screen draws one chart with today's mood, pain and energy points, each followed by a dashed, labelled sample week (`GuestSampleWeek`, fixed offsets in `src/constants/guestChart.ts`, never user data), then `GuestNextWeek` (three lines on what an account adds, with a labelled sample insight) and one save button in a sticky bar. The save dialog never opens by itself: only that button, or the check-in cap, opens it. The check-in screen keeps the login link under the submit button
 - Code: `src/hooks/useGuestSession.ts`, `src/components/start/`, `createGuest` and `upgradeGuest` in `src/api/auth.ts`
 
 Both methods use the same session system:

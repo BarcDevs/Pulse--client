@@ -6,6 +6,14 @@ export const adminLocales = {
         empty: 'admin.funnel.empty',
         testNote: 'admin.funnel.testNote',
         saveNote: 'admin.funnel.saveNote',
+        startPage: {
+            title: 'admin.funnel.startPage.title',
+            note: 'admin.funnel.startPage.note',
+            formShown: 'admin.funnel.startPage.formShown',
+            sliderMoved: 'admin.funnel.startPage.sliderMoved',
+            submitted: 'admin.funnel.startPage.submitted',
+            submitFailed: 'admin.funnel.startPage.submitFailed'
+        },
         steps: {
             visited: 'admin.funnel.steps.visited',
             guest: 'admin.funnel.steps.guest',
