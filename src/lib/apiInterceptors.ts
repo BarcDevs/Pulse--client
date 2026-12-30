@@ -85,8 +85,11 @@ export const handleResponseError = async (
     if (authState.isShuttingDown)
         return Promise.reject(error)
 
-    if (isTermsRequiredError(error))
+    // The notice with the link says it, so no second generic error
+    if (isTermsRequiredError(error)) {
+        (error as SilentableError).silent = true
         authState.onTermsRequired?.()
+    }
 
     const originalRequest =
         error.config as

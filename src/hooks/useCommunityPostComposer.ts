@@ -13,6 +13,7 @@ import { useCreatePostMutation } from '@/hooks/mutations/useCreatePostMutation'
 import { useAuthExpiredToast } from '@/hooks/useAuthExpiredToast'
 
 import { buildTempPost } from '@/lib/community/buildTempPost'
+import { isTermsRequiredError } from '@/lib/errors'
 
 import {
     clearDraft,
@@ -101,6 +102,17 @@ export const useCommunityPostComposer = () => {
                 )
                 showAuthExpiredWithDraft()
                 return
+            }
+            // Refused for the terms: reopen with the text and rethrow, so the
+            // form does not reset. The global notice says why.
+            if (isTermsRequiredError(error)) {
+                saveDraft(
+                    DRAFT_KEYS.newPost(user?.id),
+                    'newPost',
+                    data
+                )
+                setIsNewPostOpen(true)
+                throw error
             }
             toast.error(
                 t(communityLocales.toasts.postPublishFailed),

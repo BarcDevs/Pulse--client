@@ -5,7 +5,6 @@ import {
     useState
 } from 'react'
 
-import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
 import { toast } from 'sonner'
@@ -13,13 +12,10 @@ import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ConsentCheckbox } from '@/components/auth/ConsentCheckbox'
-import { TermsRequiredBanner } from '@/components/auth/TermsRequiredBanner'
-import { DeactivateSection } from '@/components/settings/sections/DeactivateSection'
 import { BaseDialog } from '@/components/shared/BaseDialog'
 import { Button } from '@/components/shared/buttons/Button'
 import { TextButton } from '@/components/shared/buttons/TextButton'
 
-import { useLogout } from '@/hooks/mutations/useLogout'
 import {
     TERMS_REQUIRED_TOAST_ID,
     useTermsRequiredNotice
@@ -29,46 +25,30 @@ import {
     CONSENT_RECORDED_SINCE,
     LEGAL_VERSIONS
 } from '@/constants/legal'
-import { ROUTES } from '@/constants/routes'
 
 import { useAuth } from '@/context/AuthContext'
 
 import { acceptTerms } from '@/api/auth'
 import { authLocales } from '@/locales/authLocales'
 
-const LEGAL_PATHS = [
-    ROUTES.PRIVACY,
-    ROUTES.TERMS,
-    ROUTES.ACCESSIBILITY
-]
-
-// Accounts made before consent was recorded, and Google sign-ups from the
-// login page, must accept before they go on. The legal pages stay readable
+// Accounts that have not accepted can look around. This opens from the link in
+// the notice shown when one of their actions is refused, and can be closed
 export const TermsAcceptanceDialog = () => {
     const t = useTranslations()
-    const pathname = usePathname()
     const { user, setUser } = useAuth()
-    const { actions } = useLogout()
     const [termsChecked, setTermsChecked] = useState(false)
     const [remindersChecked, setRemindersChecked] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
     const [failed, setFailed] = useState(false)
 
     const queryClient = useQueryClient()
-    // A legal page whose reader asked for the popup anyway
-    const [openedOnPath, setOpenedOnPath] = useState<string | null>(null)
-    const openPopup = useCallback(
-        () => setOpenedOnPath(pathname),
-        [pathname]
-    )
+    const [isRequested, setIsRequested] = useState(false)
+    const openPopup = useCallback(() => setIsRequested(true), [])
     useTermsRequiredNotice(openPopup)
 
-    const isRequired = Boolean(user?.needsTermsAcceptance)
+    const isOpen = isRequested
+        && Boolean(user?.needsTermsAcceptance)
         && !user?.isGuest
-    const isOnLegalPage =
-        LEGAL_PATHS.some((path) => pathname.startsWith(path))
-    const isOpen = isRequired
-        && (!isOnLegalPage || openedOnPath === pathname)
 
     const isOlderAccount = Boolean(user)
         && new Date(user!.createdAt) < new Date(CONSENT_RECORDED_SINCE)
@@ -92,13 +72,10 @@ export const TermsAcceptanceDialog = () => {
         setIsSaving(false)
     }
 
-    if (isRequired && !isOpen)
-        return <TermsRequiredBanner onOpenAction={openPopup}/>
-
     return (
         <BaseDialog
             open={isOpen}
-            onOpenChangeAction={() => undefined}
+            onOpenChangeAction={setIsRequested}
             title={t(authLocales.termsGate.title)}
             description={t(isOlderAccount
                 ? authLocales.termsGate.updatedDescription
@@ -141,12 +118,11 @@ export const TermsAcceptanceDialog = () => {
             <TextButton
                 type={'button'}
                 tone={'muted'}
-                onClick={() => actions.logout()}
+                onClick={() => setIsRequested(false)}
                 className={'min-h-11 w-full'}
             >
-                {t(authLocales.termsGate.logout)}
+                {t(authLocales.termsGate.close)}
             </TextButton>
-            {isRequired && <DeactivateSection/>}
         </BaseDialog>
     )
 }

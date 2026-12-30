@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { toast } from 'sonner'
 import {
     beforeEach,
@@ -23,20 +24,14 @@ import { LEGAL_VERSIONS } from '@/constants/legal'
 
 import { acceptTerms } from '@/api/auth'
 
-const mockLogout = vi.fn()
 const mockSetUser = vi.fn()
 let mockUser: Record<string, unknown> | null = null
-let mockPathname = '/dashboard'
 
 vi.mock('next-intl', () => ({
     useTranslations: () => Object.assign(
         (key: string) => key,
         { raw: (key: string) => key }
     )
-}))
-
-vi.mock('next/navigation', () => ({
-    usePathname: () => mockPathname
 }))
 
 vi.mock('@/context/AuthContext', () => ({
@@ -46,21 +41,11 @@ vi.mock('@/context/AuthContext', () => ({
     })
 }))
 
-vi.mock('@/hooks/mutations/useLogout', () => ({
-    useLogout: () => ({
-        actions: { logout: mockLogout }
-    })
-}))
-
 const mockInvalidate = vi.fn()
 const mockQueryClient = { invalidateQueries: mockInvalidate }
 
 vi.mock('@tanstack/react-query', () => ({
     useQueryClient: () => mockQueryClient
-}))
-
-vi.mock('@/components/settings/sections/DeactivateSection', () => ({
-    DeactivateSection: () => <div data-testid={'delete-account'}/>
 }))
 
 vi.mock('@/lib/auth', () => ({
@@ -75,10 +60,17 @@ vi.mock('@/api/auth', () => ({
     acceptTerms: vi.fn()
 }))
 
+const renderOpen = () => {
+    render(<TermsAcceptanceDialog/>)
+    act(() => authState.onTermsRequired?.())
+    const [, options] = vi.mocked(toast.error).mock.calls.at(-1)!
+    render(<>{options?.description as ReactNode}</>)
+    fireEvent.click(screen.getByText('auth.termsGate.open'))
+}
+
 describe('TermsAcceptanceDialog', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        mockPathname = '/dashboard'
         mockUser = {
             id: 'u1',
             isGuest: false,
@@ -106,9 +98,7 @@ describe('TermsAcceptanceDialog', () => {
         expect(screen.queryByTestId('terms-gate-accept')).toBeNull()
     })
 
-    it('stays closed on the legal pages so they can be read', () => {
-        mockPathname = '/privacy'
-
+    it('stays closed until asked for, so the app can be browsed', () => {
         render(<TermsAcceptanceDialog/>)
 
         expect(screen.queryByTestId('terms-gate-accept')).toBeNull()
@@ -124,13 +114,13 @@ describe('TermsAcceptanceDialog', () => {
             createdAt
         }
 
-        render(<TermsAcceptanceDialog/>)
+        renderOpen()
 
         expect(screen.getByText(`auth.termsGate.${key}`)).toBeTruthy()
     })
 
     it('blocks the accept button until the terms box is ticked', () => {
-        render(<TermsAcceptanceDialog/>)
+        renderOpen()
 
         const accept = screen.getByTestId('terms-gate-accept')
         expect(accept.hasAttribute('disabled')).toBe(true)
@@ -146,7 +136,7 @@ describe('TermsAcceptanceDialog', () => {
             _csrf: 'x'
         } as never)
 
-        render(<TermsAcceptanceDialog/>)
+        renderOpen()
         fireEvent.click(screen.getByTestId('terms-gate-terms'))
         fireEvent.click(screen.getByTestId('terms-gate-reminders'))
         fireEvent.click(screen.getByTestId('terms-gate-accept'))
@@ -166,7 +156,7 @@ describe('TermsAcceptanceDialog', () => {
             _csrf: 'x'
         } as never)
 
-        render(<TermsAcceptanceDialog/>)
+        renderOpen()
         fireEvent.click(screen.getByTestId('terms-gate-terms'))
         fireEvent.click(screen.getByTestId('terms-gate-accept'))
 
@@ -178,7 +168,7 @@ describe('TermsAcceptanceDialog', () => {
     it('shows an error and keeps the dialog when saving fails', async () => {
         vi.mocked(acceptTerms).mockRejectedValueOnce(new Error('fail'))
 
-        render(<TermsAcceptanceDialog/>)
+        renderOpen()
         fireEvent.click(screen.getByTestId('terms-gate-terms'))
         fireEvent.click(screen.getByTestId('terms-gate-accept'))
 
@@ -186,40 +176,22 @@ describe('TermsAcceptanceDialog', () => {
         expect(mockSetUser).not.toHaveBeenCalled()
     })
 
-    it('logs out when the user declines', () => {
-        render(<TermsAcceptanceDialog/>)
+    it.each([
+        ['the close button', () =>
+            fireEvent.click(screen.getByText('auth.termsGate.close'))],
+        ['Escape', () =>
+            fireEvent.keyDown(document.activeElement ?? document.body, {
+                key: 'Escape'
+            })]
+    ])('can be closed with %s', (_, close) => {
+        renderOpen()
 
-        fireEvent.click(screen.getByText('auth.termsGate.logout'))
+        close()
 
-        expect(mockLogout).toHaveBeenCalled()
+        expect(screen.queryByTestId('terms-gate-accept')).toBeNull()
     })
 
-    it('cannot be escaped with Escape', () => {
-        render(<TermsAcceptanceDialog/>)
-
-        fireEvent.keyDown(document.activeElement ?? document.body, {
-            key: 'Escape'
-        })
-
-        expect(screen.getByTestId('terms-gate-accept')).toBeTruthy()
-    })
-
-    it('still lets the user delete the account', () => {
-        render(<TermsAcceptanceDialog/>)
-
-        expect(screen.getByTestId('delete-account')).toBeTruthy()
-    })
-
-    it('opens from the link on a legal page', () => {
-        mockPathname = '/privacy'
-        render(<TermsAcceptanceDialog/>)
-
-        fireEvent.click(screen.getByText('auth.termsGate.open'))
-
-        expect(screen.getByTestId('terms-gate-accept')).toBeTruthy()
-    })
-
-    it('tells a tab that thought it had accepted, with a way to the popup', () => {
+    it('refreshes a tab that thought it had accepted', () => {
         mockUser = { id: 'u1', needsTermsAcceptance: false }
         render(<TermsAcceptanceDialog/>)
 
@@ -232,13 +204,5 @@ describe('TermsAcceptanceDialog', () => {
             'auth.termsGate.required',
             expect.objectContaining({ id: 'terms-required' })
         )
-    })
-
-    it('adds no notice while the popup is already open', () => {
-        render(<TermsAcceptanceDialog/>)
-
-        act(() => authState.onTermsRequired?.())
-
-        expect(toast.error).not.toHaveBeenCalled()
     })
 })

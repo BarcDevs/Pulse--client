@@ -44,7 +44,6 @@
       "loginText": "Already have an account?",
       "loginLink": "Sign in",
       "passwordDescription": "At least 8 characters, with an uppercase letter, a lowercase letter and a number",
-      "legalNotice": "Read the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>",
       "acceptTerms": "I accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>, and I consent to processing of my recovery data, including health information, also by AI providers",
       "acceptReminderEmails": "I agree to receive reminder emails from Pulse, such as a check-in reminder. I can unsubscribe at any time with the link in the email"
     },
@@ -56,7 +55,7 @@
       "newAccountDescription": "Before you continue, you need to accept the terms and the privacy policy.",
       "accept": "Accept and continue",
       "accepting": "Saving...",
-      "logout": "Log out",
+      "close": "Not now",
       "failed": "We could not save your acceptance. Please try again."
     },
     "unsubscribe": {
