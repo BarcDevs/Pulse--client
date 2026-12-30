@@ -1,6 +1,16 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+    afterEach,
+    describe,
+    expect,
+    it,
+    vi
+} from 'vitest'
 
-import { cleanup, render, screen } from '@testing-library/react'
+import {
+    cleanup,
+    render,
+    screen
+} from '@testing-library/react'
 
 import { MAIN_CONTENT_ID } from '@/constants/accessibility'
 
