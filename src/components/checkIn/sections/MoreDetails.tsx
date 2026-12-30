@@ -13,16 +13,12 @@ import { cn } from '@/lib/utils'
 
 import { checkInLocales } from '@/locales/checkInLocales'
 
-type CheckInMoreDetailsProps = ContextProps & {
-    defaultOpen: boolean
-}
-
+// The optional fields, always folded until asked for, also when already saved
 export const CheckInMoreDetails = ({
-    defaultOpen,
     children
-}: CheckInMoreDetailsProps) => {
+}: ContextProps) => {
     const t = useTranslations()
-    const [open, setOpen] = useState(defaultOpen)
+    const [open, setOpen] = useState(false)
 
     return (
         <div>

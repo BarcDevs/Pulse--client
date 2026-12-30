@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import { CheckInForm } from '@/components/checkIn/forms/CheckInForm'
+import { TodayCheckInForm } from '@/components/checkIn/forms/TodayCheckInForm'
 
 import { useCheckIn } from '@/context/CheckInContext'
 
@@ -31,7 +31,7 @@ const CheckInPage = () => {
                             {t(checkInLocales.submittedFeedback)}
                         </p>
                     )
-                    : <CheckInForm/>
+                    : <TodayCheckInForm/>
                 }
             </div>
         </div>

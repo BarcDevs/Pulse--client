@@ -11,8 +11,8 @@ vi.mock('next-intl', () => ({
 vi.mock('@/context/CheckInContext', () => ({
     useCheckIn: () => ({ isSubmitted: false })
 }))
-vi.mock('@/components/checkIn/forms/CheckInForm', () => ({
-    CheckInForm: () => <form aria-label={'check-in'}/>
+vi.mock('@/components/checkIn/forms/TodayCheckInForm', () => ({
+    TodayCheckInForm: () => <form aria-label={'check-in'}/>
 }))
 vi.mock('@/components/checkIn/sections/Quote', () => ({
     CheckInQuote: () => <blockquote>quote</blockquote>

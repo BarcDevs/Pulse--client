@@ -11,12 +11,14 @@ import { checkInLocales } from '@/locales/checkInLocales'
 import { GuestSlider } from './GuestSlider'
 
 type GuestScoreSlidersProps = {
+    fields: ScoreField[]
     scores: Record<ScoreField, number | null>
     disabled: boolean
     onChange: (field: ScoreField, value: number) => void
 }
 
 export const GuestScoreSliders = ({
+    fields,
     scores,
     disabled,
     onChange
@@ -46,7 +48,13 @@ export const GuestScoreSliders = ({
             : [])
     ]
 
-    return sliders.map(({ field, locale, color }) => (
+    const shown = sliders.filter(slider => fields.includes(slider.field))
+
+    return shown.map(({
+        field,
+        locale,
+        color
+    }) => (
         <GuestSlider
             key={field}
             label={t(locale.label)}

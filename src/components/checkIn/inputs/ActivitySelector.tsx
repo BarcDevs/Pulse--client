@@ -96,7 +96,7 @@ export const CheckInActivities = ({
                         <p className={'mb-2 text-xs text-muted-foreground'}>
                             {t(checkInLocales.activities.suggestedLabel)}
                         </p>
-                        <div className={'flex--wrap gap-2'}>
+                        <div className={'flex flex-wrap gap-2'}>
                             {suggestedActivities.map(
                                 (activity) => (
                                     <ActivityToggleButton
@@ -116,7 +116,7 @@ export const CheckInActivities = ({
                     <p className={'mb-2 text-xs text-muted-foreground'}>
                         {t(checkInLocales.activities.allLabel)}
                     </p>
-                    <div className={'flex--wrap gap-2'}>
+                    <div className={'flex flex-wrap gap-2'}>
                         {otherActivities.map(
                             (activity) => (
                                 <ActivityToggleButton

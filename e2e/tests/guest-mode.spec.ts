@@ -148,6 +148,7 @@ test.describe('Guest mode', () => {
         await mockGuestApi(page)
         await page.goto('/start')
 
+        await page.getByRole('button', { name: /להוסיף פרטים|Add more/ }).click()
         await expect(page.getByRole('slider')).toHaveCount(3)
         await page.getByRole('slider').nth(2).focus()
         await page.keyboard.press('ArrowRight')
