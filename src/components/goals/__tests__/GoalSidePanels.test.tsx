@@ -136,7 +136,7 @@ describe('paused goal card', () => {
 
     // Known bug: the date is always formatted in English. Turn into a plain
     // `it` when fixed
-    it.fails('writes the date in the reader language', () => {
+    it('writes the date in the reader language', () => {
         state.locale = 'he-IL'
 
         render(

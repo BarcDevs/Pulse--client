@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 import {
     Goal,
@@ -24,13 +24,14 @@ export const GoalCardStatusFooter = ({
     tokens
 }: GoalCardStatusFooterProps) => {
     const t = useTranslations()
+    const locale = useLocale()
     const {
         total,
         pct,
         completedCount
     } = getGoalMilestoneStats(goal)
     const date = new Date(goal.updatedAt).toLocaleDateString(
-        'en-US', {
+        locale, {
             month: 'short',
             day: 'numeric'
         })

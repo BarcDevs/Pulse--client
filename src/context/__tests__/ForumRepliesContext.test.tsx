@@ -176,6 +176,17 @@ describe('editing a reply', () => {
         expect(bodies(result)).toEqual(['mine', 'second'])
     })
 
+    it('shows a later server change after the edit was saved', async () => {
+        mutations.update.mockResolvedValue({})
+        const { result, rerender } = render()
+        await act(() => result.current.updateReply('r1', form))
+
+        query.data = { pages: [[{ ...first, body: 'moderated' }, second]] }
+        rerender()
+
+        expect(bodies(result)).toEqual(['moderated', 'second'])
+    })
+
     it('restores the old text when saving fails', async () => {
         mutations.update.mockRejectedValue(new Error('boom'))
         const { result } = render()

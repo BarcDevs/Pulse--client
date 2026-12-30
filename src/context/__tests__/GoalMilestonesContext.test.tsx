@@ -147,7 +147,7 @@ describe('GoalMilestonesProvider', () => {
     // Known bug: the temp id counter is advanced both by the add handler and by
     // the optimistic reducer, so the server milestone never replaces the
     // placeholder. Turn into a plain `it` when fixed
-    it.fails('swaps the placeholder for the saved milestone while another add is pending', async () => {
+    it('swaps the placeholder for the saved milestone while another add is pending', async () => {
         const first = createDeferred<object>()
         // Never settles, so this test stays last in the file
         create
