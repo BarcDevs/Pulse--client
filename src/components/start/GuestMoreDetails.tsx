@@ -4,12 +4,13 @@ import { CheckInActivities } from '@/components/checkIn/inputs/ActivitySelector'
 import { CheckInMoreDetails } from '@/components/checkIn/sections/MoreDetails'
 import { Card } from '@/components/shared/cards/Card'
 
-import type { ScoreField } from '@/hooks/useChosenScores'
-
 import type { CheckInSchema } from '@/validations/forms/checkInSchema'
 
 import { GuestJournalField } from './GuestJournalField'
-import { GuestScoreSliders } from './GuestScoreSliders'
+import {
+    GuestScoreSliders,
+    type ScoreField
+} from './GuestScoreSliders'
 
 type GuestMoreDetailsProps = {
     form: UseFormReturn<CheckInSchema>

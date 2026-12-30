@@ -12,10 +12,6 @@ import { Button } from '@/components/shared/buttons/Button'
 import { Card } from '@/components/shared/cards/Card'
 
 import { useCheckInForm } from '@/hooks/forms/useCheckInForm'
-import {
-    type ScoreField,
-    useChosenScores
-} from '@/hooks/useChosenScores'
 import { useStartFunnelEvents } from '@/hooks/useStartFunnelEvents'
 
 import {
@@ -33,7 +29,10 @@ import type { CheckInSchema } from '@/validations/forms/checkInSchema'
 
 import { GuestLoginPrompt } from './GuestLoginPrompt'
 import { GuestMoreDetails } from './GuestMoreDetails'
-import { GuestScoreSliders } from './GuestScoreSliders'
+import {
+    GuestScoreSliders,
+    type ScoreField
+} from './GuestScoreSliders'
 
 type GuestCheckInFormProps = {
     onLimitReachedAction: () => void
@@ -49,21 +48,18 @@ export const GuestCheckInForm = ({
         latestCheckIn: null,
         stats: null
     })
-    const {
-        isReady,
-        choose,
-        getScore
-    } = useChosenScores()
     const isBusy = form.formState.isSubmitting
     const [mood, pain, energy] = form.watch([
         'moodScore',
         'painLevel',
         'energyLevel'
     ])
+    // The server requires these two, so submit waits for both
+    const isReady = mood !== undefined && pain !== undefined
     const scores = {
-        moodScore: getScore('moodScore', mood),
-        painLevel: getScore('painLevel', pain),
-        energyLevel: getScore('energyLevel', energy)
+        moodScore: mood ?? null,
+        painLevel: pain ?? null,
+        energyLevel: energy ?? null
     }
     const {
         markSliderMoved,
@@ -76,17 +72,13 @@ export const GuestCheckInForm = ({
         value: number
     ) => {
         markSliderMoved()
-        choose(field)
         form.setValue(field, value)
     }
 
     const submit = async (data: CheckInSchema) => {
         markSubmitted()
         try {
-            await handleCheckInSubmit({
-                ...data,
-                energyLevel: getScore('energyLevel', data.energyLevel) ?? undefined
-            })
+            await handleCheckInSubmit(data)
             // A second check-in in the same visit must not show the first one
             await queryClient.invalidateQueries({
                 queryKey: checkInQueryKeys.all

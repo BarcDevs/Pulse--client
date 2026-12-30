@@ -1,7 +1,5 @@
 import { useTranslations } from 'next-intl'
 
-import type { ScoreField } from '@/hooks/useChosenScores'
-
 import { wellnessColors } from '@/lib/wellnessColors'
 
 import { FEATURES } from '@/config/features'
@@ -9,6 +7,8 @@ import { FEATURES } from '@/config/features'
 import { checkInLocales } from '@/locales/checkInLocales'
 
 import { GuestSlider } from './GuestSlider'
+
+export type ScoreField = 'moodScore' | 'painLevel' | 'energyLevel'
 
 type GuestScoreSlidersProps = {
     fields: ScoreField[]

@@ -91,6 +91,23 @@ describe('Guest check-in starts with nothing chosen', () => {
         expect(handleCheckInSubmit.mock.calls[0][0].energyLevel).toBeUndefined()
     })
 
+    it('takes a tap on value 1 as a choice', async () => {
+        // jsdom has no layout: give the track a width so a tap maps to a value
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+            .mockReturnValue({ left: 0, width: 90 } as DOMRect)
+        HTMLElement.prototype.setPointerCapture = () => {}
+        render(<GuestCheckInForm onLimitReachedAction={vi.fn()}/>)
+
+        const track = getSliders()[0].closest('[data-slot="slider"]')!
+        fireEvent(track, new MouseEvent('pointerdown', { bubbles: true, clientX: 0 }))
+        fireEvent.pointerUp(track)
+        move(1)
+        fireEvent.click(getButton())
+
+        await waitFor(() => expect(handleCheckInSubmit).toHaveBeenCalled())
+        expect(handleCheckInSubmit.mock.calls[0][0].moodScore).toBe(1)
+    })
+
     it('takes a tap on the resting thumb as a choice', () => {
         render((
             <GuestSlider

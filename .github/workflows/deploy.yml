@@ -87,7 +87,7 @@ jobs:
           target: runner
           push: true
           build-args: |
-            SERVER_URL=${{ vars.SERVER_URL || 'http://172.31.16.100:80' }}
+            SERVER_URL=${{ vars.SERVER_URL || 'http://server:8080' }}
             NEXT_PUBLIC_SERVER_API_VERSION=v2
             NEXT_PUBLIC_HOSTNAME=https://pulserehab.app
             NEXT_PUBLIC_SENTRY_REPLAYS_SESSION_SAMPLE_RATE=0
@@ -96,19 +96,15 @@ jobs:
             110015905368.dkr.ecr.eu-central-1.amazonaws.com/pulse-client-app:${{ env.DEPLOY_SHA }}
             110015905368.dkr.ecr.eu-central-1.amazonaws.com/pulse-client-app:latest
 
-      # Until the client moves to the app box the deploy targets the old client box.
-      # Setting the repository variable CLIENT_DEPLOY_ASG (for example pulse-server-asg)
-      # points it at that group's running instance instead, looked up at deploy time
-      # because an ASG replaces its instance and the id changes.
+      # The box is looked up at deploy time because an auto scaling group replaces
+      # its instance and the id changes.
       - name: Resolve the target instance
         id: target
         run: |
-          ASG="${{ vars.CLIENT_DEPLOY_ASG }}"
-          if [ -n "$ASG" ]; then
-            ID=$(aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names "$ASG"               --region eu-central-1               --query "AutoScalingGroups[0].Instances[?LifecycleState=='InService'].InstanceId | [0]" --output text)
-          else
-            ID=i-0d9e9912236e3851c
-          fi
+          ASG="${{ vars.CLIENT_DEPLOY_ASG || 'pulse-server-asg' }}"
+          ID=$(aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names "$ASG" \
+            --region eu-central-1 \
+            --query "AutoScalingGroups[0].Instances[?LifecycleState=='InService'].InstanceId | [0]" --output text)
           if [ -z "$ID" ] || [ "$ID" = "None" ]; then
             echo "No in-service instance found for the deploy target." >&2
             exit 1

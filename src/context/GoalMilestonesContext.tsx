@@ -38,7 +38,10 @@ type GoalMilestonesProviderProps = {
 } & ContextProps
 
 type MilestoneOptimisticAction = OptimisticActionMap<{
-    add: { data: MilestoneInput }
+    add: {
+        data: MilestoneInput
+        tempId: string
+    }
     complete: { milestoneId: string }
     replace: {
         tempId: string
@@ -60,8 +63,6 @@ export const GoalMilestonesProvider = ({
         initialMilestones,
         (state, action: MilestoneOptimisticAction) => {
             if (action.type === 'add') {
-                tempIdCounterRef.current += 1
-                const tempId = `temp-${goalId}-${tempIdCounterRef.current}`
                 const lastMilestone = state[state.length - 1]
                 const isFirstMilestone = state.length === 0
                 const isPreviousCompleted =
@@ -77,7 +78,7 @@ export const GoalMilestonesProvider = ({
                 return [
                     ...state,
                     {
-                        id: tempId,
+                        id: action.tempId,
                         goalId,
                         title: action.data.title,
                         description: action.data.description,
@@ -132,7 +133,11 @@ export const GoalMilestonesProvider = ({
         return new Promise((resolve, reject) => {
             startTransition(async () => {
                 const tempId = `temp-${goalId}-${++tempIdCounterRef.current}`
-                addOptimisticMilestone({ type: 'add', data })
+                addOptimisticMilestone({
+                    type: 'add',
+                    data,
+                    tempId
+                })
                 try {
                     const realMilestone = await goalMutations.milestone.create.mutateAsync({
                         goalId,
