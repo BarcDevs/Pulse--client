@@ -34,6 +34,7 @@ export const dashboardLocales = {
         labels: {
             mood: 'dashboard.stats.labels.mood',
             pain: 'dashboard.stats.labels.pain',
+            energy: 'dashboard.stats.labels.energy',
             streak: 'dashboard.stats.labels.streak',
             milestonesCompleted: 'dashboard.stats.labels.milestonesCompleted'
         },
@@ -50,6 +51,11 @@ export const dashboardLocales = {
                 decreasing: 'dashboard.stats.descriptions.pain.decreasing',
                 elevated: 'dashboard.stats.descriptions.pain.elevated',
                 high: 'dashboard.stats.descriptions.pain.high'
+            },
+            energy: {
+                high: 'dashboard.stats.descriptions.energy.high',
+                stable: 'dashboard.stats.descriptions.energy.stable',
+                low: 'dashboard.stats.descriptions.energy.low'
             },
             streak: {
                 newRecord: 'dashboard.stats.descriptions.streak.newRecord',

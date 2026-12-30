@@ -10,17 +10,10 @@ import { CheckIn, CheckInStats } from '@/types/checkIn'
 
 import { isTodayCheckIn } from '@/lib/checkIn/loaderHelpers'
 
-import { checkInFormSchema } from '@/config/schema/checkInForm'
-
 import {
     type CheckInSchema,
     createCheckInSchema
 } from '@/validations/forms/checkInSchema'
-
-const {
-    moodScore: moodConfig,
-    painLevel: painConfig
-} = checkInFormSchema
 
 type UseCheckInFormProps = {
     latestCheckIn: CheckIn | null
@@ -58,14 +51,19 @@ export const useCheckInForm = ({
                         latestCheckIn.moodScore,
                     painLevel:
                         latestCheckIn.painLevel,
+                    energyLevel:
+                        latestCheckIn.energyLevel ?? undefined,
                     activities:
                         latestCheckIn.activities,
                     notes:
                         latestCheckIn.notes ?? ''
                 }
+                // Scores stay unset until picked, so an untouched
+                // form never saves a number nobody chose
                 : {
-                    moodScore: initialScore ?? moodConfig.min,
-                    painLevel: initialScore ?? painConfig.min,
+                    moodScore: initialScore,
+                    painLevel: initialScore,
+                    energyLevel: initialScore,
                     activities: [],
                     notes: ''
                 }

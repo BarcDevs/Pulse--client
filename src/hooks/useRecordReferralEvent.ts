@@ -5,9 +5,10 @@ import { recordReferralEvent } from '@/api/referral'
 
 const sent = new Set<ReferralEventType>()
 
-// Tells the server once per tab session that a referred user reached a funnel
-// step. The server keeps the first time and ignores users with no referral,
-// so a failure here is never shown
+// Tells the server once per tab session that a user reached a funnel step. The
+// `/start` steps are counted anonymously for everyone; for the other steps the
+// server keeps the first time and ignores users with no referral. A failure
+// here is never shown
 export const useRecordReferralEvent = (
     type: ReferralEventType,
     isActive = true

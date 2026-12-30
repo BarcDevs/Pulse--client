@@ -12,7 +12,6 @@ import { AuthForm } from '@/components/form/AuthForm'
 import { useGetMe } from '@/hooks/queries/useGetMe'
 import { useAuthHandlers } from '@/hooks/useAuthHandlers'
 
-import { LEGAL_VERSIONS } from '@/constants/legal'
 import { ROUTES } from '@/constants/routes'
 
 import { authLocales } from '@/locales/authLocales'
@@ -24,8 +23,6 @@ const SignupPage = () => {
     const router = useRouter()
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const [termsAccepted, setTermsAccepted] = useState(false)
-    const [remindersAccepted, setRemindersAccepted] = useState(false)
 
     const { user } = useGetMe()
 
@@ -42,10 +39,7 @@ const SignupPage = () => {
             firstName: userData.firstName,
             lastName: userData.lastName,
             email: userData.email,
-            password: userData.password,
-            acceptTerms: userData.acceptTerms,
-            acceptReminderEmails: userData.acceptReminderEmails,
-            ...LEGAL_VERSIONS
+            password: userData.password
         })
         setError(err)
         setIsLoading(false)
@@ -63,15 +57,9 @@ const SignupPage = () => {
                 onSuccessAction={handleSignupSuccess}
                 isLoading={isLoading}
                 error={error}
-                onAcceptTermsChange={setTermsAccepted}
-                onAcceptRemindersChange={setRemindersAccepted}
             />
 
-            <GoogleLoginButton
-                legalVersions={LEGAL_VERSIONS}
-                acceptReminderEmails={remindersAccepted}
-                disabled={!termsAccepted}
-            />
+            <GoogleLoginButton/>
         </AuthCard>
     )
 }

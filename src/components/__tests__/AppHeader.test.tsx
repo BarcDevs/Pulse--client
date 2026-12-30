@@ -11,6 +11,7 @@ import type { Post } from '@/types/community'
 import { AppHeader } from '@/components/AppHeader'
 
 import { fetchPost } from '@/api/forum'
+import { accessibilityLocales } from '@/locales/accessibilityLocales'
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/community/post/post-1'
@@ -45,5 +46,27 @@ describe('AppHeader', () => {
         expect(screen.queryByText(post.title)).not.toBeInTheDocument()
 
         expect(await screen.findByText(post.title)).toBeInTheDocument()
+    })
+
+    // Page cards use z-10, so an equal header is painted under them when scrolling
+    it('stacks above page content', () => {
+        render(
+            <QueryClientProvider client={new QueryClient()}>
+                <AppHeader/>
+            </QueryClientProvider>
+        )
+
+        expect(screen.getByRole('banner')).toHaveClass('z-30')
+    })
+
+    it('holds the accessibility button', () => {
+        render(
+            <QueryClientProvider client={new QueryClient()}>
+                <AppHeader/>
+            </QueryClientProvider>
+        )
+
+        expect(screen.getByRole('button', { name: accessibilityLocales.menu.open }))
+            .toHaveClass('size-11')
     })
 })

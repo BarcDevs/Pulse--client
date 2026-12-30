@@ -22,9 +22,9 @@ const mockStats = (overrides: Partial<CheckInStats> = {}): CheckInStats => ({
 
 // ==================== buildStatsData ====================
 describe('buildStatsData', () => {
-    it('returns 4 items, one per STAT_LABEL', () => {
+    it('returns 5 items, one per STAT_LABEL', () => {
         const result = buildStatsData(undefined)
-        expect(result).toHaveLength(4)
+        expect(result).toHaveLength(5)
     })
 
     it('each item has the required shape fields', () => {

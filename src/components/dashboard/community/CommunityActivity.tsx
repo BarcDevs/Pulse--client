@@ -7,25 +7,33 @@ import { useTranslations } from 'next-intl'
 
 import { useQuery } from '@tanstack/react-query'
 
-import { EmptyState } from '@/components/shared/EmptyState'
 import { ErrorStateCard } from '@/components/shared/ErrorStateCard'
 
+import { useCheckIns } from '@/hooks/queries/useCheckIns'
 import { useDateLocale } from '@/hooks/ui/useDateLocale'
 
-import { cn } from '@/lib/utils'
+import { cn, shuffle } from '@/lib/utils'
 
-import { mapActivityItems } from '@/utils/community'
+import {
+    mapActivityItems,
+    mapPostsToActivity
+} from '@/utils/community'
 
 import { ROUTES } from '@/constants/routes'
 import { secondInMs } from '@/constants/time'
 
-import { fetchCommunityRecommendations } from '@/api/forum'
+import {
+    fetchCommunityRecommendations,
+    fetchPosts
+} from '@/api/forum'
 import { communityLocales } from '@/locales/communityLocales'
 
 import { CommunityActivityItem } from './CommunityActivityItem'
 import { CommunityActivitySkeletons } from './CommunityActivitySkeletons'
 
 const maxPollAttempts = 5
+// How many recent posts the random fallback picks from
+const fallbackPoolSize = 20
 
 type CommunityActivityProps = {
     fullHeight?: boolean
@@ -37,6 +45,7 @@ export const CommunityActivity = ({
     const t = useTranslations()
     const dateLocale = useDateLocale()
     const attemptsRef = useRef(0)
+    const { data: checkIns } = useCheckIns(1)
 
     const {
         data,
@@ -58,15 +67,44 @@ export const CommunityActivity = ({
                 ? 30 * secondInMs : false
     })
 
-    const isProcessing = data?.status === 'processing'
-    const pollTimedOut = data?.status === 'timedOut'
+    // With no check-in the server never gets past 'processing'
+    const hasNoCheckIns = checkIns?.length === 0
+    const isProcessing = data?.status === 'processing' && !hasNoCheckIns
     const limit = fullHeight ? 5 : 3
+    const recommended = data?.posts ?? []
+
+    // Random posts only before the first check-in. After one, an empty list can
+    // be the server holding posts back from a low mood, so nothing replaces it
+    const needsFallback =
+        !!data && hasNoCheckIns && recommended.length === 0
+    const { data: randomPosts } = useQuery({
+        queryKey: ['forum', 'activityFallback'],
+        queryFn: async () => {
+            const { items } = await fetchPosts({
+                filter: 'newest',
+                limit: fallbackPoolSize
+            })
+            return mapPostsToActivity(shuffle(items))
+        },
+        enabled: needsFallback,
+        // Keeps the picked posts from reshuffling on every visit
+        staleTime: Infinity
+    })
+
     const posts = mapActivityItems(
-        data?.posts || [],
+        needsFallback ? randomPosts ?? [] : recommended,
         t,
         dateLocale,
         limit
     )
+
+    // An empty card reads as a dead community, so it shows only with posts
+    if (
+        !isLoading
+        && !isProcessing
+        && !isError
+        && posts.length === 0
+    ) return null
 
     return (
         <div className={cn(
@@ -90,8 +128,6 @@ export const CommunityActivity = ({
                     <CommunityActivitySkeletons count={limit}/>
                 ) : isError ? (
                     <ErrorStateCard error={error}/>
-                ) : pollTimedOut ? (
-                    <EmptyState message={t(communityLocales.activity.empty)}/>
                 ) : (
                     <div className={'space-y-4'}>
                         {posts.map((activity) => (

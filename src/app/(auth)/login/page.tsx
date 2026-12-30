@@ -26,6 +26,8 @@ const LoginPage = () => {
     const router = useRouter()
     const searchParams = useSearchParams()
     const redirect = searchParams.get('redirect')
+    // Set by the server when Google sign-in fails after leaving the site
+    const oauthError = searchParams.get('oauthError')
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
@@ -58,7 +60,9 @@ const LoginPage = () => {
                 formType={'login'}
                 onSuccessAction={handleLoginSuccess}
                 isLoading={isLoading}
-                error={error}
+                error={error ?? (oauthError && t(
+                    authLocales.login.googleFailed
+                ))}
             />
 
             <GoogleLoginButton redirect={redirect}/>

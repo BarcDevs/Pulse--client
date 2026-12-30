@@ -22,6 +22,7 @@ const checkIn = {
     checkInDate: '2026-11-02T00:00:00.000Z',
     moodScore: 6,
     painLevel: 3,
+    energyLevel: 7,
     activities: [],
     insightsStatus: 'ready',
     insights: [{
@@ -89,10 +90,23 @@ const mockGuestApi = async (
     })
 }
 
+// Submit stays off until the guest picks both scores the server requires
+const chooseMoodAndPain = async (page: Page) => {
+    for (const index of [0, 1]) {
+        await page.getByRole('slider').nth(index).focus()
+        await page.keyboard.press('ArrowRight')
+    }
+}
+
 const fillAndSubmitCheckIn = async (page: Page) => {
-    await page.getByRole('slider').first().focus()
-    await page.keyboard.press('ArrowRight')
+    await chooseMoodAndPain(page)
     await page.getByTestId('guest-check-in-submit').click()
+}
+
+const fillSaveForm = async (page: Page, confirmation = 'Sm0keTest!x') => {
+    await page.locator('input[type="email"]').fill('me@example.com')
+    await page.locator('input[type="password"]').first().fill('Sm0keTest!x')
+    await page.locator('input[type="password"]').last().fill(confirmation)
 }
 
 test.describe('Guest mode', () => {
@@ -102,6 +116,17 @@ test.describe('Guest mode', () => {
 
         await expect(page.getByTestId('guest-check-in-submit')).toBeVisible()
         await expect(page.getByRole('slider').first()).toBeVisible()
+    })
+
+    test('the sample block leaves the first slider in view on a small phone', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.setViewportSize({ width: 390, height: 664 })
+        await page.goto('/start')
+
+        const block = await page.getByTestId('guest-sample-block').boundingBox()
+
+        expect(block?.height).toBeLessThanOrEqual(160)
+        await expect(page.getByRole('slider').first()).toBeInViewport({ ratio: 1 })
     })
 
     test('both guest screens say guest mode, the check-in links to login', async ({ page }) => {
@@ -117,6 +142,23 @@ test.describe('Guest mode', () => {
         await expect(page.getByText('Guest mode')).toBeVisible()
         await expect(page.getByTestId('guest-sample-week').first()).toBeVisible()
         await expect(page.getByTestId('guest-save-open')).toBeVisible()
+    })
+
+    test('a guest picks energy, it is sent and drawn', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/start')
+
+        await expect(page.getByRole('slider')).toHaveCount(3)
+        await page.getByRole('slider').nth(2).focus()
+        await page.keyboard.press('ArrowRight')
+
+        const request = page.waitForRequest((r) =>
+            r.method() === 'POST' && /\/check-in$/.test(r.url()))
+        await chooseMoodAndPain(page)
+        await page.getByTestId('guest-check-in-submit').click()
+
+        expect((await request).postDataJSON().energyLevel).toBe(6)
+        await expect(page.getByTestId('guest-sample-week').locator('polyline')).toHaveCount(3)
     })
 
     test('a failed start shows a retry that opens the check-in', async ({ page }) => {
@@ -148,15 +190,26 @@ test.describe('Guest mode', () => {
         await expect(page.getByText('Showing up today is the hard part.')).toBeVisible()
     })
 
+    test('a mistyped password confirmation stops the upgrade', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/start')
+        await fillAndSubmitCheckIn(page)
+        await page.getByTestId('guest-save-open').click()
+
+        await fillSaveForm(page, 'Sm0keTest!y')
+        await page.getByTestId('upgradeGuest-submit').click()
+
+        await expect(page.getByText('The passwords do not match')).toBeVisible()
+        await expect(page).toHaveURL(/\/start\/result/)
+    })
+
     test('saving with email and password upgrades and opens the dashboard', async ({ page }) => {
         await mockGuestApi(page)
         await page.goto('/start')
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)
@@ -168,9 +221,7 @@ test.describe('Guest mode', () => {
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page.getByText('This email already has an account')).toBeVisible()
@@ -183,9 +234,7 @@ test.describe('Guest mode', () => {
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
         await page.getByRole('link', { name: 'Log in' }).click()
 
@@ -203,7 +252,6 @@ test.describe('Guest mode', () => {
         await page.goto('/start')
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
-        await page.getByTestId('acceptTerms').click()
         await page.getByTestId('guest-google').click()
 
         await expect(page).toHaveURL(/\/auth\/google/)
@@ -245,13 +293,33 @@ test.describe('Guest mode', () => {
         await fillAndSubmitCheckIn(page)
         await page.getByTestId('guest-save-open').click()
 
-        await page.locator('input[type="email"]').fill('me@example.com')
-        await page.locator('input[type="password"]').fill('Sm0keTest!x')
-        await page.getByTestId('acceptTerms').click()
+        await fillSaveForm(page)
         await page.getByTestId('upgradeGuest-submit').click()
 
         await expect(page).toHaveURL(/\/dashboard/)
         await page.waitForTimeout(1500)
         await expect(page).toHaveURL(/\/dashboard/)
+    })
+
+    test('neither guest saving nor its window asks for consent', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/start')
+
+        await expect(page.getByText('Sending means you agree to the use of AI')).toBeVisible()
+
+        await fillAndSubmitCheckIn(page)
+        await page.getByTestId('guest-save-open').click()
+
+        await expect(page.getByTestId('guest-google')).toBeVisible()
+        await expect(page.getByRole('dialog').getByRole('checkbox')).toHaveCount(0)
+        await expect(page.getByTestId('guest-google')).toBeEnabled()
+    })
+
+    test('the signup form has no consent checkbox', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.goto('/signup')
+
+        await expect(page.locator('form').first()).toBeVisible()
+        await expect(page.getByRole('checkbox')).toHaveCount(0)
     })
 })

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
+import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { Badge } from '@/components/shared/badges/Badge'
 
 import { HEADER_LOGO_SRC } from '@/constants/brandAssets'
@@ -29,6 +30,7 @@ export const GuestHeader = () => {
                     {t(startLocales.guest.badge)}
                 </Badge>
             </div>
+            <AccessibilityMenu/>
         </header>
     )
 }

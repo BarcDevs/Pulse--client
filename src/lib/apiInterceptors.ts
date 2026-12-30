@@ -18,6 +18,7 @@ import {
     getCsrfToken,
     setCsrfToken
 } from '@/lib/csrf'
+import { isTermsRequiredError } from '@/lib/errors'
 
 import { ENDPOINTS } from '@/api/routes'
 
@@ -83,6 +84,12 @@ export const handleResponseError = async (
 ) => {
     if (authState.isShuttingDown)
         return Promise.reject(error)
+
+    // The notice with the link says it, so no second generic error
+    if (isTermsRequiredError(error)) {
+        (error as SilentableError).silent = true
+        authState.onTermsRequired?.()
+    }
 
     const originalRequest =
         error.config as

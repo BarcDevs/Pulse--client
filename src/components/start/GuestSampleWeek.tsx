@@ -3,8 +3,12 @@ import { SAMPLE_WEEK_OFFSETS } from '@/constants/guestChart'
 import { checkInFormSchema } from '@/config/schema/checkInForm'
 
 type GuestSampleWeekProps = {
-    value: number
-    isLowerBetter?: boolean
+    series: {
+        key: string
+        value: number
+        color: string
+        isLowerBetter?: boolean
+    }[]
 }
 
 const { min, max } = checkInFormSchema.moodScore
@@ -18,34 +22,29 @@ const getPoints = (value: number, direction: number) => SAMPLE_WEEK_OFFSETS
     })
     .join(' ')
 
+// The dashed week that starts at each of today's scores: a sample, not data
 export const GuestSampleWeek = ({
-    value,
-    isLowerBetter = false
-}: GuestSampleWeekProps) => {
-    const points = getPoints(value, isLowerBetter ? -1 : 1)
-
-    return (
-        <svg
-            aria-hidden={true}
-            viewBox={'0 0 100 100'}
-            preserveAspectRatio={'none'}
-            className={'absolute inset-y-0 start-2 end-2 h-full w-[calc(100%-1rem)] overflow-visible text-muted-foreground rtl:-scale-x-100'}
-            data-testid={'guest-sample-week'}
-        >
-            <polygon
-                points={`0,100 ${points} 100,100`}
-                fill={'currentColor'}
-                opacity={0.08}
-            />
+    series
+}: GuestSampleWeekProps) => (
+    <svg
+        aria-hidden={true}
+        viewBox={'0 0 100 100'}
+        preserveAspectRatio={'none'}
+        className={'absolute inset-y-0 start-2 end-2 h-full w-[calc(100%-1rem)] overflow-visible rtl:-scale-x-100'}
+        data-testid={'guest-sample-week'}
+    >
+        {series.map(({ key, value, color, isLowerBetter }) => (
             <polyline
-                points={points}
+                key={key}
+                points={getPoints(value, isLowerBetter ? -1 : 1)}
                 fill={'none'}
-                stroke={'currentColor'}
+                stroke={color}
                 strokeWidth={2}
+                strokeDasharray={'4 4'}
                 strokeLinejoin={'round'}
                 vectorEffect={'non-scaling-stroke'}
-                opacity={0.4}
+                opacity={0.45}
             />
-        </svg>
-    )
-}
+        ))}
+    </svg>
+)

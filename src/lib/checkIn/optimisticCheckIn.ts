@@ -92,6 +92,7 @@ export const applyOptimisticCheckIn = (
         checkInDate: todayStr,
         moodScore: data.moodScore,
         painLevel: data.painLevel,
+        energyLevel: data.energyLevel,
         activities: data.activities,
         notes: data.notes,
         createdAt: now.toISOString(),
@@ -106,7 +107,8 @@ export const applyOptimisticCheckIn = (
         ),
         originalDate: todayStr,
         mood: data.moodScore,
-        pain: data.painLevel
+        pain: data.painLevel,
+        energy: data.energyLevel ?? null
     }
 
     const applyOptimistic = () => {

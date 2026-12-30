@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { startLocales } from '@/locales/startLocales'
 
 import { GuestCheckInForm } from './GuestCheckInForm'
+import { GuestSampleBlock } from './GuestSampleBlock'
 
 type GuestCheckInContentProps = {
     onLimitReachedAction: () => void
@@ -25,6 +26,7 @@ export const GuestCheckInContent = ({
                     {t(startLocales.subtitle)}
                 </p>
             </div>
+            <GuestSampleBlock/>
             <GuestCheckInForm onLimitReachedAction={onLimitReachedAction}/>
         </>
     )

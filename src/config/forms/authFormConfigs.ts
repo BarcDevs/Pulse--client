@@ -39,9 +39,7 @@ export const createAuthFormConfigs = (
             lastName: '',
             email: '',
             password: '',
-            confirmPassword: '',
-            acceptTerms: false,
-            acceptReminderEmails: false
+            confirmPassword: ''
         }
     },
     upgradeGuest: {
@@ -49,8 +47,7 @@ export const createAuthFormConfigs = (
         defaultValues: {
             email: '',
             password: '',
-            acceptTerms: false,
-            acceptReminderEmails: false
+            confirmPassword: ''
         }
     },
     forgotPassword: {

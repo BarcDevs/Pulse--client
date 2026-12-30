@@ -5,6 +5,7 @@ type SettingToggleProps = {
     description?: string
     checked: boolean
     disabled?: boolean
+    switchClassName?: string
     onChangeAction: (checked: boolean) => void
 }
 
@@ -13,6 +14,7 @@ export const SettingToggle = ({
     description,
     checked,
     disabled,
+    switchClassName,
     onChangeAction
 }: SettingToggleProps) => (
     <div className={'flex items-center justify-between'}>
@@ -30,6 +32,7 @@ export const SettingToggle = ({
             checked={checked}
             disabled={disabled}
             onCheckedChange={onChangeAction}
+            className={switchClassName}
         />
     </div>
 )

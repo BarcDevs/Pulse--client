@@ -14,7 +14,8 @@ export const authLocales = {
         loggingInButton: 'auth.login.loggingInButton',
         signupText: 'auth.login.signupText',
         signupLink: 'auth.login.signupLink',
-        hipaaText: 'auth.login.hipaaText'
+        hipaaText: 'auth.login.hipaaText',
+        googleFailed: 'auth.login.googleFailed'
     },
     signup: {
         title: 'auth.signup.title',
@@ -37,8 +38,10 @@ export const authLocales = {
         newAccountDescription: 'auth.termsGate.newAccountDescription',
         accept: 'auth.termsGate.accept',
         accepting: 'auth.termsGate.accepting',
-        logout: 'auth.termsGate.logout',
-        failed: 'auth.termsGate.failed'
+        close: 'auth.termsGate.close',
+        failed: 'auth.termsGate.failed',
+        required: 'auth.termsGate.required',
+        open: 'auth.termsGate.open'
     },
     unsubscribe: {
         title: 'auth.unsubscribe.title',

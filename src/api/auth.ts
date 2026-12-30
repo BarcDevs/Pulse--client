@@ -36,7 +36,6 @@ export const login = async (
 }
 
 export type SignupPayload = Omit<SignupSchema, 'confirmPassword'>
-    & LegalVersionsType
 
 export const signup = async (
     userData: SignupPayload
@@ -70,12 +69,8 @@ export const createGuest = async ():
 // ask the idempotent guest endpoint for a fresh one first. A 201 there means
 // the guest cookie was gone and a new, empty guest was made, so stop instead
 // of upgrading the wrong account
-export type UpgradeGuestPayload = UpgradeGuestSchema & {
-    acceptTerms: true
-} & LegalVersionsType
-
 export const upgradeGuest = async (
-    credentials: UpgradeGuestPayload
+    { email, password }: UpgradeGuestSchema
 ): Promise<AuthResponse> => {
     if (!getCsrfToken()) {
         const guest = await postGuest()
@@ -84,7 +79,7 @@ export const upgradeGuest = async (
     }
     const res = await api.post<Response<AuthResponse>>(
         ENDPOINTS.auth.upgradeGuest,
-        credentials
+        { email, password }
     )
     return res.data.data
 }

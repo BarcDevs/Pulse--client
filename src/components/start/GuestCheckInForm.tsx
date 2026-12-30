@@ -7,12 +7,16 @@ import { Loader2 } from 'lucide-react'
 
 import { useQueryClient } from '@tanstack/react-query'
 
+import { LegalNotice } from '@/components/auth/LegalNotice'
 import { Button } from '@/components/shared/buttons/Button'
 import { Card } from '@/components/shared/cards/Card'
 
 import { useCheckInForm } from '@/hooks/forms/useCheckInForm'
-
-import { wellnessColors } from '@/lib/wellnessColors'
+import {
+    type ScoreField,
+    useChosenScores
+} from '@/hooks/useChosenScores'
+import { useStartFunnelEvents } from '@/hooks/useStartFunnelEvents'
 
 import {
     isForbiddenError,
@@ -24,15 +28,12 @@ import { ROUTES } from '@/constants/routes'
 
 import { handleCheckInSubmit } from '@/handlers/actions/checkIn'
 
-import { checkInLocales } from '@/locales/checkInLocales'
 import { startLocales } from '@/locales/startLocales'
 import type { CheckInSchema } from '@/validations/forms/checkInSchema'
 
 import { GuestJournalField } from './GuestJournalField'
 import { GuestLoginPrompt } from './GuestLoginPrompt'
-import { GuestSlider } from './GuestSlider'
-
-const GUEST_INITIAL_SCORE = 5
+import { GuestScoreSliders } from './GuestScoreSliders'
 
 type GuestCheckInFormProps = {
     onLimitReachedAction: () => void
@@ -46,25 +47,49 @@ export const GuestCheckInForm = ({
     const queryClient = useQueryClient()
     const { form } = useCheckInForm({
         latestCheckIn: null,
-        stats: null,
-        initialScore: GUEST_INITIAL_SCORE
+        stats: null
     })
+    const {
+        isReady,
+        choose,
+        getScore
+    } = useChosenScores()
     const isBusy = form.formState.isSubmitting
-    const [mood, pain, notes] = form.watch([
+    const [mood, pain, energy, notes] = form.watch([
         'moodScore',
         'painLevel',
+        'energyLevel',
         'notes'
     ])
+    const {
+        markSliderMoved,
+        markSubmitted,
+        markSubmitFailed
+    } = useStartFunnelEvents()
+
+    const setScore = (
+        field: ScoreField,
+        value: number
+    ) => {
+        markSliderMoved()
+        choose(field)
+        form.setValue(field, value)
+    }
 
     const submit = async (data: CheckInSchema) => {
+        markSubmitted()
         try {
-            await handleCheckInSubmit(data)
+            await handleCheckInSubmit({
+                ...data,
+                energyLevel: getScore('energyLevel', data.energyLevel) ?? undefined
+            })
             // A second check-in in the same visit must not show the first one
             await queryClient.invalidateQueries({
                 queryKey: checkInQueryKeys.all
             })
             router.push(ROUTES.START_RESULT)
         } catch (error) {
+            markSubmitFailed()
             if (isForbiddenError(error)) {
                 onLimitReachedAction()
                 return
@@ -88,23 +113,14 @@ export const GuestCheckInForm = ({
                 aria-busy={isBusy}
                 className={'gap-5.5 p-5 md:p-7'}
             >
-                <GuestSlider
-                    label={t(checkInLocales.mood.label)}
-                    minLabel={t(checkInLocales.mood.min)}
-                    maxLabel={t(checkInLocales.mood.max)}
-                    value={mood}
-                    color={wellnessColors.mood.primary}
+                <GuestScoreSliders
+                    scores={{
+                        moodScore: getScore('moodScore', mood),
+                        painLevel: getScore('painLevel', pain),
+                        energyLevel: getScore('energyLevel', energy)
+                    }}
                     disabled={isBusy}
-                    onChange={(value) => form.setValue('moodScore', value)}
-                />
-                <GuestSlider
-                    label={t(checkInLocales.pain.label)}
-                    minLabel={t(checkInLocales.pain.min)}
-                    maxLabel={t(checkInLocales.pain.max)}
-                    value={pain}
-                    color={wellnessColors.pain.primary}
-                    disabled={isBusy}
-                    onChange={(value) => form.setValue('painLevel', value)}
+                    onChange={setScore}
                 />
                 <GuestJournalField
                     value={notes ?? ''}
@@ -117,17 +133,27 @@ export const GuestCheckInForm = ({
                     {form.formState.errors.root.message}
                 </p>
             )}
+            {!isReady && (
+                <p
+                    id={'guest-choose-hint'}
+                    className={'text-center text-sm text-muted-foreground'}
+                >
+                    {t(startLocales.chooseHint)}
+                </p>
+            )}
             <Button
                 type={'submit'}
                 size={'lg'}
-                disabled={isBusy}
+                disabled={isBusy || !isReady}
                 aria-busy={isBusy}
+                aria-describedby={isReady ? undefined : 'guest-choose-hint'}
                 className={'w-full'}
                 data-testid={'guest-check-in-submit'}
             >
                 {isBusy && <Loader2 className={'size-4.5 animate-spin'}/>}
                 {t(startLocales.submitButton)}
             </Button>
+            <LegalNotice textKey={startLocales.aiNotice}/>
             <p className={'text-center text-xs text-muted-foreground'}>
                 {t(startLocales.footNote)}
             </p>

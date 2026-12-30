@@ -22,7 +22,10 @@ import { useUpdatePostHandler } from '@/hooks/useUpdatePostHandler'
 
 import { toRelative } from '@/lib/time'
 
-import { getAuthorDisplayName } from '@/utils/community'
+import {
+    getAuthorDisplayName,
+    isAnonymousAuthor
+} from '@/utils/community'
 import {
     DRAFT_KEYS,
     getDraft
@@ -77,7 +80,9 @@ export const PostDetailContent = () => {
     const sanitizedBody = post ? sanitizeHtml(post.body) : ''
 
     const author = post
-        ? getAuthorDisplayName(post.author, 'Unknown')
+        ? isAnonymousAuthor(post.author)
+            ? t(communityLocales.posts.anonymousUser)
+            : getAuthorDisplayName(post.author, 'Unknown')
         : ''
 
     const timeAgo = post

@@ -1,6 +1,9 @@
 import { useTranslations } from 'next-intl'
 
-import { Activity, Smile } from 'lucide-react'
+import {
+    Activity,
+    Smile
+} from 'lucide-react'
 
 import type { FormControlProps } from '@/types/forms'
 

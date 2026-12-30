@@ -12,6 +12,7 @@ export const GuestCheckInSkeletons = () => (
         <div className={'grid gap-5 rounded-2xl bg-card p-5 shadow-sm'}>
             <Skeleton className={'h-22'}/>
             <Skeleton className={'h-22'}/>
+            <Skeleton className={'h-22'}/>
             <Skeleton className={'h-12'}/>
         </div>
         <Skeleton className={'h-13 rounded-[10px]'}/>

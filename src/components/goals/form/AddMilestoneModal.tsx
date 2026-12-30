@@ -13,6 +13,8 @@ import {
     DialogTitle
 } from '@/components/ui/dialog'
 
+import { useRefuseUntilTermsAccepted } from '@/hooks/ui/useRefuseUntilTermsAccepted'
+
 import {
     GoalMilestonesContext
 } from '@/context/GoalMilestonesContext'
@@ -32,6 +34,7 @@ export const AddMilestoneModal = ({
     onOpenChangeAction
 }: AddMilestoneModalProps) => {
     const t = useTranslations()
+    const refuseUntilAccepted = useRefuseUntilTermsAccepted()
     const milestonesCtx = useContext(
         GoalMilestonesContext
     )
@@ -39,6 +42,9 @@ export const AddMilestoneModal = ({
     const handleSubmit = async (
         data: MilestoneInput
     ) => {
+        // The window stays open with what was typed
+        if (refuseUntilAccepted()) return
+
         onOpenChangeAction(false)
         await milestonesCtx
             ?.addMilestoneOptimistic(data)

@@ -27,7 +27,7 @@ has nothing that fits.
 
 | Folder | Purpose |
 |---|---|
-| `ui/` | Small shared atoms not tied to shadcn — `Icon`, `FormError`, `RetryButton` |
+| `ui/` | Small shared atoms — `Icon`, `FormError`, `RetryButton`, `AppToaster` (the app toaster, locked to the light theme) |
 | `bars/` | Progress bars (e.g. `GoalProgressBar`) |
 | `brand/` | Logo/brand marks (`Logo`) |
 | `charts/` | Chart cards, legends, tooltips, tabs, skeletons; `TrendChart` pieces (gradients, series layers, dots, no-data areas, bridge lines) |
@@ -223,6 +223,14 @@ The design system's mood slider (`docs/design/designsystem.html`): 4px track, 18
 
 ```tsx
 <Slider value={[value]} onValueChange={onChange} min={1} max={10} color={color}/>
+```
+
+### `ScoreSlider`
+
+A 1-10 score on `Slider` that can be unset: `value={null}` rests the thumb in the middle in a muted colour, and a tap or drag picks a score. Used by the signed-in `SliderCard` and the guest `GuestSlider`, so a default is never saved as an answer.
+
+```tsx
+<ScoreSlider value={score ?? null} color={color} label={label} onChange={onChange}/>
 ```
 
 ### `SearchInput`

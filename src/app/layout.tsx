@@ -8,7 +8,7 @@ import { getLocale, getMessages } from 'next-intl/server'
 
 import type { LayoutProps } from '@/types'
 
-import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
+import { AccessibilitySettingsLoader } from '@/components/accessibility/AccessibilitySettingsLoader'
 import { SkipLink } from '@/components/accessibility/SkipLink'
 import { TermsAcceptanceDialog } from '@/components/auth/TermsAcceptanceDialog'
 import { WhatsNewDialog } from '@/components/changelog/WhatsNewDialog'
@@ -16,8 +16,8 @@ import { LaunchOpenTracker } from '@/components/launch/LaunchOpenTracker'
 import { AppShell } from '@/components/layout/AppShell'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
 import { ReferralTracker } from '@/components/referral/ReferralTracker'
+import { AppToaster } from '@/components/shared/ui/AppToaster'
 import { DirectionProvider } from '@/components/ui/direction'
-import { Toaster } from '@/components/ui/sonner'
 
 import { cn } from '@/lib/utils'
 
@@ -83,10 +83,10 @@ const RootLayout = async ({
                         </AppShell>
                     </AuthProvider>
                 </QueryProvider>
-                <AccessibilityMenu/>
+                <AccessibilitySettingsLoader/>
             </NextIntlClientProvider>
         </DirectionProvider>
-        <Toaster/>
+        <AppToaster/>
         <ServiceWorkerRegister/>
         <LaunchOpenTracker/>
         <ReferralTracker/>

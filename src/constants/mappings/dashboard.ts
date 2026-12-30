@@ -2,6 +2,7 @@ import { ElementType } from 'react'
 
 import {
     Activity,
+    BatteryCharging,
     CalendarCheck,
     Flame,
     Heart,
@@ -19,12 +20,14 @@ export const observationIconMap: Record<ObservationType, ElementType> = {
     streak_consistency: Flame,
     mood_stability: Heart,
     pain_improvement: TrendingDown,
+    energy_improvement: BatteryCharging,
     better_days_pattern: Zap
 }
 
 export const dashboardStatsIconMap = {
     MOOD: Smile,
     PAIN: Activity,
+    ENERGY: Zap,
     STREAK: Flame,
     MILESTONES_COMPLETED: Trophy
 }
@@ -39,6 +42,11 @@ export const dashboardStatsStyleMap = {
         descriptionColor: 'text-warning',
         iconColor: 'text-destructive',
         iconBg: 'bg-red-50'
+    },
+    ENERGY: {
+        iconColor: 'text-cyan-600',
+        iconBg: 'bg-cyan-50',
+        descriptionColor: undefined
     },
     STREAK: {
         iconColor: 'text-warning',

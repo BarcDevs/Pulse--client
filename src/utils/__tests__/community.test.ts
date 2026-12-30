@@ -17,6 +17,7 @@ import type { CommunityActivityItem } from '@/types/community'
 import {
     getAuthorDisplayName,
     getReplyAuthorView,
+    isAnonymousAuthor,
     mapActivityItems
 } from '@/utils/community'
 
@@ -138,7 +139,7 @@ describe('getReplyAuthorView', () => {
 
         const view = getReplyAuthorView(
             { authorId: null, author: placeholder },
-            'Deleted user'
+            'Deleted user', 'Anonymous user'
         )
 
         expect(view).toEqual({
@@ -161,7 +162,7 @@ describe('getReplyAuthorView', () => {
 
         const view = getReplyAuthorView(
             { authorId: null, author: placeholder },
-            'משתמש שנמחק'
+            'משתמש שנמחק', 'משתמש אנונימי'
         )
 
         expect(view.name).toBe('משתמש שנמחק')
@@ -171,7 +172,7 @@ describe('getReplyAuthorView', () => {
     it('shows the name, initials and image of a normal author', () => {
         const view = getReplyAuthorView(
             { authorId: 'u1', author },
-            'Deleted user'
+            'Deleted user', 'Anonymous user'
         )
 
         expect(view).toEqual({
@@ -185,7 +186,7 @@ describe('getReplyAuthorView', () => {
     it('has no initials when the author was not loaded', () => {
         const view = getReplyAuthorView(
             { authorId: 'u1', author: undefined },
-            'Deleted user'
+            'Deleted user', 'Anonymous user'
         )
 
         expect(view.initials).toBeUndefined()
@@ -193,3 +194,44 @@ describe('getReplyAuthorView', () => {
     })
 })
 
+describe('anonymous author', () => {
+    const author = {
+        id: '',
+        image: null,
+        user: {
+            id: '',
+            username: 'anonymous',
+            firstName: 'Anonymous',
+            lastName: ''
+        }
+    }
+
+    it('is told apart from a real account', () => {
+        expect(isAnonymousAuthor(author)).toBe(true)
+        expect(isAnonymousAuthor({ ...author, id: 'u1' })).toBe(false)
+    })
+
+    it('shows the localized label on a reply', () => {
+        const view = getReplyAuthorView(
+            { authorId: 'anonymous-reply-1', author },
+            'Deleted user',
+            'anonymous user'
+        )
+        expect(view.name).toBe('anonymous user')
+    })
+
+    it('shows the localized label in the activity feed', () => {
+        const [item] = mapActivityItems(
+            [makeItem({
+                userId: '',
+                username: 'anonymous',
+                firstName: 'Anonymous',
+                lastName: ''
+            })],
+            t,
+            locale,
+            1
+        )
+        expect(item.user).toBe('community.posts.anonymousUser')
+    })
+})

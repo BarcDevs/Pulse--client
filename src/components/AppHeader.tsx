@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 
 import { Menu } from 'lucide-react'
 
+import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { GoalDetailBreadcrumb }
     from '@/components/goals/GoalDetailBreadcrumb'
 import { HeaderActionButton }
@@ -75,7 +76,7 @@ export const AppHeader = () => {
     ) => setSearchValue(e.target.value)
 
     return (
-        <header className={'sticky top-0 z-10 print:hidden flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border bg-surface-card px-4 py-3 md:px-6'}>
+        <header className={'sticky top-0 z-30 print:hidden flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border bg-surface-card px-4 py-3 md:px-6'}>
             <div className={'flex min-w-0 items-center gap-2'}>
                 <IconButton
                     aria-label={t(globalLocales.nav.sidebar.more)}
@@ -125,6 +126,7 @@ export const AppHeader = () => {
                     <HeaderNotificationButton/>
                 )}
                 <div className={'flex items-center'}>
+                    <AccessibilityMenu/>
                     <LanguageSwitcher/>
                     <UserMenu/>
                 </div>

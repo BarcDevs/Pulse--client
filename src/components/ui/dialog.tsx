@@ -41,6 +41,7 @@ const DialogContent = React.forwardRef<
     className,
     children,
     showCloseButton = true,
+    onInteractOutside,
     ...props
 }, ref) => (
     <DialogPortal>
@@ -52,6 +53,14 @@ const DialogContent = React.forwardRef<
                 className
             )}
             {...props}
+            onInteractOutside={(event) => {
+                // Using a toast, or a dialog stacked above (the terms
+                // popup), is not leaving this dialog
+                const target = event.target as Element | null
+                if (target?.closest('[data-sonner-toaster], [role="dialog"]'))
+                    event.preventDefault()
+                onInteractOutside?.(event)
+            }}
         >
             {children}
             {showCloseButton && (

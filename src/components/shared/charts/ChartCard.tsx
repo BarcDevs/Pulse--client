@@ -41,7 +41,7 @@ export const ChartCard = ({ title, series }: ChartCardProps) => {
     const seriesPrevious = previousPoint
         ? Object.fromEntries(series.map(s => [
             s.dataKey,
-            previousPoint[s.dataKey as keyof MoodPainSeriesPoint] as number | null
+            (previousPoint[s.dataKey as keyof MoodPainSeriesPoint] ?? null) as number | null
         ]))
         : undefined
 

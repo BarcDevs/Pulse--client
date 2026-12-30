@@ -53,7 +53,8 @@ export const fetchCheckInHistory = async (
                 originalDate:
                     checkIn.checkInDate,
                 mood: checkIn.moodScore,
-                pain: checkIn.painLevel
+                pain: checkIn.painLevel,
+                energy: checkIn.energyLevel ?? null
             }
         }
     )

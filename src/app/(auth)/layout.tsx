@@ -5,9 +5,11 @@ import { useTranslations } from 'next-intl'
 
 import { LayoutProps } from '@/types/react'
 
+import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { FooterCredit } from '@/components/shared/footer/FooterCredit'
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
 
+import { MAIN_CONTENT_ID } from '@/constants/accessibility'
 import { ROUTES } from '@/constants/routes'
 
 import { appSettings } from '@/config/appSettings'
@@ -40,10 +42,14 @@ const AuthLayout = ({ children }: LayoutProps) => {
                         {t(globalLocales.nav.about)}
                     </Link>
                     <LanguageSwitcher/>
+                    <AccessibilityMenu/>
                 </nav>
             </header>
 
-            <main className={'flex--center flex-1 p-4'}>
+            <main
+                id={MAIN_CONTENT_ID}
+                className={'flex--center flex-1 p-4'}
+            >
                 {children}
             </main>
 
