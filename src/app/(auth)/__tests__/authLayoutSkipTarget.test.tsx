@@ -1,9 +1,10 @@
-import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import AuthLayout from '@/app/(auth)/layout'
+import { cleanup, render, screen } from '@testing-library/react'
 
 import { MAIN_CONTENT_ID } from '@/constants/accessibility'
+
+import AuthLayout from '@/app/(auth)/layout'
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }))
 vi.mock('@/components/accessibility/AccessibilityMenu', () => ({ AccessibilityMenu: () => null }))
