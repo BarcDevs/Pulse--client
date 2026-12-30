@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 
 import { LayoutProps } from '@/types/react'
 
+import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { AppHeader } from '@/components/AppHeader'
 import { DashboardClientProviders } from '@/components/layout/DashboardClientProviders'
 import { MobileNavBar } from '@/components/layout/mobileNav/MobileNavBar'
@@ -35,6 +36,12 @@ export const AppShell = ({
     if (mode === 'bare') {
         return (
             <div className={'flex min-h-screen flex-col'}>
+                {/* These pages have no header of their own, except unsubscribe (auth layout) */}
+                {pathname !== ROUTES.UNSUBSCRIBE && (
+                    <header className={'flex justify-end bg-surface-page px-4 pt-2 print:hidden md:px-8'}>
+                        <AccessibilityMenu/>
+                    </header>
+                )}
                 <main
                     id={MAIN_CONTENT_ID}
                     tabIndex={-1}

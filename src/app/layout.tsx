@@ -8,7 +8,7 @@ import { getLocale, getMessages } from 'next-intl/server'
 
 import type { LayoutProps } from '@/types'
 
-import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
+import { AccessibilitySettingsLoader } from '@/components/accessibility/AccessibilitySettingsLoader'
 import { SkipLink } from '@/components/accessibility/SkipLink'
 import { TermsAcceptanceDialog } from '@/components/auth/TermsAcceptanceDialog'
 import { WhatsNewDialog } from '@/components/changelog/WhatsNewDialog'
@@ -83,7 +83,7 @@ const RootLayout = async ({
                         </AppShell>
                     </AuthProvider>
                 </QueryProvider>
-                <AccessibilityMenu/>
+                <AccessibilitySettingsLoader/>
             </NextIntlClientProvider>
         </DirectionProvider>
         <AppToaster/>
