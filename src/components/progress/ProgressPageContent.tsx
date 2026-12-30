@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
+import { CheckInQuote } from '@/components/checkIn/sections/Quote'
 import { SavingBanner } from '@/components/shared/SavingBanner'
 
 import { useCheckInStats } from '@/hooks/queries/useCheckInStats'
@@ -34,9 +35,22 @@ export const ProgressPageContent = () => {
     const router = useRouter()
     const [shareModalOpen, setShareModalOpen] = useState(false)
     const { user } = useAuth()
-    const { isPending: isCheckInPending } = useCheckIn()
+    const {
+        isPending: isCheckInPending,
+        hasSavedCheckIn
+    } = useCheckIn()
     const { data: stats } = useCheckInStats('weekly')
     const { data: goalsStats } = useRecoveryGoalsStats()
+
+    // Saving lands here scrolled past the top, with the quote under the sticky header
+    useEffect(() => {
+        if (!hasSavedCheckIn) return
+
+        // Next.js does its own scroll after this effect, so wait a frame
+        const frame = requestAnimationFrame(() => window.scrollTo({ top: 0 }))
+
+        return () => cancelAnimationFrame(frame)
+    }, [hasSavedCheckIn])
 
     const handleShareToCommunity = () => {
         if (!stats) return
@@ -74,6 +88,7 @@ export const ProgressPageContent = () => {
                 {isCheckInPending && (
                     <SavingBanner message={t(checkInLocales.submitPendingMessage)}/>
                 )}
+                {hasSavedCheckIn && <CheckInQuote/>}
                 <ProgressStatsCharts/>
                 <ProgressMilestones/>
                 {FEATURES.motivationFeedback && (

@@ -2,6 +2,11 @@ export const startLocales = {
     title: 'start.title',
     subtitle: 'start.subtitle',
     submitButton: 'start.submitButton',
+    chooseHint: 'start.chooseHint',
+    sample: {
+        label: 'start.sample.label',
+        insight: 'start.sample.insight'
+    },
     starting: 'start.starting',
     startError: 'start.startError',
     checkInRateLimited: 'start.checkInRateLimited',
@@ -23,6 +28,12 @@ export const startLocales = {
         eyebrow: 'start.result.eyebrow',
         today: 'start.result.today',
         sampleWeek: 'start.result.sampleWeek',
+        nextWeek: {
+            title: 'start.result.nextWeek.title',
+            trends: 'start.result.nextWeek.trends',
+            goals: 'start.result.nextWeek.goals',
+            support: 'start.result.nextWeek.support'
+        },
         savePrompt: 'start.result.savePrompt',
         insightPending: 'start.result.insightPending',
         insightEmpty: 'start.result.insightEmpty',

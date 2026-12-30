@@ -1,3 +1,4 @@
+import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { Logo } from '@/components/shared/brand/Logo'
 
 import { LandingMobileNav } from './LandingMobileNav'
@@ -10,8 +11,10 @@ export const LandingNav = () => (
 
         <NavLinks/>
 
-        <NavAuthLinks className={'hidden md:flex'}/>
-
-        <LandingMobileNav/>
+        <div className={'flex items-center gap-1 md:gap-3'}>
+            <NavAuthLinks className={'hidden md:flex'}/>
+            <AccessibilityMenu/>
+            <LandingMobileNav/>
+        </div>
     </header>
 )

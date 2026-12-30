@@ -27,3 +27,13 @@
 **Why over alternatives:** The timer covered the chart before an older user could read it, and "one tap" was untrue because terms must be accepted first.
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 30/12/2026 — /start funnel counts anonymous events for every guest
+
+**Decision:** The `/start` steps (formShown, sliderMoved, submitted, submitFailed) are stored as anonymous rows (type, link label, time, no user id) in `StartFunnelEvent`, sent through POST /referral/events once per page load, and shown on /admin/funnel as totals without test and check sources.
+
+**Why over alternatives:** The existing referral steps are stored on UserReferral, so they only count visitors who came through a link; every guest who reaches /start must be counted.
+
+**Rejected:** Marking steps on UserReferral (misses direct visitors); storing a user or visitor id (not needed for totals).
+
+**Source:** Session task from Bar's UX report comment, 2026-12-30; design chosen by Claude.

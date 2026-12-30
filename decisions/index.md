@@ -172,6 +172,7 @@ Auto-recorded decisions.
 | 14/12/2026 | Referral dashboard hides test and check sources |
 | 14/12/2026 | Guest screens: no banner, sample week behind today's point |
 | 14/12/2026 | Guest save dialog never opens by itself |
+| 30/12/2026 | /start funnel counts anonymous events for every guest |
 
 ## Community Tags — [[decisions/community-tags]]
 Auto-recorded decisions.
