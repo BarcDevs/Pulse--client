@@ -1,4 +1,4 @@
-import { Slider } from '@/components/shared/inputs/Slider'
+import { ScoreSlider } from '@/components/shared/inputs/ScoreSlider'
 
 import { checkInFormSchema } from '@/config/schema/checkInForm'
 
@@ -6,15 +6,13 @@ type GuestSliderProps = {
     label: string
     minLabel: string
     maxLabel: string
-    // null until the guest picks a score, so a default is never taken as their answer
     value: number | null
     color: string
     disabled: boolean
     onChange: (value: number) => void
 }
 
-const { min, max } = checkInFormSchema.moodScore
-const RESTING_SCORE = 5
+const { max } = checkInFormSchema.moodScore
 
 export const GuestSlider = ({
     label,
@@ -37,17 +35,12 @@ export const GuestSlider = ({
                 </small>
             </output>
         </div>
-        <Slider
-            value={[value ?? RESTING_SCORE]}
-            onValueChange={(values) => onChange(values[0])}
-            // A tap on the resting thumb changes no value, and still is a choice
-            onPointerUp={() => value === null && onChange(RESTING_SCORE)}
-            min={min}
-            max={max}
-            step={1}
-            color={value === null ? 'var(--muted-foreground)' : color}
+        <ScoreSlider
+            value={value}
+            color={color}
+            label={label}
             disabled={disabled}
-            aria-label={label}
+            onChange={onChange}
             className={'py-3'}
         />
         <div className={'flex justify-between text-xs text-muted-foreground'}>

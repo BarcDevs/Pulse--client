@@ -225,6 +225,14 @@ The design system's mood slider (`docs/design/designsystem.html`): 4px track, 18
 <Slider value={[value]} onValueChange={onChange} min={1} max={10} color={color}/>
 ```
 
+### `ScoreSlider`
+
+A 1-10 score on `Slider` that can be unset: `value={null}` rests the thumb in the middle in a muted colour, and a tap or drag picks a score. Used by the signed-in `SliderCard` and the guest `GuestSlider`, so a default is never saved as an answer.
+
+```tsx
+<ScoreSlider value={score ?? null} color={color} label={label} onChange={onChange}/>
+```
+
 ### `SearchInput`
 
 Search field with its leading icon, wrapping `Input`. Owns the icon size and offset and the input padding, using logical `start`/`ps` so it mirrors in RTL. `variant`: `card` (default, community search), `header` (taller, rounded-lg, focus ring, app header), `pill` (large rounded search on the support page). `className` applies to the wrapper (`flex-1`, `w-64`, `mb-7`).

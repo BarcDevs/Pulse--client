@@ -105,6 +105,7 @@ export const CheckInProvider = ({
         try {
             const checkIn = await handleCheckInSubmit(data)
             setHasSavedCheckIn(true)
+            toast.success(t(checkInLocales.savedMessage))
             if (checkIn.insightsStatus === 'pending') {
                 setPollingCheckInId(checkIn.id)
             } else {
