@@ -109,6 +109,12 @@ const authFormConfigs: AuthFormConfigs = {
                 placeholder: '••••••••',
                 required: true,
                 description: 'auth.signup.passwordDescription'
+            },
+            confirmPassword: {
+                type: 'password',
+                label: authLocales.signup.confirmPasswordLabel,
+                placeholder: '••••••••',
+                required: true
             }
         },
         buttons: {

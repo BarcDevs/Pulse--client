@@ -70,7 +70,7 @@ export const createGuest = async ():
 // the guest cookie was gone and a new, empty guest was made, so stop instead
 // of upgrading the wrong account
 export const upgradeGuest = async (
-    credentials: UpgradeGuestSchema
+    { email, password }: UpgradeGuestSchema
 ): Promise<AuthResponse> => {
     if (!getCsrfToken()) {
         const guest = await postGuest()
@@ -79,7 +79,7 @@ export const upgradeGuest = async (
     }
     const res = await api.post<Response<AuthResponse>>(
         ENDPOINTS.auth.upgradeGuest,
-        credentials
+        { email, password }
     )
     return res.data.data
 }

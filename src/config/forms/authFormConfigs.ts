@@ -46,7 +46,8 @@ export const createAuthFormConfigs = (
         schema: createUpgradeGuestSchema(t),
         defaultValues: {
             email: '',
-            password: ''
+            password: '',
+            confirmPassword: ''
         }
     },
     forgotPassword: {
