@@ -19,14 +19,12 @@ type UseCheckInFormProps = {
     latestCheckIn: CheckIn | null
     stats: CheckInStats | null
     timezone?: string
-    initialScore?: number
 }
 
 export const useCheckInForm = ({
     latestCheckIn,
     stats,
-    timezone,
-    initialScore
+    timezone
 }: UseCheckInFormProps) => {
     const t = useTranslations()
     const isTodayCheckInExists =
@@ -61,9 +59,6 @@ export const useCheckInForm = ({
                 // Scores stay unset until picked, so an untouched
                 // form never saves a number nobody chose
                 : {
-                    moodScore: initialScore,
-                    painLevel: initialScore,
-                    energyLevel: initialScore,
                     activities: [],
                     notes: ''
                 }

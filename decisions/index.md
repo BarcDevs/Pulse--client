@@ -121,7 +121,7 @@ Auto-recorded decisions.
 | 02/11/2026 | Guest onboarding: server-side guest account, email+password at save step |
 | 02/11/2026 | Guest accounts live about a week, not 30 days |
 | 30/12/2026 | Guest and signed-in check-in forms stay separate components |
-| 30/12/2026 | Clean up leftover guest check-in duplication after the release |
+| 30/12/2026 | Guest check-in cleanup does not wait for release |
 
 ## Security — [[decisions/security]]
 Auto-recorded decisions.
