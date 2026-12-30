@@ -12,6 +12,7 @@ import { Button } from '@/components/shared/buttons/Button'
 import { Card } from '@/components/shared/cards/Card'
 
 import { useCheckInForm } from '@/hooks/forms/useCheckInForm'
+import { useStartFunnelEvents } from '@/hooks/useStartFunnelEvents'
 
 import { wellnessColors } from '@/lib/wellnessColors'
 
@@ -59,8 +60,22 @@ export const GuestCheckInForm = ({
         'energyLevel',
         'notes'
     ])
+    const {
+        markSliderMoved,
+        markSubmitted,
+        markSubmitFailed
+    } = useStartFunnelEvents()
+
+    const setScore = (
+        field: 'moodScore' | 'painLevel' | 'energyLevel',
+        value: number
+    ) => {
+        markSliderMoved()
+        form.setValue(field, value)
+    }
 
     const submit = async (data: CheckInSchema) => {
+        markSubmitted()
         try {
             await handleCheckInSubmit(data)
             // A second check-in in the same visit must not show the first one
@@ -69,6 +84,7 @@ export const GuestCheckInForm = ({
             })
             router.push(ROUTES.START_RESULT)
         } catch (error) {
+            markSubmitFailed()
             if (isForbiddenError(error)) {
                 onLimitReachedAction()
                 return
@@ -99,7 +115,7 @@ export const GuestCheckInForm = ({
                     value={mood}
                     color={wellnessColors.mood.primary}
                     disabled={isBusy}
-                    onChange={(value) => form.setValue('moodScore', value)}
+                    onChange={(value) => setScore('moodScore', value)}
                 />
                 <GuestSlider
                     label={t(checkInLocales.pain.label)}
@@ -108,7 +124,7 @@ export const GuestCheckInForm = ({
                     value={pain}
                     color={wellnessColors.pain.primary}
                     disabled={isBusy}
-                    onChange={(value) => form.setValue('painLevel', value)}
+                    onChange={(value) => setScore('painLevel', value)}
                 />
                 {FEATURES.wellnessEnergy && (
                     <GuestSlider
@@ -118,7 +134,7 @@ export const GuestCheckInForm = ({
                         value={energy ?? GUEST_INITIAL_SCORE}
                         color={wellnessColors.energy.primary}
                         disabled={isBusy}
-                        onChange={(value) => form.setValue('energyLevel', value)}
+                        onChange={(value) => setScore('energyLevel', value)}
                     />
                 )}
                 <GuestJournalField

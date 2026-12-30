@@ -4,7 +4,8 @@ export const authQueryKeys = {
 }
 
 export const referralQueryKeys = {
-    funnel: ['referral', 'funnel'] as const
+    funnel: ['referral', 'funnel'] as const,
+    startFunnel: ['referral', 'start-funnel'] as const
 }
 
 export const changelogQueryKeys = {

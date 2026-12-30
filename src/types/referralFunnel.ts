@@ -1,3 +1,5 @@
+import type { StartFunnelEventType } from '@/api/referral'
+
 export type FunnelStep =
     'visited' | 'guest' | 'checkedIn' | 'saveDialog' | 'signedUp' | 'dashboard'
 
@@ -30,3 +32,5 @@ export type FunnelSource = {
     medianHoursToSignup: number | null
     referrals: FunnelReferral[]
 }
+
+export type StartFunnelCounts = Record<StartFunnelEventType, number>

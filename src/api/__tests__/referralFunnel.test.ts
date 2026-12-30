@@ -16,7 +16,10 @@ vi.mock(
 )
 
 import { api } from '@/api/index'
-import { fetchReferralFunnel } from '@/api/referral'
+import {
+    fetchReferralFunnel,
+    fetchStartFunnel
+} from '@/api/referral'
 import { ENDPOINTS } from '@/api/routes'
 
 describe('fetchReferralFunnel', () => {
@@ -34,5 +37,24 @@ describe('fetchReferralFunnel', () => {
 
         expect(api.get).toHaveBeenCalledWith(ENDPOINTS.referral.funnel)
         expect(result).toEqual(sources)
+    })
+})
+
+describe('fetchStartFunnel', () => {
+    it('calls GET on the start funnel endpoint and returns the counts', async () => {
+        const counts = {
+            formShown: 4,
+            sliderMoved: 2,
+            submitted: 1,
+            submitFailed: 0
+        }
+        vi.mocked(api.get).mockResolvedValueOnce({
+            data: { data: counts }
+        })
+
+        const result = await fetchStartFunnel()
+
+        expect(api.get).toHaveBeenCalledWith(ENDPOINTS.referral.startFunnel)
+        expect(result).toEqual(counts)
     })
 })

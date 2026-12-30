@@ -111,6 +111,17 @@ test.describe('Guest mode', () => {
         await expect(page.getByRole('slider').first()).toBeVisible()
     })
 
+    test('the sample block leaves the first slider in view on a small phone', async ({ page }) => {
+        await mockGuestApi(page)
+        await page.setViewportSize({ width: 390, height: 664 })
+        await page.goto('/start')
+
+        const block = await page.getByTestId('guest-sample-block').boundingBox()
+
+        expect(block?.height).toBeLessThanOrEqual(160)
+        await expect(page.getByRole('slider').first()).toBeInViewport({ ratio: 1 })
+    })
+
     test('both guest screens say guest mode, the check-in links to login', async ({ page }) => {
         await mockGuestApi(page)
         await page.goto('/start')
@@ -139,7 +150,7 @@ test.describe('Guest mode', () => {
         await page.getByTestId('guest-check-in-submit').click()
 
         expect((await request).postDataJSON().energyLevel).toBe(6)
-        await expect(page.getByTestId('guest-sample-week')).toHaveCount(3)
+        await expect(page.getByTestId('guest-sample-week').locator('polyline')).toHaveCount(3)
     })
 
     test('a failed start shows a retry that opens the check-in', async ({ page }) => {
