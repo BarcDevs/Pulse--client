@@ -1,45 +1,35 @@
 'use client'
 
-import { useEffect } from 'react'
-
 import { useTranslations } from 'next-intl'
 
 import { Accessibility } from 'lucide-react'
 
 import { AccessibilityMenuPanel } from '@/components/accessibility/AccessibilityMenuPanel'
-import { FabButton } from '@/components/shared/buttons/FabButton'
+import { IconButton } from '@/components/shared/buttons/IconButton'
 import {
     Popover,
     PopoverContent,
     PopoverTrigger
 } from '@/components/ui/popover'
 
-import { applyAccessibilitySettings } from '@/lib/accessibility/applyAccessibilitySettings'
-
-import { loadAccessibilitySettings } from '@/utils/accessibilityStorage'
-
 import { accessibilityLocales } from '@/locales/accessibilityLocales'
 
 export const AccessibilityMenu = () => {
     const t = useTranslations()
 
-    useEffect(() => {
-        applyAccessibilitySettings(document.documentElement, loadAccessibilitySettings())
-    }, [])
-
     return (
         <Popover>
             <PopoverTrigger asChild>
-                <FabButton
+                <IconButton
                     type={'button'}
                     aria-label={t(accessibilityLocales.menu.open)}
-                    className={'bottom-40 print:hidden lg:bottom-24'}
+                    className={'size-11 shrink-0 print:hidden'}
                 >
                     <Accessibility
                         aria-hidden={'true'}
                         className={'size-6'}
                     />
-                </FabButton>
+                </IconButton>
             </PopoverTrigger>
             <PopoverContent
                 align={'end'}

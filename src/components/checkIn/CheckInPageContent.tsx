@@ -5,7 +5,6 @@ import { useLatestCheckIn } from '@/hooks/queries/useLatestCheckIn'
 
 import { CheckInForm } from './forms/CheckInForm'
 import { CheckInFormSkeletons } from './forms/CheckInFormSkeletons'
-import { CheckInQuote } from './sections/Quote'
 
 export const CheckInPageContent = () => {
     const {
@@ -27,7 +26,6 @@ export const CheckInPageContent = () => {
 
     return (
         <div className={'space-y-6 p-6'}>
-            <CheckInQuote/>
             {checkInForm}
         </div>
     )

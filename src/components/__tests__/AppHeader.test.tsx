@@ -11,6 +11,7 @@ import type { Post } from '@/types/community'
 import { AppHeader } from '@/components/AppHeader'
 
 import { fetchPost } from '@/api/forum'
+import { accessibilityLocales } from '@/locales/accessibilityLocales'
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/community/post/post-1'
@@ -56,5 +57,16 @@ describe('AppHeader', () => {
         )
 
         expect(screen.getByRole('banner')).toHaveClass('z-30')
+    })
+
+    it('holds the accessibility button', () => {
+        render(
+            <QueryClientProvider client={new QueryClient()}>
+                <AppHeader/>
+            </QueryClientProvider>
+        )
+
+        expect(screen.getByRole('button', { name: accessibilityLocales.menu.open }))
+            .toHaveClass('size-11')
     })
 })

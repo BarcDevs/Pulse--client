@@ -41,6 +41,7 @@ import { CheckInSchema } from '@/validations/forms/checkInSchema'
 type CheckInContextType = {
     isPending: boolean
     isSubmitted: boolean
+    hasSavedCheckIn: boolean
     submitCheckIn: (data: CheckInSchema) => void
     showInsights: (insights: CheckInInsight[]) => void
 }
@@ -59,6 +60,7 @@ export const CheckInProvider = ({
     const dateFnsLocale = locale === 'he-IL' ? he : undefined
     const [isPending, setIsPending] = useState(false)
     const [isSubmitted, setIsSubmitted] = useState(false)
+    const [hasSavedCheckIn, setHasSavedCheckIn] = useState(false)
     const [openInsights, setOpenInsights] =
         useState<CheckInInsight[]>([])
     const [pollingCheckInId, setPollingCheckInId] =
@@ -100,6 +102,7 @@ export const CheckInProvider = ({
     ) => {
         try {
             const checkIn = await handleCheckInSubmit(data)
+            setHasSavedCheckIn(true)
             if (checkIn.insightsStatus === 'pending') {
                 setPollingCheckInId(checkIn.id)
             } else {
@@ -138,6 +141,7 @@ export const CheckInProvider = ({
         )
         const rollback = applyOptimistic()
 
+        setHasSavedCheckIn(false)
         setIsPending(true)
         setIsSubmitted(true)
         router.push(ROUTES.PROGRESS)
@@ -151,6 +155,7 @@ export const CheckInProvider = ({
     const value: CheckInContextType = {
         isPending,
         isSubmitted,
+        hasSavedCheckIn,
         submitCheckIn,
         showInsights: setOpenInsights
     }
