@@ -90,9 +90,16 @@ const mockGuestApi = async (
     })
 }
 
+// Submit stays off until the guest picks both scores the server requires
+const chooseMoodAndPain = async (page: Page) => {
+    for (const index of [0, 1]) {
+        await page.getByRole('slider').nth(index).focus()
+        await page.keyboard.press('ArrowRight')
+    }
+}
+
 const fillAndSubmitCheckIn = async (page: Page) => {
-    await page.getByRole('slider').first().focus()
-    await page.keyboard.press('ArrowRight')
+    await chooseMoodAndPain(page)
     await page.getByTestId('guest-check-in-submit').click()
 }
 
@@ -147,6 +154,7 @@ test.describe('Guest mode', () => {
 
         const request = page.waitForRequest((r) =>
             r.method() === 'POST' && /\/check-in$/.test(r.url()))
+        await chooseMoodAndPain(page)
         await page.getByTestId('guest-check-in-submit').click()
 
         expect((await request).postDataJSON().energyLevel).toBe(6)

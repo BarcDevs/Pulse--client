@@ -196,6 +196,7 @@ Pulse supports two authentication methods:
 
 **Guest mode (`/start`)**
 - Public entry for the launch link: the visitor does a first check-in with no sign-up, sees the chart and AI insight on `/start/result`, and is only then asked to save
+- No score is filled in for the guest: sliders show `?` and the submit button stays off until mood and pain are chosen (the server requires both). Energy is optional and is not sent unless chosen
 - `POST /auth/guest` (no body, no CSRF) creates a server-side guest account and sets the normal session cookies. It is idempotent per cookie (201 new, 200 existing) and answers 409 when a real account is signed in, which redirects to the dashboard
 - A guest can only use check-in, stats, insights, `/auth/me`, `/auth/refresh` and `/auth/logout`. Any other route answers 403, and the client treats a 403 as "show the save prompt"
 - A guest is capped at 3 check-ins: `POST /check-in` answers 403 once the cap is reached, which also opens the save prompt

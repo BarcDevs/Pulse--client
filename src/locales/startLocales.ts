@@ -2,6 +2,7 @@ export const startLocales = {
     title: 'start.title',
     subtitle: 'start.subtitle',
     submitButton: 'start.submitButton',
+    chooseHint: 'start.chooseHint',
     sample: {
         label: 'start.sample.label',
         insight: 'start.sample.insight'

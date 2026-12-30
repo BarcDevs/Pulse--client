@@ -64,7 +64,11 @@ const renderForm = async () => {
 
 const sentTypes = () => recordReferralEvent.mock.calls.map(([type]) => type)
 
-const submit = () => fireEvent.click(screen.getByTestId('guest-check-in-submit'))
+const submit = () => {
+    fireEvent.click(screen.getByText('checkIn.mood.label'))
+    fireEvent.click(screen.getByText('checkIn.pain.label'))
+    fireEvent.click(screen.getByTestId('guest-check-in-submit'))
+}
 
 // Each test imports the form afresh, which is slow on a loaded machine
 describe('GuestCheckInForm funnel events', { timeout: 20_000 }, () => {
