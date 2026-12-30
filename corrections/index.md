@@ -154,3 +154,10 @@ Auto-recorded corrections.
 | Date | Entry |
 |---|---|
 | 20/12/2026 | Never push --tags when local tags belong to other sessions' commits |
+
+## Copy — [[corrections/copy]]
+Auto-recorded corrections.
+
+| Date | Entry |
+|---|---|
+| 30/12/2026 | Hebrew: don't repeat the noun inside a parenthesis |
