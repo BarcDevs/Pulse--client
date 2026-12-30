@@ -1,3 +1,4 @@
+import { toast } from 'sonner'
 import {
     beforeEach,
     describe,
@@ -34,7 +35,7 @@ vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key
 }))
 vi.mock('sonner', () => ({
-    toast: Object.assign(vi.fn(), { error: vi.fn() })
+    toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() })
 }))
 vi.mock('@/handlers/actions/checkIn', () => ({
     handleCheckInSubmit: vi.fn()
@@ -86,6 +87,7 @@ describe('CheckInProvider hasSavedCheckIn', () => {
         submit()
 
         await waitFor(() => expect(screen.getByRole('button')).toHaveTextContent('true'))
+        expect(toast.success).toHaveBeenCalledWith('checkIn.savedMessage')
     })
 
     it('stays unset when saving fails', async () => {

@@ -28,7 +28,7 @@ export const CheckInJournal = ({
     const handleNotesChange = (e: ChangeEvent<HTMLTextAreaElement>) => setValueAction('notes', e.target.value)
 
     return (
-        <Card className={'mt-6'}>
+        <Card>
             <CardHeader className={'pb-3'}>
                 <div className={'flex items-center gap-2'}>
                     <PenLine className={'size-5 text-primary'}/>

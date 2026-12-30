@@ -176,6 +176,9 @@
     "pageSubtitle": "Take a moment to pause, reflect, and notice how you're doing today.",
     "submitButton": "Save check-in",
     "submittedFeedback": "Check-in saved! Taking you to your progress...",
+    "savedMessage": "Saved. You can add details later.",
+    "chooseHint": "To save, just choose your mood and pain",
+    "moreDetails": "Add more (optional)",
     "mood": {
       "label": "Mood",
       "min": "Very low",

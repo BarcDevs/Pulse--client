@@ -4,6 +4,9 @@ export const checkInLocales = {
     pageSubtitle: 'checkIn.pageSubtitle',
     submitButton: 'checkIn.submitButton',
     submittedFeedback: 'checkIn.submittedFeedback',
+    savedMessage: 'checkIn.savedMessage',
+    chooseHint: 'checkIn.chooseHint',
+    moreDetails: 'checkIn.moreDetails',
     mood: {
         label: 'checkIn.mood.label',
         min: 'checkIn.mood.min',
