@@ -46,6 +46,13 @@ The list is not closed: before finishing, search `src` for an existing sibling m
 ## Regression Tests (Bar, 15/12/2026)
 **Every fix ships with a regression test** in the same change: a test that fails without the fix and passes with it. Before committing, revert the fix locally, run the test and see it fail, then restore the fix. This covers config and headers (`next.config.ts`), styles that carry a requirement (contrast, heading order) and metadata (asset paths), not only logic. If a fix truly cannot be tested in this repo (live infrastructure, a third-party page), say so in the commit body and in the PR, with why. Decision record: `decisions/workflow.md`.
 
+## Test-Driven Development (Bar, 30/12/2026)
+**New features and behaviour changes are built test-first**, with the `tdd` skill (`/tdd`): write one failing test, see it fail for the right reason, write the code that makes it pass, then refactor, one behaviour at a time. A bug fix starts with its regression test.
+- Exempt: pure refactors (existing tests stay green; if the code is uncovered, add its test first), docs, copy, styling that carries no requirement, config with no behaviour.
+- If something cannot be tested in this repo, say so in the commit body.
+- In unattended runs and subagents, skip the skill's plan approval step and pick the behaviours yourself.
+- Coverage: `npm run coverage`. Run it from time to time to find untested areas.
+
 ## Shared Checkouts & Other Sessions
 Another Claude session may be working in this repo, on the same branch or in a sibling worktree. Check `ListAgents` for a busy session before touching git state.
 **Before any merge, rebase, checkout, reset, stash, or branch/worktree deletion in a checkout another session may be using, message that session first and wait for its reply.** Never leave the shared tree mid-operation (unresolved merge, mid-rebase). Path-scoped commits (`git commit -- <paths>`) of files you changed are fine without asking. The user naming a session to coordinate with is not the same as it owning the work: confirm who actually owns a worktree before merging or pruning it.
