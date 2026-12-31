@@ -58,7 +58,6 @@ export const globalLocales = {
             notificationsAria: 'global.layout.header.notificationsAria'
         },
         headerItems: {
-            healthOverview: 'global.layout.headerItems.healthOverview',
             aiChat: 'global.layout.headerItems.aiChat',
             safeSpace: 'global.layout.headerItems.safeSpace'
         }

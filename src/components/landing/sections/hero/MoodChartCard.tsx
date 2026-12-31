@@ -20,7 +20,7 @@ export const MoodChartCard = () => {
                         {t(landingLocales.hero.chartTrend)}
                     </p>
                 </div>
-                <span className={'rounded-full bg-secondary-light px-2 py-0.5 text-[11px] font-bold text-secondary-deep'}>
+                <span className={'rounded-full bg-secondary-light px-2 py-0.5 text-[11px] font-bold text-secondary-deep dark:text-on-secondary-container'}>
                     {'+18%'}
                 </span>
             </div>

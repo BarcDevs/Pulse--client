@@ -44,7 +44,7 @@ export const ActiveGoals = () => {
                 {!isLoading && (!activeGoals || activeGoals.length === 0) && (
                     <EmptyState
                         message={t(profileLocales.goals.title)}
-                        className={'text-white/70'}
+                        className={'text-on-fill/70'}
                     />
                 )}
 

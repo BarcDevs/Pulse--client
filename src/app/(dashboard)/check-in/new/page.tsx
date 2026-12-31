@@ -1,7 +1,7 @@
 import { CheckInPageContent } from '@/components/checkIn/CheckInPageContent'
 
-const DailyCheckInPage = () => (
+const CheckInPage = () => (
     <CheckInPageContent/>
 )
 
-export default DailyCheckInPage
+export default CheckInPage

@@ -35,7 +35,7 @@ export const GoalInsightsSection = () => {
             )}
 
             {!checkInsLoading && checkInsError && (
-                <div className={'bg-white p-6 rounded-xl shadow-sm border border-slate-100'}>
+                <div className={'bg-white dark:bg-card p-6 rounded-xl shadow-sm border border-slate-100 dark:border-border'}>
                     <p className={'text-sm text-on-surface-variant'}>
                         {t(goalsLocales.insights.failedToLoad)}
                     </p>
@@ -47,7 +47,7 @@ export const GoalInsightsSection = () => {
             )}
 
             {!checkInsLoading && !checkInsError && hasInsights && (
-                <div className={'bg-white p-6 rounded-xl shadow-sm border border-slate-100'}>
+                <div className={'bg-white dark:bg-card p-6 rounded-xl shadow-sm border border-slate-100 dark:border-border'}>
                     <div className={'flex items-center gap-2 mb-4'}>
                         <Sparkles className={'w-5 h-5 text-primary'}/>
                         <h4 className={'text-lg font-headline font-bold'}>

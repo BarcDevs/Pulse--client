@@ -15,7 +15,7 @@ test.describe('Daily Check-In', () => {
         await mockAuth(page)
         await mockCheckIn(page)
         await mockProfile(page)
-        await page.goto('/daily-checkin')
+        await page.goto('/check-in/new')
         await page.waitForLoadState('domcontentloaded')
     })
 

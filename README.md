@@ -27,7 +27,7 @@ Pulse addresses this by creating a structured daily check-in ritual, making reco
 ## Key Features
 
 **Daily Check-Ins**
-Users log mood (1-10), pain level (1-10), energy level (1-10), activities, and notes in a single daily ritual. Only mood and pain are required: they start unset and save waits for both. Energy, activities and notes sit under a collapsed "add more" section, and energy that was not chosen is not sent. When energy is reported, the server also uses it for AI insights, the daily observation (`energy_improvement`), recommendations and the chat summary. The system enforces one check-in per calendar day; subsequent submissions update the existing entry.
+Users log mood (1-10), pain level (1-10), energy level (1-10), activities, and notes in a single daily ritual. Only mood and pain are required: they start unset and save waits for both. Energy, activities and notes sit under an "add more" section that always starts collapsed, also when today's entry already has them (the form on `/check-in/new` is filled with today's values; the old `/check-in` and `/daily-checkin` addresses redirect there), and energy that was not chosen is not sent. When energy is reported, the server also uses it for AI insights, the daily observation (`energy_improvement`), recommendations and the chat summary. The system enforces one check-in per calendar day; subsequent submissions update the existing entry.
 
 **Progress Visualization**
 Mood, pain and energy charts display trends over time, making recovery visible and tangible.
@@ -196,13 +196,13 @@ Pulse supports two authentication methods:
 
 **Guest mode (`/start`)**
 - Public entry for the launch link: the visitor does a first check-in with no sign-up, sees the chart and AI insight on `/start/result`, and is only then asked to save
-- No score is filled in for the guest: sliders show `?` and the submit button stays off until mood and pain are chosen (the server requires both). Energy is optional and is not sent unless chosen
+- No score is filled in for the guest: sliders show `?` and the submit button stays off until mood and pain are chosen (the server requires both). Energy, activities and the note line are optional and sit under the same folded "add more" section as the signed-in check-in (`CheckInMoreDetails`); energy is not sent unless chosen
 - `POST /auth/guest` (no body, no CSRF) creates a server-side guest account and sets the normal session cookies. It is idempotent per cookie (201 new, 200 existing) and answers 409 when a real account is signed in, which redirects to the dashboard
 - A guest can only use check-in, stats, insights, `/auth/me`, `/auth/refresh` and `/auth/logout`. Any other route answers 403, and the client treats a 403 as "show the save prompt"
 - A guest is capped at 3 check-ins: `POST /check-in` answers 403 once the cap is reached, which also opens the save prompt
 - `POST /auth/guest/upgrade` with `{ email, password }` (CSRF header required) converts the same user row, so check-ins are kept, and re-issues the session cookies. The user lands on the dashboard like a fresh signup, with the email still unverified. 409 means the email is taken
 - `User.isGuest` tells the client which state it is in. Unconverted guests are deleted by the server once they are older than the token lifetime plus a day (8 days in production), so do not rely on a guest lasting longer
-- Above the check-in form, `GuestSampleBlock` shows a small labelled sample week (mood and pain, fixed values in `src/constants/guestChart.ts`, never user data) and one insight line, under 160px so the first slider stays on screen on a phone
+- Above the check-in form, `GuestSampleBlock` shows a small labelled sample week (a chart of mood, pain and energy with a legend and weekday labels, fixed values in `src/constants/guestChart.ts`, never user data) and one insight line, under 160px so the first slider stays on screen on a phone
 - Guest screens have their own components: a check-in field or chart added for signed-in users must be added here too
 - The result screen draws one chart with today's mood, pain and energy points, each followed by a dashed, labelled sample week (`GuestSampleWeek`, fixed offsets in `src/constants/guestChart.ts`, never user data), then `GuestNextWeek` (three lines on what an account adds, with a labelled sample insight) and one save button in a sticky bar. The save dialog never opens by itself: only that button, or the check-in cap, opens it. The check-in screen keeps the login link under the submit button
 - Code: `src/hooks/useGuestSession.ts`, `src/components/start/`, `createGuest` and `upgradeGuest` in `src/api/auth.ts`

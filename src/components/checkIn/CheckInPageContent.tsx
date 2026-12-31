@@ -1,32 +1,39 @@
 'use client'
 
-import { useCheckInStats } from '@/hooks/queries/useCheckInStats'
-import { useLatestCheckIn } from '@/hooks/queries/useLatestCheckIn'
+import { useTranslations } from 'next-intl'
 
-import { CheckInForm } from './forms/CheckInForm'
-import { CheckInFormSkeletons } from './forms/CheckInFormSkeletons'
+import { useCheckIn } from '@/context/CheckInContext'
+
+import { checkInLocales } from '@/locales/checkInLocales'
+
+import { TodayCheckInForm } from './forms/TodayCheckInForm'
 
 export const CheckInPageContent = () => {
-    const {
-        latestCheckIn,
-        isLoading,
-        isFetchedAfterMount
-    } = useLatestCheckIn()
-    const { data: stats } = useCheckInStats('weekly')
-
-    // A retry after a failed load must not unmount the form and drop typed input
-    const checkInForm = isLoading && !isFetchedAfterMount
-        ? <CheckInFormSkeletons/>
-        : (
-            <CheckInForm
-                latestCheckIn={latestCheckIn}
-                stats={stats ?? null}
-            />
-        )
+    const t = useTranslations()
+    const { isSubmitted } = useCheckIn()
 
     return (
-        <div className={'space-y-6 p-4 md:p-6'}>
-            {checkInForm}
+        <div className={'flex-1 p-4 md:p-6'}>
+            <div className={'mx-auto max-w-2xl'}>
+                {/* On mobile the app header already shows this title and subtitle */}
+                <div className={'mb-8 hidden text-center md:block'}>
+                    <h1 className={'text-3xl font-semibold text-foreground'}>
+                        {t(checkInLocales.pageTitle)}
+                    </h1>
+                    <p className={'mt-2 text-muted-foreground'}>
+                        {t(checkInLocales.pageSubtitle)}
+                    </p>
+                </div>
+
+                {isSubmitted
+                    ? (
+                        <p className={'text-center text-muted-foreground'}>
+                            {t(checkInLocales.submittedFeedback)}
+                        </p>
+                    )
+                    : <TodayCheckInForm/>
+                }
+            </div>
         </div>
     )
 }

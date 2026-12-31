@@ -12,14 +12,26 @@ import { render } from '@testing-library/react'
 import { Logo } from '@/components/shared/brand/Logo'
 import { GuestHeader } from '@/components/start/GuestHeader'
 
-import { HEADER_LOGO_SRC } from '@/constants/brandAssets'
+import { HEADER_LOGO_DARK_SRC, HEADER_LOGO_SRC } from '@/constants/brandAssets'
 
 vi.mock('@/context/AuthContext', () => ({
     useAuth: () => ({ user: null })
 }))
 
 vi.mock('next/image', () => ({
-    default: ({ src }: { src: string }) => <img src={src} alt={''} />
+    default: ({
+        src,
+        className
+    }: {
+        src: string
+        className?: string
+    }) => (
+        <img
+            src={src}
+            alt={''}
+            className={className}
+        />
+    )
 }))
 
 vi.mock('next-intl', () => ({
@@ -74,5 +86,27 @@ describe('header logo', () => {
         const { container } = render(<GuestHeader />)
 
         expect(imageSrc(container)).toBe(HEADER_LOGO_SRC)
+    })
+
+    it('has a dark copy no larger than twice its displayed size', () => {
+        const { width, height } = readWebpSize(
+            path.join(process.cwd(), 'public', HEADER_LOGO_DARK_SRC)
+        )
+
+        expect(width).toBeLessThanOrEqual(MAX_HEADER_LOGO_PX)
+        expect(height).toBeLessThanOrEqual(MAX_HEADER_LOGO_PX)
+    })
+
+    it.each([
+        ['app', Logo],
+        ['guest', GuestHeader]
+    ])('swaps to the dark copy with dark: classes in the %s header', (_header, Header) => {
+        const { container } = render(<Header />)
+        const [light, dark] = container.querySelectorAll('img')
+
+        expect(light.getAttribute('class')).toContain('dark:hidden')
+        expect(dark.getAttribute('src')).toBe(HEADER_LOGO_DARK_SRC)
+        expect(dark.getAttribute('class')).toContain('hidden')
+        expect(dark.getAttribute('class')).toContain('dark:block')
     })
 })

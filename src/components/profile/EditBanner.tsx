@@ -31,7 +31,7 @@ export const EditBanner = () => {
             <div className={'flex items-center gap-3'}>
                 <div className={`flex size-8 items-center justify-center rounded-lg ${isEditing ? 'bg-primary' : 'bg-muted'}`}>
                     {isEditing
-                        ? <Pencil className={'size-4 text-white'}/>
+                        ? <Pencil className={'size-4 text-on-fill'}/>
                         : <Eye className={'size-4 text-muted-foreground'}/>
                     }
                 </div>

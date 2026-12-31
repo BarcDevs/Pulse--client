@@ -49,3 +49,13 @@
 **Why over alternatives:** Having the shortened check-in on development is enough to base the cleanup on; no need to wait for main.
 
 **Source:** user, auto-recorded: "recorded by the session"
+
+## 30/12/2026 — Optional check-in details start folded, guests included
+
+**Decision:** Energy, activities and the note sit in one section that always starts folded, also when today's entry already has them, in both the signed-in and guest check-in. The guest form gets the same section, so guests can add activities.
+
+**Why over alternatives:** Opened details lose the point of a short check-in; folded details were born as a guest-mode idea.
+
+**Rejected:** Opening the section when details were already saved; no activities for guests.
+
+**Source:** Bar, 2026-12-30, relayed by the parent session

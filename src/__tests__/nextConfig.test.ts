@@ -5,6 +5,11 @@ import {
     it
 } from 'vitest'
 
+import {
+    LEGACY_CHECK_IN_ROUTES,
+    ROUTES
+} from '@/constants/routes'
+
 import nextConfig from '../../next.config'
 
 // Every next.config.ts test lives in this one file: importing the config
@@ -57,5 +62,17 @@ describe('Sentry bundle size', () => {
     // false removes the SDK's debug logging code from the browser bundle
     it('builds Sentry without its debug logging', () => {
         expect(nextConfig.compiler?.define?.__SENTRY_DEBUG__).toBe(false)
+    })
+})
+
+describe('old check-in addresses', () => {
+    it.each(LEGACY_CHECK_IN_ROUTES)('sends %s to /check-in/new', async (source) => {
+        const redirects = await nextConfig.redirects?.()
+
+        expect(redirects).toContainEqual({
+            source,
+            destination: ROUTES.CHECK_IN_NEW,
+            permanent: false
+        })
     })
 })

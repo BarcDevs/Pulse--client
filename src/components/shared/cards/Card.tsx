@@ -14,7 +14,7 @@ const variantStyles: Record<CardVariant, string> = {
     default: 'border-0 shadow-sm',
     elevated: 'border-0 shadow-lg',
     section: 'border-0 bg-surface-section shadow-none',
-    primary: 'border-0 bg-primary text-white shadow-none'
+    primary: 'border-0 bg-primary text-on-fill shadow-none'
 }
 
 export const Card = ({

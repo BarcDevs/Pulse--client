@@ -27,8 +27,8 @@ import { handleCheckInSubmit } from '@/handlers/actions/checkIn'
 import { startLocales } from '@/locales/startLocales'
 import type { CheckInSchema } from '@/validations/forms/checkInSchema'
 
-import { GuestJournalField } from './GuestJournalField'
 import { GuestLoginPrompt } from './GuestLoginPrompt'
+import { GuestMoreDetails } from './GuestMoreDetails'
 import {
     GuestScoreSliders,
     type ScoreField
@@ -49,14 +49,18 @@ export const GuestCheckInForm = ({
         stats: null
     })
     const isBusy = form.formState.isSubmitting
-    const [mood, pain, energy, notes] = form.watch([
+    const [mood, pain, energy] = form.watch([
         'moodScore',
         'painLevel',
-        'energyLevel',
-        'notes'
+        'energyLevel'
     ])
     // The server requires these two, so submit waits for both
     const isReady = mood !== undefined && pain !== undefined
+    const scores = {
+        moodScore: mood ?? null,
+        painLevel: pain ?? null,
+        energyLevel: energy ?? null
+    }
     const {
         markSliderMoved,
         markSubmitted,
@@ -106,20 +110,18 @@ export const GuestCheckInForm = ({
                 className={'gap-5.5 p-5 md:p-7'}
             >
                 <GuestScoreSliders
-                    scores={{
-                        moodScore: mood ?? null,
-                        painLevel: pain ?? null,
-                        energyLevel: energy ?? null
-                    }}
+                    fields={['moodScore', 'painLevel']}
+                    scores={scores}
                     disabled={isBusy}
                     onChange={setScore}
                 />
-                <GuestJournalField
-                    value={notes ?? ''}
-                    disabled={isBusy}
-                    onChange={(value) => form.setValue('notes', value)}
-                />
             </Card>
+            <GuestMoreDetails
+                form={form}
+                scores={scores}
+                disabled={isBusy}
+                onScoreChange={setScore}
+            />
             {form.formState.errors.root && (
                 <p className={'text-center text-sm text-destructive'}>
                     {form.formState.errors.root.message}

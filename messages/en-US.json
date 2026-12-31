@@ -1173,7 +1173,6 @@
         "notificationsAria": "Notifications"
       },
       "headerItems": {
-        "healthOverview": "Health Overview",
         "aiChat": "Support Chat",
         "safeSpace": "Safe Space"
       }
@@ -2095,7 +2094,7 @@
   },
   "start": {
     "title": "A one-minute check-in",
-    "subtitle": "Mark 3 scores and get an instant reflection on how you are doing",
+    "subtitle": "Mark your mood and pain and get an instant reflection on how you are doing",
     "submitButton": "Show my chart",
     "chooseHint": "Choose your mood and pain to see the graph",
     "sample": {

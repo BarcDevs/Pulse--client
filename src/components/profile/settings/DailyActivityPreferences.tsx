@@ -49,7 +49,7 @@ export const DailyActivityPreferences = () => {
                     {selected.map((slug) => (
                         <span
                             key={slug}
-                            className={'inline-flex items-center gap-1.5 rounded-full border border-primary bg-primary-light px-4 py-2 text-sm font-semibold text-primary'}
+                            className={'inline-flex items-center gap-1.5 rounded-full border border-primary bg-primary-light px-4 py-2 text-sm font-semibold text-primary dark:text-on-primary-container'}
                         >
                             {getActivityName(slug, locale)}
                         </span>

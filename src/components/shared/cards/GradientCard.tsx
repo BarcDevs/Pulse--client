@@ -20,7 +20,7 @@ export const GradientCard = ({
 }: GradientCardProps) => (
     <div
         className={cn(
-            'text-primary-foreground',
+            'text-white',
             variantStyles[variant],
             className
         )}

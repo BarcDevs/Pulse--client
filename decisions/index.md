@@ -74,6 +74,7 @@ How design-system elements are built as components.
 
 | Date | Entry |
 |---|---|
+| 31/12/2026 | Dark mode (#150): same token names, fill vs gradient text, two steps with a flag |
 | 25/09/2026 | Every design-system element is a component: base + type components, variants as a style object, buttons first |
 | 25/12/2026 | Light-mode contrast to WCAG AA: darken in the same hue, tokens keep their names, one `ui/tabs.tsx` exception |
 
@@ -121,6 +122,7 @@ Auto-recorded decisions.
 | 02/11/2026 | Guest onboarding: server-side guest account, email+password at save step |
 | 02/11/2026 | Guest accounts live about a week, not 30 days |
 | 30/12/2026 | Guest and signed-in check-in forms stay separate components |
+| 30/12/2026 | Optional check-in details start folded, guests included |
 | 30/12/2026 | Guest check-in cleanup does not wait for release |
 
 ## Security — [[decisions/security]]
@@ -199,3 +201,10 @@ Auto-recorded decisions.
 |---|---|
 | 23/12/2026 | AI suggests a goal's steps, user edits and approves |
 | 23/12/2026 | Hebrew naming: goal is מטרה, milestone is יעד |
+
+## Routing — [[decisions/routing]]
+Which address each screen lives at.
+
+| Date | Entry |
+|---|---|
+| 31/12/2026 | /check-in/new is the only check-in page; the two old addresses redirect |
