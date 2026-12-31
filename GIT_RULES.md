@@ -35,6 +35,7 @@
 Whatever changes what the product does also updates the PRD, `pulse--server/docs/TECHNICAL_PRD.md` in the same piece of work: a recorded decision, a design change, user or owner feedback, a GitHub issue, a bug fix that changes behaviour. Not only new features. A design change also updates the design files it contradicts. The `README.md` of every repo the change touches is updated in the same piece of work when it describes what changed (features, setup, commands, API, deployment).
 
 Enforced by the `commit-msg` hook and the `PRD gate` check on PRs to `main` (`scripts/prdGate.mjs`): a `feat`, `fix` or `!` commit, or one that touches `decisions/`, needs a message line `PRD: <section or server commit>` or `PRD: none (<reason>)`.
+In a repo with a `README.md`, a `feat`, `fix` or `!` commit also needs it staged, or a line `README: <section or commit>` or `README: none (<reason>)`.
 The design lives in the Design artifact, which git does not see: whoever changes it updates the PRD in the same task, or writes why not.
 User feedback and GitHub issues do not pass through git: whoever handles one adds it to the PRD, or writes why not.
 
