@@ -59,3 +59,18 @@ describe('Sentry bundle size', () => {
         expect(nextConfig.compiler?.define?.__SENTRY_DEBUG__).toBe(false)
     })
 })
+
+describe('old check-in addresses', () => {
+    it.each([
+        '/check-in',
+        '/daily-checkin'
+    ])('sends %s to /check-in/new', async (source) => {
+        const redirects = await nextConfig.redirects?.()
+
+        expect(redirects).toContainEqual({
+            source,
+            destination: '/check-in/new',
+            permanent: false
+        })
+    })
+})

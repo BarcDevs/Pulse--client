@@ -11,13 +11,12 @@ describe('protectedRoutes', () => {
         const expected = [
             ROUTES.DASHBOARD,
             ROUTES.PROFILE,
-            ROUTES.CHECK_IN,
+            '/check-in',
             ROUTES.INSIGHTS,
             ROUTES.PROGRESS,
             ROUTES.CHAT,
             ROUTES.COMMUNITY,
-            ROUTES.RECOVERY_GOALS,
-            ROUTES.DAILY_CHECKIN
+            ROUTES.RECOVERY_GOALS
         ]
         expected.forEach((route) => {
             expect(protectedRoutes).toContain(route)

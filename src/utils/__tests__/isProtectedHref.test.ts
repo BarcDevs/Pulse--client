@@ -10,7 +10,7 @@ import { ROUTES } from '@/constants/routes'
 
 describe('isProtectedHref', () => {
     it.each([
-        ROUTES.CHECK_IN,
+        ROUTES.CHECK_IN_NEW,
         ROUTES.PROGRESS,
         ROUTES.INSIGHTS,
         ROUTES.COMMUNITY,

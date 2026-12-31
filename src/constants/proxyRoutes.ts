@@ -6,8 +6,7 @@ export const protectedRoutes = [
     '/progress',
     '/chat',
     '/community',
-    '/recovery-goals',
-    '/daily-checkin'
+    '/recovery-goals'
 ]
 
 export const authRoutes = [

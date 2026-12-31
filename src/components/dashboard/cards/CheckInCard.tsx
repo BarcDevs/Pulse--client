@@ -42,7 +42,7 @@ export const DashboardCheckInCard = () => {
                     asChild
                     variant={'onGradient'}
                 >
-                    <Link href={ROUTES.CHECK_IN}>
+                    <Link href={ROUTES.CHECK_IN_NEW}>
                         {t(dashboardLocales.checkIn.button)}
                         <ArrowRight className={'ms-2 size-4 rtl:-scale-x-100'}/>
                     </Link>

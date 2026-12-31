@@ -108,9 +108,8 @@ export default async function globalSetup() {
         // Phase 1a: compile all pages except community (avoid triggering react-quill-new early)
         for (const path of [
             '/dashboard',
-            '/daily-checkin',
+            '/check-in/new',
             '/recovery-goals',
-            '/check-in',
             '/profile',
             '/insights',
             '/progress'
@@ -201,9 +200,8 @@ export default async function globalSetup() {
         // with the post-rechunk Turbopack manifest.
         for (const path of [
             '/dashboard',
-            '/daily-checkin',
+            '/check-in/new',
             '/recovery-goals',
-            '/check-in',
             '/profile',
             '/insights',
             '/progress'
