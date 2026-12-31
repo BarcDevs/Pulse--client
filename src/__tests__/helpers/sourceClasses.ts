@@ -11,7 +11,10 @@ export type ClassString = {
 }
 
 const listSources = (): string[] =>
-    readdirSync(SOURCE_ROOT, { recursive: true, encoding: 'utf8' })
+    readdirSync(SOURCE_ROOT, {
+        recursive: true,
+        encoding: 'utf8'
+    })
         .map(file => file.replaceAll('\\', '/'))
         .filter(file => /\.tsx?$/.test(file) && !file.includes('__tests__'))
 

@@ -19,7 +19,11 @@ const features = vi.hoisted(() => ({ darkMode: false }))
 
 vi.mock('@/config/features', () => ({ FEATURES: features }))
 
-const ChosenTheme = () => <span>{useTheme().theme}</span>
+const ChosenTheme = () => (
+    <span>
+        {useTheme().theme}
+    </span>
+)
 
 const stubDevice = (prefersDark: boolean) =>
     vi.stubGlobal('matchMedia', (media: string) => ({

@@ -19,7 +19,13 @@ vi.mock('@/context/AuthContext', () => ({
 }))
 
 vi.mock('next/image', () => ({
-    default: ({ src, className }: { src: string, className?: string }) => (
+    default: ({
+        src,
+        className
+    }: {
+        src: string
+        className?: string
+    }) => (
         <img
             src={src}
             alt={''}

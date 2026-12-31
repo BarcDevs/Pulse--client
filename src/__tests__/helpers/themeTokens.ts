@@ -46,7 +46,10 @@ export const blendOver = (
 
 export const themeHex = (name: string, theme: Theme): string => {
     const value = rawValue(name, theme)
-    if (!value || !/^#[0-9a-fA-F]{6}$/.test(value))
+    if (
+        !value
+        || !/^#[0-9a-fA-F]{6}$/.test(value)
+    )
         throw new Error(`Token --${name} has no hex value in ${theme}: ${value}`)
     return value
 }

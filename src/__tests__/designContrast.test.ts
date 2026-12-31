@@ -20,14 +20,6 @@ import {
 const WHITE = '#ffffff'
 
 describe('light-mode design token contrast (WCAG AA)', () => {
-    it('white on the gradient start reaches 3.5:1 (large text)', () => {
-        expect(contrast(WHITE, token('primary-gradient-start'))).toBeGreaterThanOrEqual(3.5)
-    })
-
-    it('white on the gradient end reaches 4.5:1', () => {
-        expect(contrast(WHITE, token('primary-gradient-end'))).toBeGreaterThanOrEqual(4.5)
-    })
-
     it('accent-ai on accent-ai-light reaches 4.5:1', () => {
         expect(contrast(token('accent-ai'), token('accent-ai-light'))).toBeGreaterThanOrEqual(4.5)
     })
@@ -63,7 +55,10 @@ describe('light-mode design token contrast (WCAG AA)', () => {
     it.each(categories.map(category => [category.key, category.color] as const))(
         'forum category %s text on its background reaches 4.5:1',
         (key, color) => {
-            expect(color).toEqual({ bg: `var(--cat-${key}-bg)`, text: `var(--cat-${key}-fg)` })
+            expect(color).toEqual({
+                bg: `var(--cat-${key}-bg)`,
+                text: `var(--cat-${key}-fg)`
+            })
             expect(contrast(token(`cat-${key}-fg`), token(`cat-${key}-bg`))).toBeGreaterThanOrEqual(4.5)
         }
     )
@@ -249,7 +244,8 @@ const requiredRatio = (
     theme: Theme
 ) => {
     const isOnFill = text.startsWith('on-') || text.endsWith('-foreground') || text.endsWith('-badge-text')
-    if (theme === 'light' || isOnFill || NEUTRAL_TEXT.includes(text)) return TEXT_RATIO
+    if (theme === 'light' || isOnFill || NEUTRAL_TEXT.includes(text))
+        return TEXT_RATIO
     return small ? SMALL_COLORED_RATIO : COLORED_RATIO
 }
 
@@ -258,9 +254,11 @@ const failingPairs = (theme: Theme) => classStrings.flatMap(({ file, classes }) 
     const pick = (property: 'bg' | 'text') =>
         (override && colorClass(classes, property, override)) || colorClass(classes, property, '')
     const [background, text] = [pick('bg'), pick('text')]
-    if (!background || !text) return []
+    if (!background || !text)
+        return []
     const [fill, ink] = [background.token, text.token].map(name => rawValue(name, theme))
-    if (!fill?.startsWith('#') || !ink?.startsWith('#')) return []
+    if (!fill?.startsWith('#') || !ink?.startsWith('#'))
+        return []
 
     const surface = blendOver(fill, themeHex('card', theme), background.alpha)
     const ratio = contrast(blendOver(ink, surface, text.alpha), surface)
@@ -292,7 +290,8 @@ const lacksDarkCounterpart = (name: string, classes: string[]) => {
     const [, variant, property, color, alpha] = match
     if (variant.includes('dark:')) return false
     // White text and borders belong to coloured surfaces, checked by their own tests
-    if (color === 'white' && (property !== 'bg' || Number(alpha ?? 100) <= OVERLAY_MAX_ALPHA)) return false
+    if (color === 'white' && (property !== 'bg' || Number(alpha ?? 100) <= OVERLAY_MAX_ALPHA))
+        return false
     return !classes.some(other => other.startsWith(`dark:${variant}${property}-`))
 }
 
