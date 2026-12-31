@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 import { cn } from '@/lib/utils'
 
-import { HEADER_LOGO_SRC } from '@/constants/brandAssets'
+import { HEADER_LOGO_DARK_SRC, HEADER_LOGO_SRC } from '@/constants/brandAssets'
 import { ROUTES } from '@/constants/routes'
 
 import { appSettings } from '@/config/appSettings'
@@ -34,7 +34,14 @@ export const Logo = ({
                     alt={''}
                     width={40}
                     height={40}
-                    className={'w-10 h-10 rounded-lg object-contain'}
+                    className={'w-10 h-10 rounded-lg object-contain dark:hidden'}
+                />
+                <Image
+                    src={HEADER_LOGO_DARK_SRC}
+                    alt={''}
+                    width={40}
+                    height={40}
+                    className={'hidden w-10 h-10 rounded-lg object-contain dark:block'}
                 />
             </div>
 

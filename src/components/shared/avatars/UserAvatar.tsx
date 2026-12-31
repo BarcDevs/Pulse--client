@@ -28,8 +28,8 @@ const sizeStyles: Record<UserAvatarSize, { wrapper: string, fallback: string }> 
 }
 
 const toneStyles: Record<UserAvatarTone, string> = {
-    soft: 'bg-primary-light text-primary',
-    solid: 'bg-primary text-white'
+    soft: 'bg-primary-light text-primary dark:text-on-primary-container',
+    solid: 'bg-primary text-on-fill'
 }
 
 export const UserAvatar = ({

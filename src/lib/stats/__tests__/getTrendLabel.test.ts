@@ -51,7 +51,7 @@ describe('getTrendData', () => {
         // first half [1,2] avg=1.5, second half [8,9] avg=8.5, diff=7
         const result = getTrendData(points([1, 2, 8, 9]), 'mood')
         expect(result.icon).toBe(TrendingUp)
-        expect(result.color).toBe('text-green-600')
+        expect(result.color).toBe('text-green-600 dark:text-success-deep')
         expect(result.labelKey).toBe(trends.improving)
     })
 
@@ -59,7 +59,7 @@ describe('getTrendData', () => {
         // first half [8,9] avg=8.5, second half [1,2] avg=1.5, diff=-7
         const result = getTrendData(points([8, 9, 1, 2]), 'mood')
         expect(result.icon).toBe(TrendingDown)
-        expect(result.color).toBe('text-red-600')
+        expect(result.color).toBe('text-red-600 dark:text-destructive-deep')
         expect(result.labelKey).toBe(trends.declining)
     })
 
@@ -73,7 +73,7 @@ describe('getTrendData', () => {
         // first half [8,8] avg=8, second half [2,2] avg=2, diff=-6
         const result = getTrendData(points([8, 8, 2, 2]), 'pain')
         expect(result.icon).toBe(TrendingDown)
-        expect(result.color).toBe('text-green-600')
+        expect(result.color).toBe('text-green-600 dark:text-success-deep')
         expect(result.labelKey).toBe(trends.improving)
     })
 
@@ -81,7 +81,7 @@ describe('getTrendData', () => {
         // first half [2,2] avg=2, second half [8,8] avg=8, diff=6
         const result = getTrendData(points([2, 2, 8, 8]), 'pain')
         expect(result.icon).toBe(TrendingUp)
-        expect(result.color).toBe('text-red-600')
+        expect(result.color).toBe('text-red-600 dark:text-destructive-deep')
         expect(result.labelKey).toBe(trends.increasing)
     })
 

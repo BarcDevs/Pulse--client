@@ -16,7 +16,7 @@ export const GoalProgressBar = ({
             ? 'flex items-center justify-between text-sm'
             : 'flex items-center justify-between mb-2'}>
             <span className={variant === 'white'
-                ? 'text-xs font-medium uppercase tracking-wider text-white/80'
+                ? 'text-xs font-medium uppercase tracking-wider text-on-fill/80'
                 : 'text-sm'}>
                 {label}
             </span>
@@ -29,11 +29,11 @@ export const GoalProgressBar = ({
         {variant === 'white'
             ? <Progress
                 value={progress}
-                className={'mt-2 h-2 bg-white/20 *:data-[slot=progress-indicator]:bg-white'}
+                className={'mt-2 h-2 bg-on-fill/20 *:data-[slot=progress-indicator]:bg-on-fill'}
             />
-            : <div className={'h-2 bg-white/20 rounded-full overflow-hidden'}>
+            : <div className={'h-2 bg-on-fill/20 rounded-full overflow-hidden'}>
                 <div
-                    className={'h-full bg-white rounded-full transition-all'}
+                    className={'h-full bg-on-fill rounded-full transition-all'}
                     style={{ width: `${progress}%` }}
                 />
             </div>

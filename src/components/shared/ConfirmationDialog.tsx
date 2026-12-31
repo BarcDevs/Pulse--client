@@ -56,7 +56,7 @@ export const ConfirmationDialog = ({
             isCentered={true}
             className={'max-w-sm'}
             icon={
-                <div className={'flex items-center justify-center w-12 h-12 rounded-full bg-red-100 mx-auto mb-2'}>
+                <div className={'flex items-center justify-center w-12 h-12 rounded-full bg-red-100 dark:bg-destructive-light mx-auto mb-2'}>
                     <Icon
                         className={DESTRUCTIVE_CLASS}
                         size={20}

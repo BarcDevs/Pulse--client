@@ -39,18 +39,18 @@ export const LanguageSwitcher = () => {
                             className={cn(
                                 'cursor-pointer flex items-center gap-3 px-3 py-2 rounded-sm',
                                 isActive
-                                    ? 'bg-primary-light text-primary'
+                                    ? 'bg-primary-light text-primary dark:text-on-primary-container'
                                     : 'bg-surface-page text-foreground hover:bg-muted'
                             )}
                         >
-                            <span className={cn(isActive ? 'text-primary' : 'text-muted-foreground')}>
+                            <span className={cn(isActive ? 'text-primary dark:text-on-primary-container' : 'text-muted-foreground')}>
                                 {lang.shortCode}
                             </span>
                             <span>
                                 {lang.nativeName}
                             </span>
                             {isActive && (
-                                <Check className={'ms-auto h-4 w-4 text-primary'}/>
+                                <Check className={'ms-auto h-4 w-4 text-primary dark:text-on-primary-container'}/>
                             )}
                         </DropdownMenuItem>
                     )

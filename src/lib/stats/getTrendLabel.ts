@@ -52,13 +52,13 @@ export const getTrendData = (
             return {
                 labelKey: trends.improving,
                 icon: TrendingUp,
-                color: 'text-green-600'
+                color: 'text-green-600 dark:text-success-deep'
             }
         if (diff < -threshold)
             return {
                 labelKey: trends.declining,
                 icon: TrendingDown,
-                color: 'text-red-600'
+                color: 'text-red-600 dark:text-destructive-deep'
             }
         return {
             labelKey: trends.steady,
@@ -71,13 +71,13 @@ export const getTrendData = (
         return {
             labelKey: trends.improving,
             icon: TrendingDown,
-            color: 'text-green-600'
+            color: 'text-green-600 dark:text-success-deep'
         }
     if (diff > threshold)
         return {
             labelKey: trends.increasing,
             icon: TrendingUp,
-            color: 'text-red-600'
+            color: 'text-red-600 dark:text-destructive-deep'
         }
     return {
         labelKey: trends.stable,

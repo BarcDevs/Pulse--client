@@ -12,7 +12,7 @@ export const CriticalInsight = () => {
     return (
         <div className={'card-base'}>
             <div className={'flex items-center gap-2 mb-4'}>
-                <span className={'badge-base bg-destructive/10 text-destructive'}>
+                <span className={'badge-base bg-destructive/10 text-destructive dark:text-destructive-deep'}>
                     <AlertTriangle className={'h-3 w-3'}/>
                     {t(insightsLocales.criticalInsight.label)}
                 </span>
