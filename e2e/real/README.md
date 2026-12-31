@@ -52,7 +52,7 @@ A failed run keeps a trace (`trace: 'on-first-retry'`) — open it with
 - Request and response both look right but the UI still shows the wrong
   thing → the component/api layer is misusing a correct response.
 
-If the equivalent mocked spec (e.g. `daily-checkin.spec.ts`) still passes,
+If the equivalent mocked spec (e.g. `check-in.spec.ts`) still passes,
 the UI mechanics are proven fine against a well-shaped response, so a
 real-server-only failure is almost certainly a contract mismatch.
 

@@ -7,10 +7,8 @@ export const ROUTES = {
     START_RESULT: '/start/result',
     FORGOT_PASSWORD: '/forgot-password',
     RESET_PASSWORD: '/reset-password',
-    CHECK_IN: '/check-in',
     CHECK_IN_NEW: '/check-in/new',
     DASHBOARD: '/dashboard',
-    DAILY_CHECKIN: '/daily-checkin',
     FORUM_CREATE: '/forum/posts/create',
     COMMUNITY: '/community',
     INSIGHTS: '/insights',
@@ -37,3 +35,9 @@ export const ROUTES = {
         `/community/post/${postId}`
 } as const
 
+// Old check-in addresses, redirected to CHECK_IN_NEW. The first one also
+// guards /check-in/new as a protected prefix
+export const LEGACY_CHECK_IN_ROUTES = [
+    '/check-in',
+    '/daily-checkin'
+] as const

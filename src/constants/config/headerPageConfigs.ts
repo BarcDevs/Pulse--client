@@ -83,12 +83,9 @@ export const headerPageConfigs: Record<
         title: settingsLocales.title,
         subtitle: settingsLocales.subtitle
     },
-    'check-in': {
+    'check-in/new': {
         title: checkInLocales.pageTitle,
         subtitle: checkInLocales.pageSubtitle
-    },
-    'daily-checkin': {
-        title: globalLocales.layout.headerItems.healthOverview
     },
     progress: {
         title: progressLocales.title,

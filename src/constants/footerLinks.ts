@@ -10,7 +10,7 @@ const { footer: footerLocales } = globalLocales
 export const footerQuickLinks = [
     {
         titleKey: footerLocales.links.quick.dailyCheckIn,
-        href: ROUTES.CHECK_IN
+        href: ROUTES.CHECK_IN_NEW
     },
     {
         titleKey: footerLocales.links.quick.progress,

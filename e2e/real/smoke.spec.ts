@@ -8,7 +8,7 @@ test.describe('real-server smoke', () => {
 
         await expect(page.getByTestId('check-in-prompt')).toBeVisible()
 
-        await page.goto('/check-in')
+        await page.goto('/check-in/new')
         // Save waits for mood and pain to be chosen
         for (const index of [0, 1]) {
             await page.getByRole('slider').nth(index).press('ArrowRight')

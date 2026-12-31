@@ -200,3 +200,10 @@ Auto-recorded decisions.
 |---|---|
 | 23/12/2026 | AI suggests a goal's steps, user edits and approves |
 | 23/12/2026 | Hebrew naming: goal is מטרה, milestone is יעד |
+
+## Routing — [[decisions/routing]]
+Which address each screen lives at.
+
+| Date | Entry |
+|---|---|
+| 31/12/2026 | /check-in/new is the only check-in page; the two old addresses redirect |

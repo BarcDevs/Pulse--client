@@ -17,7 +17,7 @@ export const NotFoundResources = () => {
                     {t(globalLocales.errors.notFoundPage.resourceCenterLabel)}
                 </span>
                 <Link
-                    href={ROUTES.CHECK_IN}
+                    href={ROUTES.CHECK_IN_NEW}
                     className={'text-sm font-semibold hover:text-primary transition-colors'}
                 >
                     {t(globalLocales.errors.notFoundPage.dailyJournalLink)}
