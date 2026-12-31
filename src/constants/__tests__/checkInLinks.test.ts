@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { getHeaderConfig } from '@/constants/config/getHeaderConfig'
 import { footerQuickLinks } from '@/constants/footerLinks'
 import { mainNavItems } from '@/constants/navigationItems'
-import { ROUTES } from '@/constants/routes'
+import { LEGACY_CHECK_IN_ROUTES, ROUTES } from '@/constants/routes'
 
 import { checkInLocales } from '@/locales/checkInLocales'
 import { globalLocales } from '@/locales/globalLocales'
@@ -21,7 +21,7 @@ describe('links to the check-in page', () => {
         const hrefs = footerQuickLinks.map(({ href }) => href)
 
         expect(hrefs).toContain(ROUTES.CHECK_IN_NEW)
-        expect(hrefs).not.toContain('/check-in')
+        expect(hrefs).not.toContain(LEGACY_CHECK_IN_ROUTES[0])
     })
 
     it('gives it the check-in header', () => {

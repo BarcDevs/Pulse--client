@@ -29,6 +29,16 @@ const ok = (data: unknown) => JSON.stringify({ success: true, data })
  *   Phase 2c – re-visit community, then every authenticated page after rechunk settles
  *   Phase 2.5 – unauthenticated /login re-visit for RSC cache refresh
  */
+// Signed-in pages compiled ahead of the tests
+const WARMUP_PATHS = [
+    '/dashboard',
+    '/check-in/new',
+    '/recovery-goals',
+    '/profile',
+    '/insights',
+    '/progress'
+]
+
 export default async function globalSetup() {
     const browser = await chromium.launch()
     const context = await browser.newContext()
@@ -106,14 +116,7 @@ export default async function globalSetup() {
         )
 
         // Phase 1a: compile all pages except community (avoid triggering react-quill-new early)
-        for (const path of [
-            '/dashboard',
-            '/check-in/new',
-            '/recovery-goals',
-            '/profile',
-            '/insights',
-            '/progress'
-        ]) {
+        for (const path of WARMUP_PATHS) {
             await page.goto(`${base}${path}`, { waitUntil: 'load', timeout: 30 * secondInMs })
         }
 
@@ -198,14 +201,7 @@ export default async function globalSetup() {
 
         // Phase 2c: visit all other authenticated pages to refresh their RSC payloads
         // with the post-rechunk Turbopack manifest.
-        for (const path of [
-            '/dashboard',
-            '/check-in/new',
-            '/recovery-goals',
-            '/profile',
-            '/insights',
-            '/progress'
-        ]) {
+        for (const path of WARMUP_PATHS) {
             await page.goto(`${base}${path}`, { waitUntil: 'networkidle', timeout: 30 * secondInMs })
         }
 

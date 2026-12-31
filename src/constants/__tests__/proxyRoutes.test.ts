@@ -4,14 +4,14 @@ import {
     authRoutes,
     protectedRoutes
 } from '@/constants/proxyRoutes'
-import { ROUTES } from '@/constants/routes'
+import { LEGACY_CHECK_IN_ROUTES, ROUTES } from '@/constants/routes'
 
 describe('protectedRoutes', () => {
     it('includes core authenticated routes', () => {
         const expected = [
             ROUTES.DASHBOARD,
             ROUTES.PROFILE,
-            '/check-in',
+            LEGACY_CHECK_IN_ROUTES[0],
             ROUTES.INSIGHTS,
             ROUTES.PROGRESS,
             ROUTES.CHAT,

@@ -3,7 +3,7 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 import bundleAnalyzer from '@next/bundle-analyzer'
 
-import { ROUTES } from './src/constants/routes'
+import { LEGACY_CHECK_IN_ROUTES, ROUTES } from './src/constants/routes'
 import {
     minuteInMs,
     secondInMs,
@@ -102,7 +102,7 @@ const nextConfig: NextConfig = {
     },
     // Old check-in addresses, still in bookmarks and installed home screens
     async redirects() {
-        return ['/check-in', '/daily-checkin'].map((source) => ({
+        return LEGACY_CHECK_IN_ROUTES.map((source) => ({
             source,
             destination: ROUTES.CHECK_IN_NEW,
             permanent: false

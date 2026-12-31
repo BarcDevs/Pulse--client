@@ -5,6 +5,11 @@ import {
     it
 } from 'vitest'
 
+import {
+    LEGACY_CHECK_IN_ROUTES,
+    ROUTES
+} from '@/constants/routes'
+
 import nextConfig from '../../next.config'
 
 // Every next.config.ts test lives in this one file: importing the config
@@ -61,15 +66,12 @@ describe('Sentry bundle size', () => {
 })
 
 describe('old check-in addresses', () => {
-    it.each([
-        '/check-in',
-        '/daily-checkin'
-    ])('sends %s to /check-in/new', async (source) => {
+    it.each(LEGACY_CHECK_IN_ROUTES)('sends %s to /check-in/new', async (source) => {
         const redirects = await nextConfig.redirects?.()
 
         expect(redirects).toContainEqual({
             source,
-            destination: '/check-in/new',
+            destination: ROUTES.CHECK_IN_NEW,
             permanent: false
         })
     })

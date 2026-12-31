@@ -35,3 +35,9 @@ export const ROUTES = {
         `/community/post/${postId}`
 } as const
 
+// Old check-in addresses, redirected to CHECK_IN_NEW. The first one also
+// guards /check-in/new as a protected prefix
+export const LEGACY_CHECK_IN_ROUTES = [
+    '/check-in',
+    '/daily-checkin'
+] as const
