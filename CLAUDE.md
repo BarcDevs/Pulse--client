@@ -88,7 +88,8 @@ Every non-blocking finding from a review agent (`review-agents`, `/code-review`,
 Before any future non-trivial change (a plan, a refactor, a design choice; not typos or docs), run Codex through the CLI as an outside reviewer: `codex exec -m gpt-6-luna --sandbox read-only --skip-git-repo-check "<prompt>"`. Present the plan neutrally (no "I think X is right"), let it object, answer its points, debate for a few rounds, and bring Bar only the disagreements that remain. Codex runs read-only; it never edits. Model: `gpt-6-luna` (set in `~/.codex/config.toml`; `gpt-5.5` is not available on Bar's ChatGPT account, the catalog is `codex debug models`). Not set up as a hook yet: do it by hand until Bar asks otherwise.
 
 ## Docs Sync
-New feature added → update client README, server PRD, AND server README same time, every time.
+Behaviour changed → update the PRD (`pulse--server/docs/TECHNICAL_PRD.md`) in the same piece of work (GIT_RULES.md, "PRD stays current").
+New feature added → update client README, server README too, same time, every time.
 AI insight texts are short by design (about two sentences; the daily observation title is 5 words or fewer in Hebrew, 7 in English). Layouts must not assume long text. Limits live in the server's `TEXT_LIMITS` table (`src/constants/aiInsight/textLimits.ts`); the client README states this.
 
 ## Deployment & Architecture Docs Sync (Bar, 07/12/2026)
