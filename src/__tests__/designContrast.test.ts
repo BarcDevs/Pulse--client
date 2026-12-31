@@ -3,8 +3,8 @@ import categories from '@/data/forum/categories'
 import {
     contrast,
     readSource as read,
-    token,
-    toRgb } from './helpers/contrast'
+    token
+} from './helpers/contrast'
 import { classStrings } from './helpers/sourceClasses'
 import {
     blendOver,
@@ -16,18 +16,6 @@ import {
     themeHex,
     variableForUtility
 } from './helpers/themeTokens'
-
-const blend = (
-    foreground: string,
-    background: string,
-    alpha: number
-): string => {
-    const [fg, bg] = [toRgb(foreground), toRgb(background)]
-    return '#' + fg
-        .map((channel, index) => Math.round(channel * alpha + bg[index] * (1 - alpha)))
-        .map(channel => channel.toString(16).padStart(2, '0'))
-        .join('')
-}
 
 const WHITE = '#ffffff'
 
@@ -83,7 +71,7 @@ describe('light-mode design token contrast (WCAG AA)', () => {
     it('TileButton dashed edge (primary at 70% over background) reaches 3:1', () => {
         const tileButton = read('src/components/shared/buttons/TileButton.tsx')
         expect(tileButton).toContain('border-primary/70')
-        const edge = blend(token('primary'), token('background'), 0.7)
+        const edge = blendOver(token('primary'), token('background'), 0.7)
         expect(contrast(edge, token('background'))).toBeGreaterThanOrEqual(3)
     })
 })
@@ -315,6 +303,13 @@ const KNOWN_LIGHT_FAILURES = [
 ]
 
 describe('class choices that follow the theme', () => {
+    it.each(['mood', 'pain', 'energy'])('the %s slider icon reaches 3:1 on its circle in dark', metric => {
+        expect(read('src/components/shared/inputs/SliderCard.tsx')).toContain('var(--card) 40%')
+        const circle = blendOver(themeHex(`wellness-${metric}-fill`, 'dark'), themeHex('card', 'dark'), 0.6)
+
+        expect(contrast(themeHex(`wellness-${metric}`, 'dark'), circle)).toBeGreaterThanOrEqual(ICON_RATIO)
+    })
+
     it('every class pair in src meets the light rule', () => {
         expect(failingPairs('light')).toEqual(KNOWN_LIGHT_FAILURES)
     })

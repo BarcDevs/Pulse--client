@@ -10,6 +10,8 @@ import {
 
 import { render, waitFor } from '@testing-library/react'
 
+import { THEME_STORAGE_KEY } from '@/constants/theme'
+
 import { readSource } from '@/__tests__/helpers/contrast'
 import { AppThemeProvider } from '@/app/providers/AppThemeProvider'
 
@@ -43,7 +45,7 @@ describe('AppThemeProvider', () => {
 
     it('stays light on a dark device with a saved dark choice while dark mode is off', async () => {
         stubDevice(true)
-        localStorage.setItem('pulse-theme', 'dark')
+        localStorage.setItem(THEME_STORAGE_KEY, 'dark')
 
         renderProvider()
 
