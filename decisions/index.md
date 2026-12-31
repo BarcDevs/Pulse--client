@@ -74,6 +74,7 @@ How design-system elements are built as components.
 
 | Date | Entry |
 |---|---|
+| 31/12/2026 | Dark mode (#150): same token names, fill vs gradient text, two steps with a flag |
 | 25/09/2026 | Every design-system element is a component: base + type components, variants as a style object, buttons first |
 | 25/12/2026 | Light-mode contrast to WCAG AA: darken in the same hue, tokens keep their names, one `ui/tabs.tsx` exception |
 
