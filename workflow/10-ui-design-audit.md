@@ -61,7 +61,7 @@ Add extra screenshots for meaningful interactions (open modal, filled form, etc.
 
 ## Design Audit Checklist
 
-After capturing screenshots, review each against the design files in `docs/design/` (or `.claude/design/` if present):
+After capturing screenshots, review each against the screens in the design canvas (https://claude.ai/artifact/YQvB1tFHNgzK74MvfgomPY):
 
 - [ ] Spacing and layout match design intent
 - [ ] Typography (size, weight, color) correct

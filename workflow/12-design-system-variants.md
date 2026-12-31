@@ -1,6 +1,6 @@
 # Adding a Design-System Element as Modular Variants
 
-Use when the design system (`docs/design/designsystem.html`) gives an element its own look that is (or will be) reused across components (button kinds, badge kinds), even if only one variant exists today. Not for a primitive used plain.
+Use when the design system (the design canvas) gives an element its own look that is (or will be) reused across components (button kinds, badge kinds), even if only one variant exists today. Not for a primitive used plain.
 
 ## Files
 
@@ -48,9 +48,9 @@ Design: `b-primary/secondary/accent/success/warning/destructive/neutral` (varian
 
 `avatar`: `UserAvatar` exists. Tokens: `--color-*` aliases and `primary-gradient-start/end` exist; no white-on-primary token yet.
 
-### Design button types (extracted from `docs/design/pages/**`, 210 `<button>`s, plus `designsystem.html`)
+### Design button types (extracted from the design screens, 210 `<button>`s, plus the canvas design system)
 
-`designsystem.html` only defines four looks (primary gradient, secondary bordered white, ghost primary text, destructive). The screens use more shapes, grouped by inline-style signature:
+the canvas design system only defines four looks (primary gradient, secondary bordered white, ghost primary text, destructive). The screens use more shapes, grouped by inline-style signature:
 
 | Type | Design signature | Design examples |
 |---|---|---|

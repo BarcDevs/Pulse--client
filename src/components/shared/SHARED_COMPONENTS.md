@@ -43,7 +43,7 @@ Every button in the app comes from here. Never import `@/components/ui/button` (
 
 ### `Button`
 
-The design system's `.btn` element, wrapping `ui/button` (`docs/design/designsystem.html`). Variants: `primary` (default, gradient + glow), `secondary` (white, bordered), `ghost` (primary text), `destructive`, `onGradient` (white, for buttons on the gradient hero/card). Sizes: `default`, `xs` (sm height, small text), `sm`, `lg`, `xl` (h-11 form CTA). Other button types wrap this. `selectedStyles.ts` holds the soft-primary "selected" class string shared by `NavItemButton` and `ChipButton`.
+The design system's `.btn` element, wrapping `ui/button` (the design canvas). Variants: `primary` (default, gradient + glow), `secondary` (white, bordered), `ghost` (primary text), `destructive`, `onGradient` (white, for buttons on the gradient hero/card). Sizes: `default`, `xs` (sm height, small text), `sm`, `lg`, `xl` (h-11 form CTA). Other button types wrap this. `selectedStyles.ts` holds the soft-primary "selected" class string shared by `NavItemButton` and `ChipButton`.
 
 ```tsx
 <Button variant={'secondary'} size={'sm'} onClick={onCancel}>{label}</Button>
@@ -203,7 +203,7 @@ Every single-line text field comes from `shared/inputs/Input`; only that file im
 
 ### `Input`
 
-The design system's `.field-input` (`docs/design/designsystem.html`). Wraps `ui/input` with `variant` (`default`, `muted` tinted background, `card` white surface, `pill` fully rounded on a white surface (check-in custom activity), `chat` fully rounded muted field with a primary focus ring (the right padding for the send button goes in `className`), `support` bordered 1.5px rounded form field, `search` rounded-xl search pill), `size` (`'md'` default, `'lg'` h-11) and `isInvalid` (destructive border). Icon padding (`ps-9`, `ps-11`) goes in `className`.
+The design system's `.field-input` (the design canvas). Wraps `ui/input` with `variant` (`default`, `muted` tinted background, `card` white surface, `pill` fully rounded on a white surface (check-in custom activity), `chat` fully rounded muted field with a primary focus ring (the right padding for the send button goes in `className`), `support` bordered 1.5px rounded form field, `search` rounded-xl search pill), `size` (`'md'` default, `'lg'` h-11) and `isInvalid` (destructive border). Icon padding (`ps-9`, `ps-11`) goes in `className`.
 
 ```tsx
 <Input variant={'muted'} isInvalid={!!error} value={value} onChange={onChange}/>
@@ -219,7 +219,7 @@ Multi-line counterpart of `Input`, wrapping `ui/textarea`; only that file import
 
 ### `Slider`
 
-The design system's mood slider (`docs/design/designsystem.html`): 4px track, 18px thumb filled with the slider colour and a 2.5px white ring, soft blue thumb shadow (`--shadow-slider-thumb`). Wraps `ui/slider`; only that file imports it. The look is applied through descendant selectors on the `ui/slider` parts (the `ui` file is read-only), so the `data-slot` attributes there must stay. `color` sets the range and thumb colour (default primary). Full width by default.
+The design system's mood slider (the design canvas): 4px track, 18px thumb filled with the slider colour and a 2.5px white ring, soft blue thumb shadow (`--shadow-slider-thumb`). Wraps `ui/slider`; only that file imports it. The look is applied through descendant selectors on the `ui/slider` parts (the `ui` file is read-only), so the `data-slot` attributes there must stay. `color` sets the range and thumb colour (default primary). Full width by default.
 
 ```tsx
 <Slider value={[value]} onValueChange={onChange} min={1} max={10} color={color}/>
@@ -243,7 +243,7 @@ Search field with its leading icon, wrapping `Input`. Owns the icon size and off
 
 ### `StatCard`
 
-The design system's stat card (`docs/design/designsystem.html`): a `Card` holding a tinted icon, an uppercase label, the value (with an optional smaller `subValue`) and a description line. `iconBg` and `descriptionColor` are caller-supplied class strings because they are data-driven per stat. Used by the dashboard stats row. `insights/stats/StatCard` is a different element (a borderless tinted tile with a trend indicator and feature helpers), so it stays in `insights/`. The app's icon is 48px and left-aligned; the design's is a 32px icon above the value.
+The design system's stat card (the design canvas): a `Card` holding a tinted icon, an uppercase label, the value (with an optional smaller `subValue`) and a description line. `iconBg` and `descriptionColor` are caller-supplied class strings because they are data-driven per stat. Used by the dashboard stats row. `insights/stats/StatCard` is a different element (a borderless tinted tile with a trend indicator and feature helpers), so it stays in `insights/`. The app's icon is 48px and left-aligned; the design's is a 32px icon above the value.
 
 ```tsx
 <StatCard label={label} value={value} description={text} icon={<Flame/>} iconBg={'bg-warning-light'}/>
@@ -251,7 +251,7 @@ The design system's stat card (`docs/design/designsystem.html`): a `Card` holdin
 
 ### `GradientCard`
 
-The design system's gradient CTA surface ("Gradient CTA" in `docs/design/designsystem.html`): white text on the brand gradient. A plain `div`, separate from `Card` (no border or card padding). `variant`: `default` (rounded-2xl, p-6, left-to-right gradient; dashboard check-in prompt, progress insight) and `hero` (rounded-3xl, large padding, centered, deep-blue end, shadow; landing CTA). Layout (`relative overflow-hidden`, `mx-auto max-w-2xl`) goes in `className`. Buttons and badges placed on it use the `onGradient` variants.
+The design system's gradient CTA surface ("Gradient CTA" in the design canvas): white text on the brand gradient. A plain `div`, separate from `Card` (no border or card padding). `variant`: `default` (rounded-2xl, p-6, left-to-right gradient; dashboard check-in prompt, progress insight) and `hero` (rounded-3xl, large padding, centered, deep-blue end, shadow; landing CTA). Layout (`relative overflow-hidden`, `mx-auto max-w-2xl`) goes in `className`. Buttons and badges placed on it use the `onGradient` variants.
 
 ```tsx
 <GradientCard variant={'hero'} className={'relative mx-auto max-w-2xl overflow-hidden'}>{content}</GradientCard>
