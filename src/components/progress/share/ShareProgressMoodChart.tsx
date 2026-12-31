@@ -13,8 +13,6 @@ import {
 
 import type { TrendPoint } from '@/types/checkIn'
 
-import { wellnessColors } from '@/lib/wellnessColors'
-
 import { progressLocales } from '@/locales/progressLocales'
 
 type ShareProgressMoodChartProps = {
@@ -34,7 +32,7 @@ export const ShareProgressMoodChart = ({
                     alignItems: 'center',
                     justifyContent: 'center',
                     height: '100%',
-                    color: '#64748b',
+                    color: 'var(--share-chart-tick)',
                     fontSize: '0.875em'
                 }}
             >
@@ -59,12 +57,12 @@ export const ShareProgressMoodChart = ({
                     >
                         <stop
                             offset={'5%'}
-                            stopColor={wellnessColors.mood.fill}
+                            stopColor={'var(--share-chart-mood-fill)'}
                             stopOpacity={0.9}
                         />
                         <stop
                             offset={'95%'}
-                            stopColor={wellnessColors.mood.fill}
+                            stopColor={'var(--share-chart-mood-fill)'}
                             stopOpacity={0}
                         />
                     </linearGradient>
@@ -74,7 +72,7 @@ export const ShareProgressMoodChart = ({
                     axisLine={false}
                     tickLine={false}
                     tick={{
-                        fill: '#64748b',
+                        fill: 'var(--share-chart-tick)',
                         fontSize: 12
                     }}
                 />
@@ -83,7 +81,7 @@ export const ShareProgressMoodChart = ({
                     axisLine={false}
                     tickLine={false}
                     tick={{
-                        fill: '#64748b',
+                        fill: 'var(--share-chart-tick)',
                         fontSize: 12
                     }}
                     width={30}
@@ -91,7 +89,7 @@ export const ShareProgressMoodChart = ({
                 <Area
                     type={'monotone'}
                     dataKey={'actual'}
-                    stroke={wellnessColors.mood.primary}
+                    stroke={'var(--share-chart-mood)'}
                     strokeWidth={2}
                     fill={'url(#moodGradient)'}
                 />
@@ -101,7 +99,7 @@ export const ShareProgressMoodChart = ({
                     <Line
                         type={'monotone'}
                         dataKey={'target'}
-                        stroke={'#006b5b'}
+                        stroke={'var(--share-chart-target)'}
                         strokeDasharray={'5 5'}
                         strokeWidth={1}
                         dot={false}

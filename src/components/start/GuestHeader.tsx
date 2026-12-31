@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { AccessibilityMenu } from '@/components/accessibility/AccessibilityMenu'
 import { Badge } from '@/components/shared/badges/Badge'
 
-import { HEADER_LOGO_SRC } from '@/constants/brandAssets'
+import { HEADER_LOGO_DARK_SRC, HEADER_LOGO_SRC } from '@/constants/brandAssets'
 
 import { appSettings } from '@/config/appSettings'
 
@@ -21,7 +21,14 @@ export const GuestHeader = () => {
                     alt={''}
                     width={30}
                     height={30}
-                    className={'size-7.5 object-contain'}
+                    className={'size-7.5 object-contain dark:hidden'}
+                />
+                <Image
+                    src={HEADER_LOGO_DARK_SRC}
+                    alt={''}
+                    width={30}
+                    height={30}
+                    className={'hidden size-7.5 object-contain dark:block'}
                 />
                 <span className={'font-(family-name:--font-heading) text-lg font-extrabold tracking-tight text-logo'}>
                     {appSettings.brandName}

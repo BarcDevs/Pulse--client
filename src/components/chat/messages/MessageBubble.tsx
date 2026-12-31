@@ -63,7 +63,7 @@ export const MessageBubble = ({
                 className={cn(
                     'mt-2 block px-0 font-normal uppercase tracking-wide',
                     role === 'user'
-                        ? 'text-white/70'
+                        ? 'text-on-fill/70 dark:text-on-fill/80'
                         : 'text-muted-foreground'
                 )}
             >

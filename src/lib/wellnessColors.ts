@@ -1,14 +1,14 @@
 export const wellnessColors = {
     mood: { // Reflective & calm
-        primary: '#6366F1',
-        fill: '#C7D2FE'
+        primary: 'var(--wellness-mood)',
+        fill: 'var(--wellness-mood-fill)'
     },
     pain: { // Noticeable but gentle
-        primary: '#F59E0B',
-        fill: '#FDE68A'
+        primary: 'var(--wellness-pain)',
+        fill: 'var(--wellness-pain-fill)'
     },
     energy: { // Fresh & uplifting
-        primary: '#06B6D4',
-        fill: '#A5F3FC'
+        primary: 'var(--wellness-energy)',
+        fill: 'var(--wellness-energy-fill)'
     }
 } as const

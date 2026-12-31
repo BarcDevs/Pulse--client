@@ -14,8 +14,8 @@ export const GoalStatsSection = () => {
     } = useMilestones()
 
     return (
-        <div className={'bg-white p-6 rounded-xl shadow-sm border border-slate-100'}>
-            <h4 className={'text-sm font-headline font-bold text-slate-500 uppercase tracking-widest mb-4'}>
+        <div className={'bg-white dark:bg-card p-6 rounded-xl shadow-sm border border-slate-100 dark:border-border'}>
+            <h4 className={'text-sm font-headline font-bold text-slate-500 dark:text-muted-foreground uppercase tracking-widest mb-4'}>
                 {t(goalsLocales.insights.weeklyViewTitle)}
             </h4>
             {milestonesError && (

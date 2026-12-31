@@ -3,6 +3,7 @@ import type {
     Viewport
 } from 'next'
 import { Inter, Noto_Sans_Hebrew } from 'next/font/google'
+import { headers } from 'next/headers'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
 
@@ -26,6 +27,7 @@ import { appSettings } from '@/config/appSettings'
 
 import { AuthProvider } from '@/context/AuthProvider'
 
+import { AppThemeProvider } from '@/app/providers/AppThemeProvider'
 import { QueryProvider } from '@/app/providers/QueryProvider'
 
 import '@/styles/globals.css'
@@ -54,39 +56,45 @@ const RootLayout = async ({
     const locale = await getLocale()
     const messages = await getMessages()
     const dir = locale === 'he-IL' ? 'rtl' : 'ltr'
+    // Set per request by the proxy; the theme script is blocked without it
+    const nonce = (await headers()).get('x-nonce') ?? undefined
 
     return (
         <html
             lang={locale}
             dir={dir}
+            // next-themes sets the theme class before React hydrates
+            suppressHydrationWarning
             className={cn(
                 inter.variable,
                 notoSansHebrew.variable
             )}
         >
         <body className={'font-sans antialiased bg-surface-page'}>
-        <DirectionProvider
-            dir={dir}
-            direction={dir}
-        >
-            <NextIntlClientProvider
-                locale={locale}
-                messages={messages}
+        <AppThemeProvider nonce={nonce}>
+            <DirectionProvider
+                dir={dir}
+                direction={dir}
             >
-                <SkipLink/>
-                <QueryProvider>
-                    <AuthProvider>
-                        <TermsAcceptanceDialog/>
-                        <WhatsNewDialog/>
-                        <AppShell>
-                            {children}
-                        </AppShell>
-                    </AuthProvider>
-                </QueryProvider>
-                <AccessibilitySettingsLoader/>
-            </NextIntlClientProvider>
-        </DirectionProvider>
-        <AppToaster/>
+                <NextIntlClientProvider
+                    locale={locale}
+                    messages={messages}
+                >
+                    <SkipLink/>
+                    <QueryProvider>
+                        <AuthProvider>
+                            <TermsAcceptanceDialog/>
+                            <WhatsNewDialog/>
+                            <AppShell>
+                                {children}
+                            </AppShell>
+                        </AuthProvider>
+                    </QueryProvider>
+                    <AccessibilitySettingsLoader/>
+                </NextIntlClientProvider>
+            </DirectionProvider>
+            <AppToaster/>
+        </AppThemeProvider>
         <ServiceWorkerRegister/>
         <LaunchOpenTracker/>
         <ReferralTracker/>

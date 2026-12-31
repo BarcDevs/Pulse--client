@@ -60,7 +60,7 @@ export const PostFormBody = ({
                         <div
                             dir={dir}
                             className={cn(
-                                'border border-input rounded-md bg-primary-foreground',
+                                'border border-input rounded-md bg-card',
                                 fieldState.error && 'quill-error'
                             )}
                         >

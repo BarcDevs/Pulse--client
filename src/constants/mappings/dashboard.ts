@@ -41,16 +41,16 @@ export const dashboardStatsStyleMap = {
     PAIN: {
         descriptionColor: 'text-warning',
         iconColor: 'text-destructive',
-        iconBg: 'bg-red-50'
+        iconBg: 'bg-red-50 dark:bg-destructive-light'
     },
     ENERGY: {
-        iconColor: 'text-cyan-600',
-        iconBg: 'bg-cyan-50',
+        iconColor: 'text-cyan-600 dark:text-(--wellness-energy)',
+        iconBg: 'bg-cyan-50 dark:bg-(--wellness-energy-fill)',
         descriptionColor: undefined
     },
     STREAK: {
         iconColor: 'text-warning',
-        iconBg: 'bg-amber-50',
+        iconBg: 'bg-amber-50 dark:bg-streak-icon-bg',
         descriptionColor: undefined
     },
     MILESTONES_COMPLETED: {

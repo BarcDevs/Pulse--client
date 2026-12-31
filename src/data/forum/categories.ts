@@ -16,88 +16,88 @@ const categories: Category[] = [
         key: 'recovery',
         group: 'Recovery',
         color: {
-            bg: '#F3E8FF',
-            text: '#7e22ce'
+            bg: 'var(--cat-recovery-bg)',
+            text: 'var(--cat-recovery-fg)'
         }
     },
     {
         key: 'therapy',
         group: 'Recovery',
         color: {
-            bg: '#D1FAE5',
-            text: '#065f46'
+            bg: 'var(--cat-therapy-bg)',
+            text: 'var(--cat-therapy-fg)'
         }
     },
     {
         key: 'milestones',
         group: 'Recovery',
         color: {
-            bg: '#FEF3C7',
-            text: '#9a5d06'
+            bg: 'var(--cat-milestones-bg)',
+            text: 'var(--cat-milestones-fg)'
         }
     },
     {
         key: 'mental',
         group: 'Health',
         color: {
-            bg: '#FCE7F3',
-            text: '#be185d'
+            bg: 'var(--cat-mental-bg)',
+            text: 'var(--cat-mental-fg)'
         }
     },
     {
         key: 'lifestyle',
         group: 'Health',
         color: {
-            bg: '#E0F2FE',
-            text: '#0369a1'
+            bg: 'var(--cat-lifestyle-bg)',
+            text: 'var(--cat-lifestyle-fg)'
         }
     },
     {
         key: 'support',
         group: 'Community',
         color: {
-            bg: '#DBEAFE',
-            text: '#1d4ed8'
+            bg: 'var(--cat-support-bg)',
+            text: 'var(--cat-support-fg)'
         }
     },
     {
         key: 'questions',
         group: 'Community',
         color: {
-            bg: '#FFE4E6',
-            text: '#be123c'
+            bg: 'var(--cat-questions-bg)',
+            text: 'var(--cat-questions-fg)'
         }
     },
     {
         key: 'stories',
         group: 'Community',
         color: {
-            bg: '#EDE9FE',
-            text: '#5b21b6'
+            bg: 'var(--cat-stories-bg)',
+            text: 'var(--cat-stories-fg)'
         }
     },
     {
         key: 'wellness',
         group: 'Health',
         color: {
-            bg: '#CCFBF1',
-            text: '#0f766e'
+            bg: 'var(--cat-wellness-bg)',
+            text: 'var(--cat-wellness-fg)'
         }
     },
     {
         key: 'discussion',
         group: 'Community',
         color: {
-            bg: '#E2E8F0',
-            text: '#334155'
+            bg: 'var(--cat-discussion-bg)',
+            text: 'var(--cat-discussion-fg)'
         }
     },
     {
         key: 'sharedProgress',
         group: 'Community',
         color: {
-            bg: '#FFEDD5',
-            text: '#c2410c'
+            bg: 'var(--cat-sharedProgress-bg)',
+            text: 'var(--cat-sharedProgress-fg)'
         }
     }
 ]

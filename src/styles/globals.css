@@ -176,126 +176,241 @@
     --abandoned-goal: #5b616b;
     --abandoned-goal-bg: #f3f4f6;
     --abandoned-goal-soft: #dee1e6;
+
+    /* Theme-dependent colours that components read through var() */
+    --cat-recovery-bg: #f3e8ff;
+    --cat-recovery-fg: #7e22ce;
+    --cat-therapy-bg: #d1fae5;
+    --cat-therapy-fg: #065f46;
+    --cat-milestones-bg: #fef3c7;
+    --cat-milestones-fg: #9a5d06;
+    --cat-mental-bg: #fce7f3;
+    --cat-mental-fg: #be185d;
+    --cat-lifestyle-bg: #e0f2fe;
+    --cat-lifestyle-fg: #0369a1;
+    --cat-support-bg: #dbeafe;
+    --cat-support-fg: #1d4ed8;
+    --cat-questions-bg: #ffe4e6;
+    --cat-questions-fg: #be123c;
+    --cat-stories-bg: #ede9fe;
+    --cat-stories-fg: #5b21b6;
+    --cat-wellness-bg: #ccfbf1;
+    --cat-wellness-fg: #0f766e;
+    --cat-discussion-bg: #e2e8f0;
+    --cat-discussion-fg: #334155;
+    --cat-sharedProgress-bg: #ffedd5;
+    --cat-sharedProgress-fg: #c2410c;
+    --wellness-mood: #6366f1;
+    --wellness-mood-fill: #c7d2fe;
+    --wellness-pain: #f59e0b;
+    --wellness-pain-fill: #fde68a;
+    --wellness-energy: #06b6d4;
+    --wellness-energy-fill: #a5f3fc;
+    --goal-stripe-active: linear-gradient(180deg, #2976c7 0%, #005da7 100%);
+    --goal-stripe-paused: repeating-linear-gradient(180deg, #c97f1a 0px 6px, transparent 6px 12px);
+    --goal-stripe-completed: linear-gradient(180deg, #00a888 0%, #006b5b 100%);
+    --goal-stripe-abandoned: linear-gradient(180deg, #b4b9c1 0%, #717783 100%);
+    --on-fill: #ffffff;
+    --active-goal-text: #005da7;
+    --paused-goal-text: #935509;
+    --completed-goal-text: #006b5b;
+    --abandoned-goal-text: #5b616b;
+
+    /* Goal count badges: the same light pill in both themes */
+    --active-goal-badge: #c6dcf3;
+    --active-goal-badge-text: #005da7;
+    --paused-goal-badge: #fbe1bb;
+    --paused-goal-badge-text: #935509;
+    --completed-goal-badge: #bce8d6;
+    --completed-goal-badge-text: #006b5b;
+    --abandoned-goal-badge: #dee1e6;
+    --abandoned-goal-badge-text: #5b616b;
+
+    /* Share image chart: a picture people send, light in both themes */
+    --share-chart-tick: #64748b;
+    --share-chart-target: #006b5b;
+    --share-chart-mood: #6366f1;
+    --share-chart-mood-fill: #c7d2fe;
 }
 
 .dark {
-    --background: #0f172a;
-    --foreground: #f1f5f9;
-    --card: #1e293b;
-    --card-foreground: #f1f5f9;
-    --popover: #1e293b;
-    --popover-foreground: #f1f5f9;
-    --primary: #3b82f6;
-    --primary-foreground: #ffffff;
-    --primary-light: #1e3a5f;
-    --secondary: #14b8a6;
-    --secondary-foreground: #0f172a;
-    --secondary-light: #134e4a;
-    --secondary-deep: #2dd4bf;
-    --accent: #a78bfa;
-    --accent-foreground: #ffffff;
-    --accent-light: #2e1065;
-    --accent-ai: #a78bfa;
-    --accent-ai-light: #2e1065;
-    --muted: #334155;
-    --muted-foreground: #a8b5c8;
-    --surface-page: #0f172a;
-    --surface-section: #1e293b;
-    --surface-card: #334155;
-    --destructive: #ef4444;
-    --destructive-foreground: #0f172a;
-    --warning: #f59e0b;
-    --streak-past: rgba(251, 191, 36, 0.5);
-    --streak-active: #f59e0b;
-    --streak-icon-bg: rgba(245, 158, 11, 0.15);
-    --milestone-icon-bg: rgba(167, 139, 250, 0.15);
-    --milestone-inprogress: rgba(124, 77, 255, 0.35);
-    --success: #10b981;
-    --success-light: rgba(16, 185, 129, 0.15);
-    --success-deep: #6ee7b7;
-    --warning-light: rgba(245, 158, 11, 0.15);
-    --warning-deep: #fcd34d;
-    --destructive-light: rgba(239, 68, 68, 0.15);
+    --background: #0e1621;
+    --foreground: #e6edf5;
+    --card: #172231;
+    --card-foreground: #e6edf5;
+    --popover: #1d2a3b;
+    --popover-foreground: #e6edf5;
+    --surface-page: #0e1621;
+    --surface-section: #0a1019;
+    --surface-card: #172231;
+    --muted: #1f2c3d;
+    --muted-foreground: #9aabc0;
+    --border: #2a3a4f;
+    --input: #56708f;
+    --ring: #5aa5f0;
+    --primary: #5aa5f0;
+    --primary-foreground: #06223f;
+    --primary-light: #142a44;
+    --primary-gradient-start: #2c72c8;
+    --primary-gradient-end: #1b4f94;
+    --primary-deep: #9cc8ff;
+    --chart-highlight: #7cf8dd;
+    --logo: #8fb8ff;
+    --secondary: #34d399;
+    --secondary-foreground: #022c22;
+    --secondary-light: #0f2e28;
+    --secondary-deep: #4fd8bd;
+    --accent: #1c2d44;
+    --accent-foreground: #e6edf5;
+    --accent-ai: #a98bff;
+    --accent-ai-light: #251a45;
+    --insight: #a98bff;
+    --insight-foreground: #150b33;
+    --destructive: #f2706b;
+    --destructive-foreground: #2b0505;
+    --destructive-light: #3a1517;
     --destructive-deep: #fca5a5;
-    --border: #334155;
-    --input: #334155;
-    --ring: #3b82f6;
-    --chart-1: #3b82f6;
-    --chart-2: #14b8a6;
-    --chart-3: #a78bfa;
-    --chart-4: #f59e0b;
-    --chart-5: #ef4444;
-    --sidebar: #1e293b;
-    --sidebar-foreground: #f1f5f9;
-    --sidebar-primary: #3b82f6;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #334155;
-    --sidebar-accent-foreground: #f1f5f9;
-    --sidebar-border: #334155;
-    --sidebar-ring: #3b82f6;
-
-    /* Dark mode containers & surfaces */
-    --primary-container: #1e3a5f;
-    --secondary-container: #134e4a;
-    --surface: #0f172a;
-    --surface-container-low: #1a2332;
-    --surface-container-lowest: #1e293b;
-
-    /* Material Design Dark Mode Colors */
-    --on-secondary-fixed-variant: #a0f2e9;
-    --on-primary-fixed-variant: #d1e3ff;
+    --warning: #f0a640;
+    --warning-foreground: #2a1700;
+    --warning-light: #33240c;
+    --warning-deep: #fcd34d;
+    --success: #34d399;
+    --success-foreground: #022c22;
+    --success-light: #0f2e24;
+    --success-deep: #6ee7b7;
+    --streak-past: rgba(251, 191, 36, 0.5);
+    --streak-active: #fbbf24;
+    --streak-icon-bg: #33270c;
+    --milestone-icon-bg: #261c45;
+    --milestone-inprogress: rgba(169, 139, 255, 0.45);
+    --feedback-support: #a98bff;
+    --feedback-summary: #4fd8bd;
+    --feedback-alert: #f0e442;
+    --feedback-motivational: #ff8f5e;
+    --feedback-neutral: var(--muted-foreground);
+    --chart-1: #5aa5f0;
+    --chart-2: #4fd8bd;
+    --chart-3: #f0e442;
+    --chart-4: #f5a04a;
+    --chart-5: #f2706b;
+    --sidebar: #121b28;
+    --sidebar-foreground: #e6edf5;
+    --sidebar-primary: #5aa5f0;
+    --sidebar-primary-foreground: #06223f;
+    --sidebar-accent: #1c2d44;
+    --sidebar-accent-foreground: #9cc8ff;
+    --sidebar-border: #2a3a4f;
+    --sidebar-ring: #5aa5f0;
+    --active-goal: #6cb2f0;
+    --active-goal-bg: #172231;
+    --active-goal-soft: #263241;
+    --paused-goal: #f0a640;
+    --paused-goal-bg: #172231;
+    --paused-goal-soft: #263241;
+    --completed-goal: #4fd8bd;
+    --completed-goal-bg: #172231;
+    --completed-goal-soft: #263241;
+    --abandoned-goal: #9aa3b0;
+    --abandoned-goal-bg: #172231;
+    --abandoned-goal-soft: #263241;
+    --primary-container: #142a44;
+    --on-primary-container: #d4e3ff;
+    --secondary-container: #0f2e28;
+    --on-secondary-container: #7cf8dd;
+    --surface: #0e1621;
+    --surface-dim: #0e1621;
+    --surface-bright: #2a3a4f;
+    --surface-container-lowest: #0a1019;
+    --surface-container-low: #121b28;
+    --surface-container: #172231;
+    --surface-container-high: #1f2c3d;
+    --surface-container-highest: #2a3a4f;
+    --surface-variant: #2a3a4f;
+    --on-surface: #e6edf5;
+    --on-surface-variant: #b6c3d3;
+    --on-background: #e6edf5;
+    --outline: #8b97a8;
+    --outline-variant: #3a4b62;
+    --inverse-surface: #e6edf5;
+    --inverse-on-surface: #1a2b3c;
     --inverse-primary: #005da7;
-    --surface-container: #414751;
-    --primary-fixed-dim: #5ccbff;
-    --tertiary-fixed: #ead1ff;
-    --secondary-fixed: #4dd5c7;
-    --error-container: #601410;
-    --surface-tint: #b3d9ff;
-    --on-secondary-fixed: #e0fdf7;
-    --surface-dim: #13161a;
-    --inverse-surface: #eff1f3;
-    --on-tertiary-container: #552665;
-    --on-secondary-container: #72f4e3;
-    --on-primary-fixed: #d1e3ff;
-    --error: #ffb4ab;
-    --inverse-on-surface: #2d3133;
-    --surface-variant: #47484f;
-    --on-surface-variant: #c9cdd0;
-    --on-surface: #e2e8f0;
-    --surface-container-high: #2d3133;
-    --on-background: #e2e8f0;
-    --outline-variant: #8d9199;
-    --on-error-container: #ffb4ab;
-    --primary-fixed: #4a90e2;
+    --surface-tint: #5aa5f0;
+    --on-primary: #06223f;
+    --on-secondary: #022c22;
     --tertiary: #d4a7e0;
-    --on-tertiary-fixed: #b349d4;
-    --on-tertiary: #28003e;
-    --on-secondary: #003b35;
-    --tertiary-container: #4a3561;
-    --on-primary-container: #0d47a1;
-    --surface-bright: #2d3133;
-    --surface-container-highest: #494f57;
+    --on-tertiary: #3b0a4f;
+    --tertiary-container: #f8d8ff;
+    --on-tertiary-container: #3d2b52;
+    --error: #ffb4ab;
+    --on-error: #690005;
+    --error-container: #601410;
+    --on-error-container: #ffdad6;
+    --primary-fixed: #d4e3ff;
+    --primary-fixed-dim: #a4c9ff;
+    --on-primary-fixed: #001c39;
+    --on-primary-fixed-variant: #004883;
+    --secondary-fixed: #7cf8dd;
+    --secondary-fixed-dim: #5ddbc1;
+    --on-secondary-fixed: #00201a;
+    --on-secondary-fixed-variant: #005144;
+    --tertiary-fixed: #f8d8ff;
+    --tertiary-fixed-dim: #ebb2ff;
+    --on-tertiary-fixed: #320047;
 
-    /* Dark mode insight */
-    --insight: #a78bfa;
-    --insight-foreground: #0f172a;
+    /* Theme-dependent colours that components read through var() */
+    --cat-recovery-bg: #342c59;
+    --cat-recovery-fg: #e9d5ff;
+    --cat-therapy-bg: #164041;
+    --cat-therapy-fg: #b2f5d5;
+    --cat-milestones-bg: #433b29;
+    --cat-milestones-fg: #fde996;
+    --cat-mental-bg: #422a46;
+    --cat-mental-fg: #fbcfe8;
+    --cat-lifestyle-bg: #153c56;
+    --cat-lifestyle-fg: #c5eafd;
+    --cat-support-bg: #1e3558;
+    --cat-support-fg: #c7e0fe;
+    --cat-questions-bg: #43283a;
+    --cat-questions-fg: #fecdd3;
+    --cat-stories-bg: #2e2e58;
+    --cat-stories-fg: #ddd6fe;
+    --cat-wellness-bg: #164048;
+    --cat-wellness-fg: #a1f7e6;
+    --cat-discussion-bg: #263243;
+    --cat-discussion-fg: #e2e8f0;
+    --cat-sharedProgress-bg: #44322c;
+    --cat-sharedProgress-fg: #fedab0;
+    --wellness-mood: #818cf8;
+    --wellness-mood-fill: #2b2f63;
+    --wellness-pain: #fbbf24;
+    --wellness-pain-fill: #3f3312;
+    --wellness-energy: #22d3ee;
+    --wellness-energy-fill: #0f3a45;
+    --goal-stripe-active: linear-gradient(180deg, #6cb2f0 0%, #2c72c8 100%);
+    --goal-stripe-paused: repeating-linear-gradient(180deg, #f0a640 0px 6px, transparent 6px 12px);
+    --goal-stripe-completed: linear-gradient(180deg, #4fd8bd 0%, #1f9a82 100%);
+    --goal-stripe-abandoned: linear-gradient(180deg, #9aa3b0 0%, #5f6875 100%);
+    --on-fill: #0a1019;
+    --active-goal-text: #bddcf8;
+    --paused-goal-text: #f8d2a0;
+    --completed-goal-text: #95e8d7;
+    --abandoned-goal-text: #d7dadf;
 
-    /* Goal Status Colors — dark mode */
-    --active-goal: #5ba3d9;
-    --active-goal-bg: #0d1f35;
-    --active-goal-soft: #1a3252;
+    /* Goal count badges: the same light pill in both themes */
+    --active-goal-badge: #c6dcf3;
+    --active-goal-badge-text: #005da7;
+    --paused-goal-badge: #fbe1bb;
+    --paused-goal-badge-text: #935509;
+    --completed-goal-badge: #bce8d6;
+    --completed-goal-badge-text: #006b5b;
+    --abandoned-goal-badge: #dee1e6;
+    --abandoned-goal-badge-text: #5b616b;
 
-    --paused-goal: #e09a40;
-    --paused-goal-bg: #2d1f0a;
-    --paused-goal-soft: #3d2a10;
-
-    --completed-goal: #4dc4a8;
-    --completed-goal-bg: #0a2d24;
-    --completed-goal-soft: #143d30;
-
-    --abandoned-goal: #9aa0aa;
-    --abandoned-goal-bg: #1e2227;
-    --abandoned-goal-soft: #282d34;
+    /* Share image chart: a picture people send, light in both themes */
+    --share-chart-tick: #64748b;
+    --share-chart-target: #006b5b;
+    --share-chart-mood: #6366f1;
+    --share-chart-mood-fill: #c7d2fe;
 }
 
 @theme inline {
@@ -424,6 +539,19 @@
     --color-abandoned-goal: var(--abandoned-goal);
     --color-abandoned-goal-bg: var(--abandoned-goal-bg);
     --color-abandoned-goal-soft: var(--abandoned-goal-soft);
+    --color-on-fill: var(--on-fill);
+    --color-active-goal-text: var(--active-goal-text);
+    --color-active-goal-badge: var(--active-goal-badge);
+    --color-active-goal-badge-text: var(--active-goal-badge-text);
+    --color-paused-goal-text: var(--paused-goal-text);
+    --color-paused-goal-badge: var(--paused-goal-badge);
+    --color-paused-goal-badge-text: var(--paused-goal-badge-text);
+    --color-completed-goal-text: var(--completed-goal-text);
+    --color-completed-goal-badge: var(--completed-goal-badge);
+    --color-completed-goal-badge-text: var(--completed-goal-badge-text);
+    --color-abandoned-goal-text: var(--abandoned-goal-text);
+    --color-abandoned-goal-badge: var(--abandoned-goal-badge);
+    --color-abandoned-goal-badge-text: var(--abandoned-goal-badge-text);
 }
 
 @layer base {
@@ -800,3 +928,25 @@ html.a11y-high-contrast:not(.dark) {
     scroll-behavior: auto !important;
 }
 /*endregion*/
+
+/* Quill ships a light theme only */
+.dark .ql-snow .ql-stroke {
+    stroke: var(--muted-foreground);
+}
+
+.dark .ql-snow .ql-fill {
+    fill: var(--muted-foreground);
+}
+
+.dark .ql-snow .ql-picker {
+    color: var(--muted-foreground);
+}
+
+.dark .ql-editor.ql-blank::before {
+    color: var(--muted-foreground);
+}
+
+.dark .ql-toolbar.ql-snow,
+.dark .ql-container.ql-snow {
+    border-color: var(--input);
+}

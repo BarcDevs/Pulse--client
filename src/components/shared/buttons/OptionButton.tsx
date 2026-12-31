@@ -18,12 +18,12 @@ const layoutStyles: Record<OptionButtonLayout, {
 }> = {
     row: {
         base: 'h-auto w-full justify-start gap-2.5 px-3 py-2.5 text-start text-sm font-normal',
-        selected: 'bg-primary/10 font-semibold text-primary hover:bg-primary/15 hover:text-primary',
+        selected: 'bg-primary/10 font-semibold text-primary hover:bg-primary/15 hover:text-primary dark:text-primary-deep dark:hover:text-primary-deep',
         idle: 'text-foreground'
     },
     bordered: {
         base: 'gap-2 rounded-lg border px-4 py-2 text-sm',
-        selected: 'border-primary bg-primary/5 text-primary hover:bg-primary/5 hover:text-primary',
+        selected: 'border-primary bg-primary/5 text-primary hover:bg-primary/5 hover:text-primary dark:text-primary-deep dark:hover:text-primary-deep',
         idle: 'border-border bg-transparent text-muted-foreground hover:text-foreground'
     }
 }

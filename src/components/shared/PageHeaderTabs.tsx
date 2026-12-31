@@ -23,7 +23,7 @@ export const PageHeaderTabs = ({
                     className={cn(
                         'rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
                         pathname === tab.href
-                            ? 'border-primary bg-primary/10 text-primary'
+                            ? 'border-primary bg-primary/10 text-primary dark:text-primary-deep'
                             : 'border-border text-muted-foreground hover:text-on-surface'
                     )}
                 >

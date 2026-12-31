@@ -21,7 +21,7 @@ export const GoalFormHeader = ({
             style={{ background: 'linear-gradient(to right, var(--primary-gradient-start), var(--primary-gradient-end))' }}
         >
             <div className={'flex items-center gap-6 w-full'}>
-                <div className={'w-16 h-16 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-primary-foreground shadow-sm flex-shrink-0'}>
+                <div className={'w-16 h-16 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-white shadow-sm flex-shrink-0'}>
                     <IconComponent className={'w-8 h-8'}/>
                 </div>
                 <div className={'flex flex-col gap-1'}>

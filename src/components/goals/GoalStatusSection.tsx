@@ -76,7 +76,7 @@ export const GoalStatusSection = ({
                             type={'button'}
                             look={'outlined'}
                             onClick={onCreateAction}
-                            className={'border-2 border-dashed border-outline-variant bg-transparent font-normal justify-center hover:bg-white/50 transition-colors group'}
+                            className={'border-2 border-dashed border-outline-variant bg-transparent font-normal justify-center hover:bg-white/50 dark:hover:bg-card/50 transition-colors group'}
                         >
                             <span className={'w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-4 group-hover:scale-110 transition-transform'}>
                                 <PlusCircle

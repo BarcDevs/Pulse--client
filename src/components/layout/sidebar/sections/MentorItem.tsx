@@ -24,7 +24,7 @@ export const MentorItem = ({
         <div className={'flex items-center justify-between'}>
             <div className={'flex items-center gap-3'}>
                 <div className={'relative'}>
-                    <div className={'flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-medium text-primary'}>
+                    <div className={'flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-medium text-primary dark:text-primary-deep'}>
                         {avatar}
                     </div>
                     {online && (

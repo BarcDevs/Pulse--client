@@ -40,7 +40,7 @@ export const ErrorBanner = ({
         : t(globalLocales.errors.inline.generic)
 
     return (
-        <div className={'bg-destructive/10 border-b border-destructive/20 px-4 py-3 text-destructive text-sm flex items-center justify-between'}>
+        <div className={'bg-destructive/10 border-b border-destructive/20 px-4 py-3 text-destructive dark:text-destructive-deep text-sm flex items-center justify-between'}>
             <div className={'flex-1 text-center'}>
                 <p className={'font-medium'}>{message}</p>
                 <p className={'text-xs opacity-75 mt-1'}>
