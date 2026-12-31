@@ -31,8 +31,8 @@
 - *IMPORTANT:* Use /commit skill only when user explicitly invokes it — never on plain "commit"
 - **"open pr" = "open the PR and merge it if CI is green"** (user alias, 09/10/2026). Opens `development` → `main`, waits for all checks, merges if every one passes; if any fails or is pending, stop and report. Merging only queues the Deploy workflow, which deploys without an approval click. If the merge is blocked (e.g. the stacked-PR asynchronous-merge error, or a permission denial), report it; do not work around it.
 
-## PRD stays current
-Whatever changes what the product does also updates the PRD, `pulse--server/docs/TECHNICAL_PRD.md` in the same piece of work: a recorded decision, a design change, user or owner feedback, a GitHub issue, a bug fix that changes behaviour. Not only new features. A design change also updates the design files it contradicts.
+## PRD and README stay current
+Whatever changes what the product does also updates the PRD, `pulse--server/docs/TECHNICAL_PRD.md` in the same piece of work: a recorded decision, a design change, user or owner feedback, a GitHub issue, a bug fix that changes behaviour. Not only new features. A design change also updates the design files it contradicts. The `README.md` of every repo the change touches is updated in the same piece of work when it describes what changed (features, setup, commands, API, deployment).
 
 Enforced by the `commit-msg` hook and the `PRD gate` check on PRs to `main` (`scripts/prdGate.mjs`): a `feat`, `fix` or `!` commit, or one that touches `decisions/`, needs a message line `PRD: <section or server commit>` or `PRD: none (<reason>)`.
 The design lives in the Design artifact, which git does not see: whoever changes it updates the PRD in the same task, or writes why not.
@@ -41,6 +41,6 @@ User feedback and GitHub issues do not pass through git: whoever handles one add
 ## Before a release
 - Release through the `pulse-deploy` skill: invoke it, do not improvise the steps.
 - Run `/review-agents release`. No PR to `main` is merged and no deploy is dispatched while it blocks.
-- The PR body follows `.github/PULL_REQUEST_TEMPLATE.md`: how it was tested, how to revert, review outcomes, PRD.
+- The PR body follows `.github/PULL_REQUEST_TEMPLATE.md`: how it was tested, how to revert, review outcomes, PRD and README.
 - A reviewer rejecting the same thing twice: fix the source (lint rule, test, `CLAUDE.md`, `REVIEW.md`), not only the code.
 - A bug that reached production gets a case in `docs/review-evals.md`.

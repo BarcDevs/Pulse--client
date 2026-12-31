@@ -264,7 +264,7 @@ not meant for that.
 
 ## Deployment
 
-Production runs on **AWS EC2+Docker** at https://pulserehab.app, on a separate instance from the server (blast-radius isolation). The client is the sole public front door — `next.config.ts` proxies `/api/:path*` to the server over a private VPC connection, so browsers only ever talk to one origin (no CORS).
+Production runs on **AWS EC2+Docker** at https://pulserehab.app, on the same EC2 instance as the server and chat. The client is the sole public front door — `next.config.ts` proxies `/api/:path*` to the server over a private VPC connection, so browsers only ever talk to one origin (no CORS).
 
 **Ingress** — Cloudflare reaches the box only through a Cloudflare Tunnel (the `cloudflared` compose service on the app box, outbound-only, token in Secrets Manager `pulse/app/CLOUDFLARE_TUNNEL_TOKEN`; the deploy script no longer starts it). The app binds to `127.0.0.1:80` and the security group has no public HTTP/HTTPS ingress, so the origin can't be hit directly.
 
