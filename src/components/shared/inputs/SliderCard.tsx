@@ -32,7 +32,7 @@ export const SliderCard = ({
                     <div
                         className={'flex size-10 items-center justify-center rounded-full'}
                         style={{
-                            backgroundColor: `color-mix(in srgb, ${tintColor}, white 40%)`
+                            backgroundColor: `color-mix(in srgb, ${tintColor}, var(--card) 40%)`
                         }}
                     >
                         <Icon

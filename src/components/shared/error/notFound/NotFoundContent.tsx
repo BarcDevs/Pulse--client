@@ -23,7 +23,7 @@ export const NotFoundContent = ({
 
     return (
         <div className={'text-center md:text-start order-2 md:order-1'}>
-            <div className={'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-semibold tracking-wider mb-6'}>
+            <div className={'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant dark:text-on-primary-fixed text-xs font-semibold tracking-wider mb-6'}>
                 <Icon
                     name={'error/map'}
                     size={16}

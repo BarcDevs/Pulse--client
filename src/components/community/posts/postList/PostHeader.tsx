@@ -23,8 +23,8 @@ export const PostHeader = ({
 
     const cat = getCategory(category)
     const color = cat?.color ?? {
-        bg: '#E2E8F0',
-        text: '#334155'
+        bg: 'var(--cat-discussion-bg)',
+        text: 'var(--cat-discussion-fg)'
     }
 
     return (

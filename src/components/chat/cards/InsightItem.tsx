@@ -26,7 +26,7 @@ export const InsightItem = ({
 }: InsightItemProps) => (
     <div className={cn('rounded-xl p-4', toneStyles[tone].card)}>
         <div className={'mb-2 flex items-center gap-2'}>
-            <div className={'flex--center size-6.5 rounded-lg bg-white/60'}>
+            <div className={'flex--center size-6.5 rounded-lg bg-white/60 dark:bg-card/60'}>
                 <Icon className={cn('size-3.5', toneStyles[tone].label)}/>
             </div>
             <p

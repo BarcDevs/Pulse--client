@@ -14,7 +14,7 @@ export const GoalProgressCard = ({
     const t = useTranslations()
 
     return (
-        <div className={'bg-primary-foreground border border-outline/20 shadow-sm p-6 rounded-xl flex flex-col items-center justify-center shrink-0 min-w-45'}>
+        <div className={'bg-card border border-outline/20 shadow-sm p-6 rounded-xl flex flex-col items-center justify-center shrink-0 min-w-45'}>
             <div className={'relative w-24 h-24 mb-3'}>
                 <GoalProgressRing
                     percentage={percentage}

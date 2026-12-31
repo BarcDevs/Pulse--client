@@ -78,19 +78,19 @@ type RecoveryCategoryStyle = {
 export const recoveryCategoryStyleMap: Record<string, RecoveryCategoryStyle> = {
     'physical-recovery': {
         dot: 'bg-destructive',
-        selected: 'border-destructive bg-destructive/10 text-destructive'
+        selected: 'border-destructive bg-destructive/10 text-destructive dark:text-destructive-deep'
     },
     'wellness': {
         dot: 'bg-secondary',
-        selected: 'border-secondary bg-secondary/10 text-secondary'
+        selected: 'border-secondary bg-secondary/10 text-secondary dark:text-secondary-deep'
     },
     'mental-emotional': {
-        dot: 'bg-violet-500',
-        selected: 'border-violet-500 bg-violet-100 text-violet-700'
+        dot: 'bg-violet-500 dark:bg-accent-ai',
+        selected: 'border-violet-500 bg-violet-100 text-violet-700 dark:border-accent-ai dark:bg-tertiary-container dark:text-on-tertiary-container'
     },
     'community-support': {
         dot: 'bg-primary',
-        selected: 'border-primary bg-primary/10 text-primary'
+        selected: 'border-primary bg-primary/10 text-primary dark:text-primary-deep'
     }
 }
 

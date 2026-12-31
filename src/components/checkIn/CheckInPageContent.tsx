@@ -1,9 +1,39 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+
+import { useCheckIn } from '@/context/CheckInContext'
+
+import { checkInLocales } from '@/locales/checkInLocales'
+
 import { TodayCheckInForm } from './forms/TodayCheckInForm'
 
-export const CheckInPageContent = () => (
-    <div className={'space-y-6 p-4 md:p-6'}>
-        <TodayCheckInForm/>
-    </div>
-)
+export const CheckInPageContent = () => {
+    const t = useTranslations()
+    const { isSubmitted } = useCheckIn()
+
+    return (
+        <div className={'flex-1 p-4 md:p-6'}>
+            <div className={'mx-auto max-w-2xl'}>
+                {/* On mobile the app header already shows this title and subtitle */}
+                <div className={'mb-8 hidden text-center md:block'}>
+                    <h1 className={'text-3xl font-semibold text-foreground'}>
+                        {t(checkInLocales.pageTitle)}
+                    </h1>
+                    <p className={'mt-2 text-muted-foreground'}>
+                        {t(checkInLocales.pageSubtitle)}
+                    </p>
+                </div>
+
+                {isSubmitted
+                    ? (
+                        <p className={'text-center text-muted-foreground'}>
+                            {t(checkInLocales.submittedFeedback)}
+                        </p>
+                    )
+                    : <TodayCheckInForm/>
+                }
+            </div>
+        </div>
+    )
+}

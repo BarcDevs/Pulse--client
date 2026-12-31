@@ -17,8 +17,8 @@ export const SupportContactSent = ({
 
     return (
         <div className={'rounded-xl border border-border bg-surface-page px-6 py-8 text-center'}>
-            <div className={'mx-auto mb-3.5 flex size-14 items-center justify-center rounded-full bg-linear-to-br from-emerald-100 to-secondary-fixed'}>
-                <Check className={'size-[26px] text-secondary-deep'}/>
+            <div className={'mx-auto mb-3.5 flex size-14 items-center justify-center rounded-full bg-linear-to-br from-emerald-100 dark:from-secondary-fixed-dim to-secondary-fixed'}>
+                <Check className={'size-[26px] text-secondary-deep dark:text-on-secondary-fixed'}/>
             </div>
             <p className={'mb-1.5 text-base font-bold text-on-surface'}>
                 {t(supportLocales.contact.sent.title)}

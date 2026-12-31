@@ -60,10 +60,15 @@ vi.mock(
     })
 )
 
+const checkInState = vi.hoisted(() => ({ isSubmitted: false }))
+
 vi.mock(
     '@/context/CheckInContext',
     () => ({
-        useCheckIn: () => ({ submitCheckIn: vi.fn() })
+        useCheckIn: () => ({
+            submitCheckIn: vi.fn(),
+            isSubmitted: checkInState.isSubmitted
+        })
     })
 )
 
@@ -110,6 +115,7 @@ describe('CheckInPageContent', () => {
     let client: QueryClient
 
     beforeEach(() => {
+        checkInState.isSubmitted = false
         client = new QueryClient({
             defaultOptions: { queries: { retry: false } }
         })
@@ -171,5 +177,25 @@ describe('CheckInPageContent', () => {
         renderPage(client)
 
         expect(screen.queryByText('quote')).not.toBeInTheDocument()
+    })
+
+    // On a phone the app header already carries the title
+    it('shows the page title and hides it on mobile', () => {
+        renderPage(client)
+
+        const heading = screen.getByRole('heading', { name: checkInLocales.pageTitle })
+
+        expect(heading.parentElement).toHaveClass('hidden', 'md:block')
+        expect(screen.getByText(checkInLocales.pageSubtitle)).toBeInTheDocument()
+    })
+
+    it('replaces the form with feedback while a save is in flight', () => {
+        checkInState.isSubmitted = true
+
+        renderPage(client)
+
+        expect(screen.getByText(checkInLocales.submittedFeedback)).toBeInTheDocument()
+        expect(queryNotes()).not.toBeInTheDocument()
+        expect(screen.queryByTestId(skeletonTestId)).not.toBeInTheDocument()
     })
 })

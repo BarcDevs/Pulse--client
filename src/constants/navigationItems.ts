@@ -30,7 +30,7 @@ export const mainNavItems: NavItem[] = [
     {
         icon: CalendarCheck,
         labelKey: globalLocales.nav.sidebar.dailyCheckIn,
-        href: ROUTES.DAILY_CHECKIN
+        href: ROUTES.CHECK_IN_NEW
     },
     {
         icon: BarChart3,

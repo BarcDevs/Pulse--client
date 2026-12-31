@@ -13,7 +13,7 @@ export const ErrorContent = () => {
                 {t(globalLocales.errors.errorPage.badge)}
             </span>
             <h1 className={'text-3xl md:text-4xl font-extrabold tracking-tight leading-tight'}>
-                <span className={'text-primary-gradient-start dark:text-primary-gradient-start'}>
+                <span className={'text-primary-gradient-start dark:text-primary-deep'}>
                     {t(globalLocales.errors.errorPage.mainHeading)}
                 </span>
                 <br/>
